@@ -1,0 +1,16 @@
+{
+  "name": "cmpt370_t7_w2026",
+  "version": "1.0.0",
+  "description": "- Nolan Le - ift201 - Mohammed Ayaan Khan - yqp826 - Duke Le - jeg312 - Ali Ahmed - cmn603",
+  "repository": {
+    "type": "git",
+    "url": "https://git.cs.usask.ca/ift201/cmpt370_t7_w2026"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
