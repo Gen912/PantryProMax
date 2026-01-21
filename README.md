@@ -14,9 +14,9 @@
 ## Technology Requirements
 - Frontend: React.js
 - Backend: 
-        - Node.js + Express.js for RESTful API 
-        - JWT, bcrypt
-        - Mongoose for Object Data Modeling (ODM)
+        * Node.js + Express.js for RESTful API 
+        * JWT, bcrypt
+        * Mongoose for Object Data Modeling (ODM)
 - Database: MongoDB
 - Development: Git + GitLab, Docker
 - An external recipe API for sample recipes (TBD)
