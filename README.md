@@ -14,12 +14,6 @@ inventory and generates healthy meal plans based on the ingredients they already
 application helps to reduce food waste, save time, remind of expiration, and plan meals
 quickly by matching available ingredients.
 
-## Some essential features:
-- Quickly search for popular recipes, given available ingredients.
-- Smart reminder on ingredient expiration.
-- Create personal recipes and refer to other users' recipes.
-
-
 ## Technology Requirements
 - Frontend: React.js
 - Backend: 
