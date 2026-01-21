@@ -2,7 +2,7 @@
 
 
 
-## Project Title
+## Project Title - Pantry ProMax
 
 
 ## Team Members
@@ -11,10 +11,15 @@
 - Duke Le - jeg312
 - Ali Ahmed - cmn603
 
-## Tech Stack
-- Frontend:
+## Technology Requirements
+- Frontend: React.js
 - Backend: 
-- Database:
+        - Node.js + Express.js for RESTful API 
+        - JWT, bcrypt
+        - Mongoose for Object Data Modeling (ODM)
+- Database: MongoDB
+- Development: Git + GitLab, Docker
+- An external recipe API for sample recipes (TBD)
 
 ## Getting Started
 ### How to Run the Project:
