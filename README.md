@@ -1,4 +1,4 @@
-# CMPT370_T7_W2026
+# CMPT370_06_T7_W2026
 
 ## Team Members
 - Nolan Le - ift201
