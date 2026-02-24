@@ -4,7 +4,7 @@ const PORT = 3000;
 const app = express();
 
 app.get('/', (req, res) => {
-  res.send('Hello World!');
+  res.send('hello');
 });
 
 app.listen(PORT, () => {
