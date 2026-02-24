@@ -1,10 +1,17 @@
 import express from 'express';
+import path from 'path';
 
 const PORT = 3000;
 const app = express();
 
+const __dirname = path.resolve();
+const __mainpage = path.join(__dirname, 'pages', 'index.html');
+
+app.use(express.json());
+app.use(express.static('pages'));
+
 app.get('/', (req, res) => {
-  res.send('hello');
+  res.sendFile(__mainpage);
 });
 
 app.listen(PORT, () => {
