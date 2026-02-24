@@ -6,12 +6,17 @@ const app = express();
 
 const __dirname = path.resolve();
 const __mainpage = path.join(__dirname, 'pages', 'index.html');
+const __inventory = path.join(__dirname, 'pages', 'inventory.html');
 
 app.use(express.json());
 app.use(express.static('pages'));
 
 app.get('/', (req, res) => {
   res.sendFile(__mainpage);
+});
+
+app.get('/inventory', (req, res) => {
+  res.sendFile(__inventory);
 });
 
 app.listen(PORT, () => {
