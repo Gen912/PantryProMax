@@ -1,0 +1,78 @@
+import mongoose from "mongoose";
+import bcrypt from "bcrypt";
+
+/**
+ * User Schema
+ * 
+ * Represents an application user with authentication credentials and profile information.
+ * 
+ * @typedef {Object} User Document
+ * @property {string} username - Unique identifier for the user (required, min 3 chars)
+ * @property {string} email - User's email address (required, unique, lowercase)
+ * @property {string} password - User's password (required, min 6 chars)
+ * @property {Date} createdAt - Timestamp of user creation
+ * @property {Date} updatedAt - Timestamp of last user update
+ */
+const userSchema = new mongoose.Schema({
+  username: {
+    type: String,
+    required: [true, 'Username is required'],
+    unique: true,
+    trim: true,
+    minLength: [3, 'Username must be at least 3 characters long']
+  },
+
+  email: {
+    type: String,
+    required: [true, 'Email is required'],
+    unique: true,
+    trim: true,
+    lowercase: true
+  },
+
+  password: {
+    type: String,
+    required: [true, 'Password is required'],
+    minLength: [6, 'Password must be at least 6 characters long']
+  }
+}, {
+  timestamps: true
+});
+
+/**
+ * Pre-save middleware hook to hash the password before saving to MongoDB.
+ * 
+ * Automatically runs before each save operation. If the password field 
+ * has been modified (or is new), then it hashes the password using bcrypt.
+ * 
+ * @param {Function} next - Callback to pass control to the next middleware.
+ */
+userSchema.pre('save', async function (next) {
+  // Verify if the password was modified, and skip hashing if it wasn't
+  if (!this.isModified('password')) return next();
+
+  // Hash the password
+  try {
+    const salt = await bcrypt.genSalt(10);
+    this.password = await bcrypt.hash(this.password, salt);
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
+
+/**
+ * Compares an entered password with the user's hashed password in the database.
+ * 
+ * @param {string} enteredPassword - The unhashed password typed by the user.
+ * @returns {Promise<boolean>} - Resolves to true if passwords match, false otherwise.
+ */
+userSchema.methods.comparePassword = async function (enteredPassword) {
+  // Securely verifying the plaintext entered password with the hashed password in the database
+  return await bcrypt.compare(enteredPassword, this.password);
+};
+
+/** Compile user model from the user schema */
+const User = mongoose.model('User', userSchema);
+
+export default User;
