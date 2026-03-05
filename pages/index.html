@@ -24,6 +24,27 @@
 .myDiv {
     text-align: center;
 }
+.sideNav{
+    height: 100%;
+    width: 160px;
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    background-color: rgb(187, 178, 178);
+    overflow-x: hidden;
+    padding-top: 20px;
+}
+.sideNav a{
+    padding: 6px 8px 6px 16px;
+    text-decoration: none;
+    font-size: 25px;
+    color: rgb(0, 0, 0);
+    display: block;
+}
+.sideNav a:hover {
+    color: #f1f1f1;
+}
 
 </style>
     <meta charset="UTF-8">
@@ -36,6 +57,10 @@
     <h2 style="text-align: center;">Tap here to register</h2>
     <div class="myDiv">
         <button class="button button1">Click Me!</button>
+    </div>
+    <div class="sideNav">
+        <a href="https://www.youtube.com/">Dashboard</a>
+        <a href="#">Inventory</a>
     </div>
     
 </body>
