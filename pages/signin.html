@@ -9,30 +9,68 @@
         body {
             margin: 0;
             font-family: Arial, Helvetica, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100vh;
+            padding-top: 80px;
+        }
+
+        .signin-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            text-align: center;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .action-button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .enter-btn {
+            background-color: blue;
+            color: white;
+            margin-right: 10px;
         }
     </style>
 </head>
 
 <body>
-    <h2>Sign In</h2>
-    <p>Enter your credentials to continue</p>
-    <form action="" method="GET">
-        <div>
-            <label for="username">Username:</label>
-            <input type="text" id="username" name="username" required>
-        </div>
-        <br>
-        <div>
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="password" required>
-        </div>
-        <br>
-        <button type="submit" style="margin-right: 10px;">Enter</button>
-        <button type="button" onclick="window.location.href='index.html'">Home</button>
-        <br><br>
-        <p style="display: inline; margin: 0;">Don't have an account?</p>
-        <button type="button" onclick="window.location.href='register.html'">Register</button>
-    </form>
+    <div class="signin-container">
+        <h2 style="margin-top: 0; color: #333;">Sign In</h2>
+        <p style="margin-bottom: 25px; color: #666; font-size: 14px;">Enter your credentials to continue</p>
+
+        <form action="" method="GET">
+            <input type="text" id="username" name="username" class="input-field" placeholder="Username" required>
+            <input type="password" id="password" name="password" class="input-field" placeholder="Password" required>
+            <br>
+            <div style="margin-bottom: 25px;">
+                <button type="submit" class="action-button enter-btn">Enter</button>
+                <button type="button" class="action-button" onclick="window.location.href='index.html'">Home</button>
+            </div>
+
+            <p style="display: inline; margin: 0; font-size: 14px; color: #666;">Don't have an account?</p>
+            <button type="button" class="action-button" style="padding: 5px 10px; margin-left: 5px;"
+                onclick="window.location.href='register.html'">Register</button>
+        </form>
+    </div>
 </body>
 
 </html>
