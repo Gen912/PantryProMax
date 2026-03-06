@@ -77,8 +77,12 @@ export const loginUser = async (req, res) => {
       return res.status(400).json({ message: "Invalid credentials." })
     }
 
+    // Generate token for the user
+    const token = user.generateAuthToken();
+
     res.status(200).json({
-      message: "User logged in",
+      message: "User logged in.",
+      token: token,
       user: { id: user._id, email: user.email, username: user.username }
     });
   } catch (error) {
