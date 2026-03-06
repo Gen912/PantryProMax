@@ -1,0 +1,91 @@
+import User from "../models/user.model.js";
+
+/**
+ * Register a new user to the database
+ * 
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns {Promise<void>} - Promise that resolves when the user is registered
+ */
+export const registerUser = async (req, res) => {
+  try {
+    const { username, email, password } = req.body;
+
+    // Validate user input
+    if (!username || !email || !password) {
+      return res.status(400).json({ message: "Missing fields for registration." });
+    }
+
+    // Check if the user exists using email
+    const exist = await User.findOne({ 
+      $or: [
+        { email: email.toLowerCase() },
+        { username: username }
+      ]
+    });
+    if (exist) {
+      return res.status(400).json({ message: "User already exists." });
+    }
+
+    // Create a new user
+    const user = await User.create({
+      username: username,
+      email: email.toLowerCase(),
+      password: password,
+      loggedIn: false
+    });
+
+    res.status(201).json({
+      message: "User registered.",
+      user: { id: user._id, email: user.email, username: user.username }
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Unexpected internal server error", error: error.message })
+  }
+}
+
+/**
+ * Login a user from the database to the application
+ * 
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns {Promise<void>} - Promise that resolves when the user is logged in
+ */
+export const loginUser = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    // Validate user input
+    if (!email || !password) {
+      return res.status(400).json({ message: "Missing fields for login." });
+    }
+
+    // Check if the user exists using email
+    const user = await User.findOne({ 
+      $or: [
+        { email: email.toLowerCase() },
+        { username: username }
+      ]
+    });
+    if (!user) {
+      return res.status(400).json({ message: "User not found." });
+    }
+
+    // Compare entered password with user's password
+    const isMatch = await user.comparePassword(password);
+    if (!isMatch) {
+      return res.status(400).json({ message: "Invalid credentials." })
+    }
+
+    // Generate token for the user
+    const token = user.generateAuthToken();
+
+    res.status(200).json({
+      message: "User logged in.",
+      token: token,
+      user: { id: user._id, email: user.email, username: user.username }
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Unexpected internal server error", error: error.message })
+  }
+}
