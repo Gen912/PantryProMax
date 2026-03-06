@@ -89,3 +89,24 @@ export const loginUser = async (req, res) => {
     res.status(500).json({ message: "Unexpected internal server error", error: error.message })
   }
 }
+
+/**
+ * Logout a user from the application
+ *
+ * Note: JWT auth is stateless, so logout is handled by the client
+ * removing the token. This endpoint exists to provide a clear API action.
+ *
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns {Promise<void>} - Promise that resolves when the user is logged out
+ */
+export const logoutUser = async (req, res) => {
+  try {
+    res.status(200).json({
+      message: "User logged out.",
+      user: { id: req.user._id, email: req.user.email, username: req.user.username }
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Unexpected internal server error", error: error.message })
+  }
+}

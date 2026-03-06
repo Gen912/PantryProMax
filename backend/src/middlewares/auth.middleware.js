@@ -15,12 +15,13 @@ import User from "../models/user.model.js";
  */
 export const protectRoute = async (req, res, next) => {
   let token;
+  const authHeader = req.headers.authorization;
 
   // Validate if the token exists
-  if (req.headers.authorization.startsWith("Bearer")) {
+  if (authHeader && authHeader.startsWith("Bearer")) {
     try {
       // Get token from the request headers
-      token = req.headers.authorization.split(" ")[1];
+      token = authHeader.split(" ")[1];
 
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
@@ -32,14 +33,14 @@ export const protectRoute = async (req, res, next) => {
 
       // Attach the user to the request
       req.user = currentUser;
-      next();
+      return next();
     } catch (error) {
-        res.status(401).json({ message: "Not authorized. Token failed." });
+      return res.status(401).json({ message: "Not authorized. Token failed." });
     }
   }
 
   // Handle case where token isn't provided in the request
   if (!token) {
-    res.status(401).json({ message: "Not authorized. No token provided." });
+    return res.status(401).json({ message: "Not authorized. No token provided." });
   }
 }
