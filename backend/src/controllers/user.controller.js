@@ -13,13 +13,13 @@ export const registerUser = async (req, res) => {
 
     // Validate user input
     if (!username || !email || !password) {
-      return res.status(400).json({ message: "All fields are important." })
+      return res.status(400).json({ message: "Missing fields for registration." });
     }
 
-    // Check if the user exists already using email
-    const existing = await User.findOne({ email: email.toLowerCase() });
-    if (existing) {
-      return res.status(400).json({ message: "User already exists." })
+    // Check if the user exists using email
+    const exist = await User.findOne({ email: email.toLowerCase() });
+    if (exist) {
+      return res.status(400).json({ message: "User already exists." });
     }
 
     // Create a new user
@@ -29,9 +29,46 @@ export const registerUser = async (req, res) => {
       password: password,
       loggedIn: false
     });
-    
+
     res.status(201).json({
-      message: "User registered",
+      message: "User registered.",
+      user: { id: user._id, email: user.email, username: user.username }
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Unexpected internal server error", error: error.message })
+  }
+}
+
+/**
+ * Login a user from the database to the application
+ * 
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns {Promise<void>} - Promise that resolves when the user is logged in
+ */
+export const loginUser = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    // Validate user input
+    if (!email || !password) {
+      return res.status(400).json({ message: "Missing fields for login." });
+    }
+
+    // Check if the user exists using email
+    const user = await User.findOne({ email: email.toLowerCase() });
+    if (!user) {
+      return res.status(400).json({ message: "User not found." });
+    }
+
+    // Compare entered password with user's password
+    const isMatch = await user.comparePassword(password);
+    if (!isMatch) {
+      return res.status(400).json({ message: "Invalid credentials." })
+    }
+
+    res.status(200).json({
+      message: "User logged in",
       user: { id: user._id, email: user.email, username: user.username }
     });
   } catch (error) {
