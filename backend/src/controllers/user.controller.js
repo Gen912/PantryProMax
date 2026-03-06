@@ -53,18 +53,18 @@ export const registerUser = async (req, res) => {
  */
 export const loginUser = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { loginId, password } = req.body;
 
     // Validate user input
-    if (!email || !password) {
+    if (!loginId || !password) {
       return res.status(400).json({ message: "Missing fields for login." });
     }
 
     // Check if the user exists using email
     const user = await User.findOne({ 
       $or: [
-        { email: email.toLowerCase() },
-        { username: username }
+        { email: loginId.toLowerCase() },
+        { username: loginId }
       ]
     });
     if (!user) {

@@ -50,18 +50,13 @@ const userSchema = new mongoose.Schema({
  */
 userSchema.pre('save', async function (next) {
   // Verify if the password was modified, and skip hashing if it wasn't
-  if (!this.isModified('password')) return next();
+  if (!this.isModified('password')) return next;
 
   // Hash the password
-  try {
-    const salt = await bcrypt.genSalt(10);
-    this.password = await bcrypt.hash(this.password, salt);
-    next();
-  } catch (error) {
-    next(error);
-  }
+  const salt = await bcrypt.genSalt(10);
+  this.password = await bcrypt.hash(this.password, salt);
+  next;
 });
-
 /**
  * Compares an entered password with the user's hashed password in the database.
  * 
@@ -85,7 +80,7 @@ userSchema.methods.generateAuthToken = function () {
   return jwt.sign(
     { id: this._id, email: this.email },
     process.env.JWT_SECRET,
-    { expiresIn: process.env.JSON_EXPIRES_IN || '10d'}
+    { expiresIn: process.env.JSON_EXPIRES_IN || '10d' }
   );
 }
 
