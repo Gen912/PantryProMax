@@ -82,15 +82,60 @@
 
             <input type="tel" id="phone" name="phone" class="input-field" placeholder="Phone Number" required>
             <input type="email" id="email" name="email" class="input-field" placeholder="Email" required>
+            <input type="text" id="username" name="username" class="input-field" placeholder="Username" required>
             <input type="password" id="password" name="password" class="input-field" placeholder="Password" required>
 
             <div style="margin-top: 10px;">
-                <button type="button" class="action-button register-btn">Register</button>
+                <button type="submit" class="action-button register-btn">Register</button>
                 <button type="button" class="action-button" onclick="window.location.href='signin.html'">Back to Sign
                     In</button>
             </div>
+            <p id="error-message" style="display: none; color: red; font-size: 14px; margin-top: 15px;"></p>
         </form>
     </div>
+    <script>
+        // Add an event listener to the form for when it is submitted
+        document.querySelector('form').addEventListener('submit', async (e) => {
+            // Prevent the default form submission
+            e.preventDefault();
+
+            // Hide the error message at first
+            const errorMsg = document.getElementById('error-message');
+            errorMsg.style.display = 'none';
+
+            // Retrieve other elements from the form for registration
+            const firstname = document.getElementById('firstname').value;
+            const lastname = document.getElementById('lastname').value;
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            // Register a new user with provided information
+            try {
+                // Send a POST request to the backend server to register
+                const response = await fetch('/api/users/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email, password })
+                });
+
+                // Retrieve response from the backend server
+                const data = await response.json();
+
+                // If response is ok, show a message and redirect to login
+                if (response.ok) {
+                    alert('Registration successful! Redirecting to login.');
+                    window.location.href = 'signin.html';
+                } else {    // Display an error message otherwise
+                    errorMsg.textContent = data.message || 'Registration failed.';
+                    errorMsg.style.display = 'block';
+                }
+            } catch (err) {
+                errorMsg.textContent = 'A network error occurred. Please try again.';
+                errorMsg.style.display = 'block';
+            }
+        });
+    </script>
 </body>
 
 </html>
