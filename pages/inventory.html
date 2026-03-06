@@ -73,31 +73,50 @@ th, td {
             <td>
                 1000L
             </td>
+            <td>
+                <div class="myDiv">
+                    <button type="button" class="button button1" onclick="newIngredient()">+</button>
+                    <button type="button" class="button button2" onclick="removeIngredient(this)">-</button>
+                </div>
+            </td>
         </tr>
 
     </table>
 
     <div class="myDiv">
         <button type="button" class="button button1" onclick="newIngredient()">+</button>
-        <button type="button" class="button button2" onclick="removeIngredient()">-</button>
+        <button type="button" class="button button2" onclick="removeIngredientBottom()">-</button>
     </div>
 
     <script>
+        var cur = 0;
+        var cur2 = "Bob";
+        var tableSize = 1;
         function newIngredient(){
             var table = document.getElementById("Ingredients");
             var row = table.insertRow(-1);
             var cell1 = row.insertCell(0);
             var cell2 = row.insertCell(1);
             var cell3 = row.insertCell(2);
-            cell1.innerHTML = "NEW CELL1";
-            cell2.innerHTML = "NEW CELL2";
-            // cell3.innerHTML = <button type="button" class="button button1" onclick="newIngredient()">+</button>;
-
-                
+            cell1.innerHTML = cur;
+            cell2.innerHTML = cur2;
+            cell3.innerHTML = '<div class="myDiv"><button type="button" class="button button1" onclick="newIngredient()">+</button><button type="button" class="button button2" onclick="removeIngredient(this)">-</button></div>';
+            cur+= 1;
+            tableSize += 1    
         }
-        function removeIngredient(){
+
+        function removeIngredientBottom(){
             var table = document.getElementById("Ingredients");
-            table.deleteRow(0);
+            if (tableSize > 0){
+                table.deleteRow(-1);
+                tableSize -= 1
+            }
+        }
+
+        function removeIngredient(buttonCur){
+            // var table = document.getElementById("Ingredients");
+            var row = buttonCur.closest("tr");
+            row.remove();
         }
     </script>
     
