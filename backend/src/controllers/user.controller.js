@@ -17,7 +17,12 @@ export const registerUser = async (req, res) => {
     }
 
     // Check if the user exists using email
-    const exist = await User.findOne({ email: email.toLowerCase() });
+    const exist = await User.findOne({ 
+      $or: [
+        { email: email.toLowerCase() },
+        { username: username }
+      ]
+    });
     if (exist) {
       return res.status(400).json({ message: "User already exists." });
     }
@@ -56,7 +61,12 @@ export const loginUser = async (req, res) => {
     }
 
     // Check if the user exists using email
-    const user = await User.findOne({ email: email.toLowerCase() });
+    const user = await User.findOne({ 
+      $or: [
+        { email: email.toLowerCase() },
+        { username: username }
+      ]
+    });
     if (!user) {
       return res.status(400).json({ message: "User not found." });
     }
