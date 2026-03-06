@@ -12,7 +12,7 @@
             text-align: center;
             padding-top: 20px;
             /* Gives some space from the top, starting from top middle */
-            background-color: rgb(193, 191, 244);
+            background-color: rgb(218, 251, 216);
         }
 
         .generate-btn {
@@ -28,14 +28,78 @@
         .generate-btn:hover {
             text-decoration: underline;
         }
+
+        #recipe-links-section {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .recipe-link {
+            display: block;
+            margin: 10px 0;
+            font-size: 1.2rem;
+            color: rgb(9, 102, 243);
+            text-decoration: none;
+        }
+
+        .recipe-link:hover {
+            text-decoration: underline;
+        }
+
+        .recipe-fieldset {
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            padding: 20px;
+            width: 50%;
+            max-width: 400px;
+            margin: 0 auto;
+            /* Centers the fieldset horizontally */
+            background-color: white;
+            text-align: left;
+            /* Aligns content inside the fieldbox to the left */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .recipe-fieldset legend {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+            padding: 0 10px;
+        }
+
+        .recipe-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            /* Space between links */
+        }
     </style>
 </head>
 
 <body>
     <h2>Meal Generation</h2>
     <p style="display: inline-block;">Click here to <button type="button" class="generate-btn"
-            onclick="window.location.href='https://www.youtube.com'">Generate Meals</button>
+            onclick="showRecipeLinks()">Generate Meals</button>
     </p>
+
+    <div id="recipe-links-section">
+        <fieldset class="recipe-fieldset">
+            <div class="recipe-list">
+                <h3 style="margin-top: 0; color: #333;">Select a Recipe:</h3>
+                <a href="#" class="recipe-link">1. Recipe Placeholder One</a>
+                <a href="#" class="recipe-link">2. Recipe Placeholder Two</a>
+                <a href="#" class="recipe-link">3. Recipe Placeholder Three</a>
+                <a href="#" class="recipe-link">4. Recipe Placeholder Four</a>
+                <a href="#" class="recipe-link">5. Recipe Placeholder Five</a>
+            </div>
+        </fieldset>
+    </div>
+
+    <script>
+        function showRecipeLinks() {
+            document.getElementById('recipe-links-section').style.display = 'block';
+        }
+    </script>
 </body>
 
 </html>
