@@ -83,6 +83,10 @@
             onclick="showRecipeLinks()">Generate Meals</button>
     </p>
 
+    <div style="margin-top: 10px;">
+        <button type="button" class="generate-btn" onclick="window.location.href='index.html'">Home</button>
+    </div>
+
     <div id="recipe-links-section">
         <fieldset class="recipe-fieldset">
             <div class="recipe-list">
@@ -101,6 +105,13 @@
         function showRecipeLinks() {
             document.getElementById('recipe-links-section').style.display = 'block';
         }
+
+        // Keep recipes visible if navigating back from a recipe details page
+        window.onload = function () {
+            if (window.location.hash === '#generated') {
+                showRecipeLinks();
+            }
+        };
     </script>
 </body>
 
