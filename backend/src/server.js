@@ -3,6 +3,7 @@ import path from 'path';
 import dotenv from 'dotenv';
 import connectDB from './config/database.js';
 import Ingredient from './models/ingredient.model.js';
+import { registerUser, loginUser } from './controllers/user.controller.js';
 
 dotenv.config();
 
@@ -38,6 +39,10 @@ app.post('/api/ingredients', async (req, res) => {
     res.status(400).json({ message: error.message });
   }
 });
+
+
+app.post('/api/users/register', registerUser);
+app.post('/api/users/login', loginUser);
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
