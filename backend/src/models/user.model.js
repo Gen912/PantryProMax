@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
 
 /**
  * User Schema
@@ -49,18 +50,13 @@ const userSchema = new mongoose.Schema({
  */
 userSchema.pre('save', async function (next) {
   // Verify if the password was modified, and skip hashing if it wasn't
-  if (!this.isModified('password')) return next();
+  if (!this.isModified('password')) return next;
 
   // Hash the password
-  try {
-    const salt = await bcrypt.genSalt(10);
-    this.password = await bcrypt.hash(this.password, salt);
-    next();
-  } catch (error) {
-    next(error);
-  }
+  const salt = await bcrypt.genSalt(10);
+  this.password = await bcrypt.hash(this.password, salt);
+  next;
 });
-
 /**
  * Compares an entered password with the user's hashed password in the database.
  * 
@@ -71,6 +67,22 @@ userSchema.methods.comparePassword = async function (enteredPassword) {
   // Securely verifying the plaintext entered password with the hashed password in the database
   return await bcrypt.compare(enteredPassword, this.password);
 };
+
+/**
+ * Generate a JWT for the user for stateless authentication
+ * 
+ * It signs a payload containing user's unique ID and email using a secret key.
+ * The resulting token should be sent to client for subsequent requests.
+ * 
+ * @returns {string} - The generated JWT token
+ */
+userSchema.methods.generateAuthToken = function () {
+  return jwt.sign(
+    { id: this._id, email: this.email },
+    process.env.JWT_SECRET,
+    { expiresIn: process.env.JSON_EXPIRES_IN || '10d' }
+  );
+}
 
 /** Compile user model from the user schema */
 const User = mongoose.model('User', userSchema);
