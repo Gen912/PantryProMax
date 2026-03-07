@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-image: url('Assets/bckgrnd-signin.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100vh;
+            padding-top: 80px;
+        }
+
+        .signin-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            text-align: center;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .action-button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .enter-btn {
+            background-color: blue;
+            color: white;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="signin-container">
+        <h2 style="margin-top: 0; color: #333;">Sign In</h2>
+        <p style="margin-bottom: 25px; color: #666; font-size: 14px;">Enter your credentials to continue</p>
+
+        <form action="" method="GET">
+            <input type="text" id="loginId" name="loginId" class="input-field" placeholder="Username" required>
+            <input type="password" id="password" name="password" class="input-field" placeholder="Password" required>
+            <br>
+            <div style="margin-bottom: 25px;">
+                <button type="submit" class="action-button enter-btn">Enter</button>
+                <button type="button" class="action-button" onclick="window.location.href='index.html'">Home</button>
+            </div>
+
+            <p style="display: inline; margin: 0; font-size: 14px; color: #666;">Don't have an account?</p>
+            <button type="button" class="action-button" style="padding: 5px 10px; margin-left: 5px;"
+                onclick="window.location.href='register.html'">Register</button>
+
+            <p id="error-message" style="display: none; color: red; font-size: 14px; margin-top: 15px;"></p>
+        </form>
+    </div>
+    <script>
+        // Add an event listener to the form for when it is submitted
+        document.querySelector('form').addEventListener('submit', async (e) => {
+            // Prevent the default form submission
+            e.preventDefault();
+
+            // Hide the error message at first
+            const errorMsg = document.getElementById('error-message');
+            errorMsg.style.display = 'none';
+
+            // Retrieve elements from the form for login
+            const loginId = document.getElementById('loginId').value;
+            const password = document.getElementById('password').value;
+
+            // Login user with provided information
+            try {
+                // Send a POST request to the backend server to login
+                const response = await fetch('/api/users/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }, 
+                    body: JSON.stringify({ loginId, password })
+                });
+
+                // Retrieve response from the backend server
+                const data = await response.json();
+
+                // If response is ok, show a message and redirect user to home page
+                if (response.ok) {
+                    // Store the JWT token
+                    localStorage.setItem('token', data.token);
+                    alert('Successfully logged in!');
+                    window.location.href = 'index.html';
+                } else {
+                    errorMsg.textContent = data.message || 'Login failed.';
+                    errorMsg.style.display = 'block';
+                }
+            } catch (err) {
+                errorMsg.textContent = 'A network error occurred. Please try again.';
+                errorMsg.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+
+</html>
