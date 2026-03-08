@@ -1,11 +1,200 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inventory Page</title>
+    <title>Inventory</title>
+    <link rel="stylesheet" href="pantry-theme.css">
 </head>
+
 <body>
-    <h1 style="color: blue; text-align: center;">Your Inventory is Shown Here</h1>
+    <header class="top-contact">
+        <div class="contact-info">
+            <div class="contact-item"><span>&#9742;</span><a href="tel:123-456-7890">123-456-7890</a></div>
+            <div class="contact-item"><span>&#9993;</span><a href="mailto:support@pantrypromax.com">support@pantrypromax.com</a></div>
+        </div>
+        <a class="top-action" href="mealgeneration.html">Generate Meals</a>
+    </header>
+
+    <div class="main-nav">
+        <p class="brand">Pantry ProMax</p>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a class="active" href="inventory.html">Inventory</a>
+            <a href="mealgeneration.html">Meal Generation</a>
+            <a href="signin.html">Sign In</a>
+            <a href="register.html">Register</a>
+        </nav>
+    </div>
+
+    <main class="page-shell">
+        <section class="hero" style="background-image: url('Assets/bckgrnd-signin.jpg'); min-height: 250px;">
+            <div class="hero-inner">
+                <h1>Inventory Status</h1>
+                <p>Expiry labels update automatically in real time as each ingredient passes its expiry date.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="panel">
+                <div class="inventory-header">
+                    <h2>Your Ingredients</h2>
+                    <p id="statusMessage" class="inventory-status">Loading ingredients...</p>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Quantity</th>
+                                <th>Expiry Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryRows">
+                            <tr>
+                                <td colspan="5" class="empty-state">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-bottom">&copy; 2026 Pantry ProMax</footer>
+
+    <script>
+        const rowsEl = document.getElementById('inventoryRows');
+        const statusMessageEl = document.getElementById('statusMessage');
+        const REFRESH_LABEL_MS = 1000;
+
+        function escapeHtml(value) {
+            return String(value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/\"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function readAuthToken() {
+            return localStorage.getItem('token') || localStorage.getItem('authToken') || localStorage.getItem('jwt');
+        }
+
+        function formatDate(value) {
+            if (!value) {
+                return '-';
+            }
+
+            const date = new Date(value);
+            if (Number.isNaN(date.getTime())) {
+                return '-';
+            }
+
+            return date.toLocaleDateString();
+        }
+
+        function getExpiryStatus(expiryDateValue) {
+            if (!expiryDateValue) {
+                return { type: 'none', text: 'No expiry' };
+            }
+
+            const expiryDate = new Date(expiryDateValue);
+            if (Number.isNaN(expiryDate.getTime())) {
+                return { type: 'none', text: 'No expiry' };
+            }
+
+            const now = new Date();
+
+            // Compare by calendar day in local time to avoid timezone edge cases.
+            const expiryDay = new Date(expiryDate.getFullYear(), expiryDate.getMonth(), expiryDate.getDate(), 23, 59, 59, 999);
+            const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+            if (now > expiryDay) {
+                return { type: 'expired', text: 'Expired' };
+            }
+
+            if (expiryDay >= startOfToday && expiryDay < new Date(startOfToday.getFullYear(), startOfToday.getMonth(), startOfToday.getDate() + 1)) {
+                return { type: 'today', text: 'Expires today' };
+            }
+
+            return { type: 'ok', text: 'Fresh' };
+        }
+
+        function updateExpiryBadges() {
+            const badges = document.querySelectorAll('[data-expiry-value]');
+            badges.forEach((badge) => {
+                const expiryValue = badge.getAttribute('data-expiry-value');
+                const status = getExpiryStatus(expiryValue);
+                badge.textContent = status.text;
+                badge.className = `badge ${status.type}`;
+            });
+        }
+
+        function renderIngredients(ingredients) {
+            if (!ingredients.length) {
+                rowsEl.innerHTML = '<tr><td colspan="5" class="empty-state">No ingredients found. Add one to start tracking expiry.</td></tr>';
+                return;
+            }
+
+            rowsEl.innerHTML = ingredients.map((ingredient) => {
+                const expiryValue = ingredient.expiryDate || '';
+                const escapedName = escapeHtml(ingredient.name || '');
+                const escapedCategory = escapeHtml(ingredient.category || 'Other');
+                const quantityText = escapeHtml(`${ingredient.quantity ?? '-'} ${ingredient.unit || ''}`.trim());
+                const escapedExpiry = escapeHtml(expiryValue);
+
+                return `
+                    <tr>
+                        <td>${escapedName}</td>
+                        <td>${escapedCategory}</td>
+                        <td>${quantityText}</td>
+                        <td>${formatDate(expiryValue)}</td>
+                        <td><span class="badge" data-expiry-value="${escapedExpiry}"></span></td>
+                    </tr>
+                `;
+            }).join('');
+
+            updateExpiryBadges();
+        }
+
+        async function loadIngredients() {
+            const token = readAuthToken();
+
+            if (!token) {
+                statusMessageEl.textContent = 'No auth token found. Sign in first so ingredients can be loaded.';
+                rowsEl.innerHTML = '<tr><td colspan="5" class="empty-state">Sign in to view your inventory.</td></tr>';
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/ingredients', {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Failed to load ingredients (${response.status}).`);
+                }
+
+                const payload = await response.json();
+                const ingredients = Array.isArray(payload.ingredients) ? payload.ingredients : [];
+                renderIngredients(ingredients);
+                statusMessageEl.textContent = `Loaded ${ingredients.length} ingredient${ingredients.length === 1 ? '' : 's'}.`; 
+            } catch (error) {
+                statusMessageEl.textContent = error.message;
+                rowsEl.innerHTML = '<tr><td colspan="5" class="empty-state">Could not load inventory right now.</td></tr>';
+            }
+        }
+
+        loadIngredients();
+        setInterval(updateExpiryBadges, REFRESH_LABEL_MS);
+    </script>
 </body>
+
 </html>
