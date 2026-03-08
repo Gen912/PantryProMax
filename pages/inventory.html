@@ -13,21 +13,32 @@
     margin: 4px 2px;
     cursor: pointer;
 }
-.button1 {
+.increaseButton {
     background-color: rgb(0, 0, 156);
     /* border-radius: 0%; */
 }
-.button2 {
+.decreaseButton {
     background-color: rgb(156, 2, 2);
     /* border-radius: 0%; */
 }
-.button1:hover {
+
+.removeButton {
+    background-color: rgb(255, 0, 0);
+    border-radius: 50%;
+}
+
+.increaseButton:hover {
   background-color: blue;
   color: white;
 }
 
-.button2:hover {
+.decreaseButton:hover {
   background-color: #ff0000;
+  color: white;
+}
+
+.removeButton:hover {
+  background-color: #550000;
   color: white;
 }
 
@@ -76,8 +87,9 @@ th, td {
             </td>
             <td>
                 <div class="myDiv">
-                    <button type="button" class="button button1" onclick="newIngredient()">+</button>
-                    <button type="button" class="button button2" onclick="removeIngredient(this)">-</button>
+                    <button type="button" class="button increaseButton" onclick="newIngredient()">+</button>
+                    <button type="button" class="button decreaseButton" onclick="removeIngredient(this)">-</button>
+                    <button type="button" class="button removeButton" onclick="removeIngredient(this)">Remove</button>
                 </div>
             </td>
         </tr> -->
@@ -86,8 +98,8 @@ th, td {
 
     <!-- These are the buttons at the bottom -->
     <div class="myDiv">
-        <button type="button" class="button button1" onclick="newIngredient()">+</button>
-        <button type="button" class="button button2" onclick="removeIngredientBottom()">-</button>
+        <button type="button" class="button increaseButton" onclick="newIngredient()">+</button>
+        <button type="button" class="button decreaseButton" onclick="removeIngredientBottom()">-</button>
     </div>
 
     <script>
@@ -104,7 +116,7 @@ th, td {
         var table = document.getElementById("Ingredients"); // Gets the table
 
         // This is the code that defines the plus and minus button at the side when changing the function of a button remember to change it here too if needed
-        var theButtons = '<div class="myDiv"><button type="button" class="button button1" onclick="increaseIngredient(this)">+</button><button type="button" class="button button2" onclick="decreaseIngredient(this)">-</button></div>'
+        var theButtons = '<div class="myDiv"><button type="button" class="button increaseButton" onclick="increaseIngredient(this)">+</button><button type="button" class="button decreaseButton" onclick="decreaseIngredient(this)">-</button><button type="button" class="button removeButton" onclick="removeIngredient(this)">Remove</button></div>'
 
 
         // var ingredientName = "Bob";
@@ -127,6 +139,8 @@ th, td {
             // console.log(ingredient);
         }
 
+
+        // Bottom button functions starts here
         // This function adds a ingredient at the bottom. Currently used by all plus buttons
         function newIngredient(){
             
@@ -144,14 +158,39 @@ th, td {
             cell2.innerHTML = amount;
             // This line is used to add the + and - buttons at the sides of ingredients
             cell3.innerHTML = theButtons;
+            ingredientsList.push([cell1.innerHTML, Number(cell2.innerHTML)])
             tableSize += 1;    
         }
+
         // This function removes the ingredient at the bottom. Currently used by the bottom minus button
         function removeIngredientBottom(){
             if (tableSize > 0){
                 table.deleteRow(-1);
-                tableSize -= 1
+                tableSize -= 1;
             }
+        }
+
+         // Bottom button functions ends here
+
+        // Side button functions start here
+
+
+        // This function removes the ingredient from the list
+        function removeIngredient(buttonCur) {
+            var row = buttonCur.closest("tr");
+            cell = row.cells
+            var newList = []
+            for (i in ingredientsList){
+                if (ingredientsList[i][0] != cell[0].innerHTML){
+                    newList.push(ingredientsList[i])
+                }
+            }
+            // console.log(ingredientsList);
+            ingredientsList = structuredClone(newList);
+            row.remove();
+            // console.log(ingredientsList);
+
+
         }
 
         // This function is used by the minus buttons at the side of the ingredients this removes that ingredient from the table
@@ -180,6 +219,8 @@ th, td {
             console.log(ingredientsList[ingredientFinder(cell[0].innerHTML, ingredientsList)])
 
         }
+
+        // Side button functions end here here
 
         // ingItem is a ingredient name, ingList is a list of lists
         function ingredientFinder(ingItem, ingList){
