@@ -111,6 +111,7 @@ th, td {
         var amount = 0;
         var tableSize = 0   ; // Starts at 1 to account for the field names at the top
 
+        // This function is only use when the page is refreshed
         function addIngredients(ingredient){
             // Makes the row
             var row = table.insertRow(-1);
@@ -161,12 +162,10 @@ th, td {
             if (Number(cell[1].innerHTML) > 0) {
                 // ingredientsList[ingredientsList.find(cell[0].innerHTML)][1] -= 1
                 cell[1].innerHTML = Number(cell[1].innerHTML) - 1
-                // console.log("Found")
+                ingredientsList[ingredientFinder(cell[0].innerHTML, ingredientsList)][1] -= 1
             }
-            // console.log(cell[0].innerHTML)
-            // console.log(typeof(cell[1].innerHTML))
-            // console.log(ingredientsList[ingredientsList.find(cell[0].innerHTML)][1])
-            // row.remove();
+
+            console.log(ingredientsList[ingredientFinder(cell[0].innerHTML, ingredientsList)])
         }
 
 
@@ -176,15 +175,24 @@ th, td {
             var row = buttonCur.closest("tr");
             cell = row.cells
             cell[1].innerHTML = Number(cell[1].innerHTML) + 1
-            
-            // console.log(cell[0].innerHTML)
-            // console.log(typeof(cell[1].innerHTML))
-            // console.log(ingredientsList[ingredientsList.find(cell[0].innerHTML)][1])
-            // row.remove();
+            ingredientsList[ingredientFinder(cell[0].innerHTML, ingredientsList)][1] += 1
+
+            console.log(ingredientsList[ingredientFinder(cell[0].innerHTML, ingredientsList)])
+
         }
 
+        // ingItem is a ingredient name, ingList is a list of lists
+        function ingredientFinder(ingItem, ingList){
+            for (i in ingList){
+                if (ingList[i][0] == ingItem){
+                    return i
+                }
+            }
+            // This part is used for troubleshooting if no ingredient is found
+            return null
+        }
 
-
+        // This loop adds all the ingredients in the list that we get from database and adds it to the table
         // For loops like this make i the number to the object instead of the object
         for (i in ingredientsList){
             // console.log(i);
