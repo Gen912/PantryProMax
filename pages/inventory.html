@@ -67,7 +67,7 @@ th, td {
         </tr>
 
         <!-- This is just a test ingredient that is added -->
-        <tr>
+        <!-- <tr>
             <td>
                 Milk
             </td>
@@ -80,7 +80,7 @@ th, td {
                     <button type="button" class="button button2" onclick="removeIngredient(this)">-</button>
                 </div>
             </td>
-        </tr>
+        </tr> -->
 
     </table>
 
@@ -91,13 +91,44 @@ th, td {
     </div>
 
     <script>
+        // This is the test ingredient list
+        var ingredientsList = []
+        var testIngredient1 = ["Milk", 10]
+        var testIngredient2 = ["Wheat", 10]
+        var testIngredient3 = ["Egg(s)", 10]
+        ingredientsList.push(testIngredient1, testIngredient2, testIngredient3) // This puts the ingredients into a list turning the ingredients list into a list of lists
+
+
         var ingredientName = ["Bob", "Rob", "Sob", "Bobby Builder"]
+
+        var table = document.getElementById("Ingredients"); // Gets the table
+
+        // This is the code that defines the plus and minus button at the side when changing the function of a button remember to change it here too if needed
+        var theButtons = '<div class="myDiv"><button type="button" class="button button1" onclick="increaseIngredient(this)">+</button><button type="button" class="button button2" onclick="decreaseIngredient(this)">-</button></div>'
+
+
         // var ingredientName = "Bob";
         var amount = 0;
-        var tableSize = 1;
+        var tableSize = 0   ; // Starts at 1 to account for the field names at the top
+
+        function addIngredients(ingredient){
+            // Makes the row
+            var row = table.insertRow(-1);
+            var cell1 = row.insertCell(0);
+            var cell2 = row.insertCell(1);
+            var cell3 = row.insertCell(2);
+
+            // Puts data in the row
+            cell1.innerHTML = ingredient[0];
+            cell2.innerHTML = ingredient[1];
+            cell3.innerHTML = theButtons;
+            tableSize += 1;
+            // console.log(ingredient);
+        }
+
         // This function adds a ingredient at the bottom. Currently used by all plus buttons
         function newIngredient(){
-            var table = document.getElementById("Ingredients");
+            
             var row = table.insertRow(-1);
             var cell1 = row.insertCell(0);
             var cell2 = row.insertCell(1);
@@ -111,12 +142,11 @@ th, td {
 
             cell2.innerHTML = amount;
             // This line is used to add the + and - buttons at the sides of ingredients
-            cell3.innerHTML = '<div class="myDiv"><button type="button" class="button button1" onclick="newIngredient()">+</button><button type="button" class="button button2" onclick="removeIngredient(this)">-</button></div>';
+            cell3.innerHTML = theButtons;
             tableSize += 1;    
         }
         // This function removes the ingredient at the bottom. Currently used by the bottom minus button
         function removeIngredientBottom(){
-            var table = document.getElementById("Ingredients");
             if (tableSize > 0){
                 table.deleteRow(-1);
                 tableSize -= 1
@@ -124,10 +154,41 @@ th, td {
         }
 
         // This function is used by the minus buttons at the side of the ingredients this removes that ingredient from the table
-        function removeIngredient(buttonCur){
+        function decreaseIngredient(buttonCur){
             // var table = document.getElementById("Ingredients");
             var row = buttonCur.closest("tr");
-            row.remove();
+            cell = row.cells
+            if (Number(cell[1].innerHTML) > 0) {
+                // ingredientsList[ingredientsList.find(cell[0].innerHTML)][1] -= 1
+                cell[1].innerHTML = Number(cell[1].innerHTML) - 1
+                // console.log("Found")
+            }
+            // console.log(cell[0].innerHTML)
+            // console.log(typeof(cell[1].innerHTML))
+            // console.log(ingredientsList[ingredientsList.find(cell[0].innerHTML)][1])
+            // row.remove();
+        }
+
+
+        // This function is used by the plus buttons at the side of the ingredients this removes that ingredient from the table
+        function increaseIngredient(buttonCur){
+            // var table = document.getElementById("Ingredients");
+            var row = buttonCur.closest("tr");
+            cell = row.cells
+            cell[1].innerHTML = Number(cell[1].innerHTML) + 1
+            
+            // console.log(cell[0].innerHTML)
+            // console.log(typeof(cell[1].innerHTML))
+            // console.log(ingredientsList[ingredientsList.find(cell[0].innerHTML)][1])
+            // row.remove();
+        }
+
+
+
+        // For loops like this make i the number to the object instead of the object
+        for (i in ingredientsList){
+            // console.log(i);
+            addIngredients(ingredientsList[i]);
         }
     </script>
     
