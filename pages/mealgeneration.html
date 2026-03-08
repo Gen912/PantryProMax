@@ -5,37 +5,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meal Generation</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            text-align: center;
-            padding-top: 20px;
-            /* Gives some space from the top, starting from top middle */
-            background-color: rgb(193, 191, 244);
-        }
-
-        .generate-btn {
-            background: none;
-            border: none;
-            color: rgb(9, 102, 243);
-            font-size: inherit;
-            cursor: pointer;
-            padding: 0;
-            font-family: inherit;
-        }
-
-        .generate-btn:hover {
-            text-decoration: underline;
-        }
-    </style>
+    <link rel="stylesheet" href="pantry-theme.css">
 </head>
 
 <body>
-    <h2>Meal Generation</h2>
-    <p style="display: inline-block;">Click here to <button type="button" class="generate-btn"
-            onclick="window.location.href='https://www.youtube.com'">Generate Meals</button>
-    </p>
+    <header class="top-contact">
+        <div class="contact-info">
+            <div class="contact-item"><span>&#9742;</span><a href="tel:123-456-7890">123-456-7890</a></div>
+            <div class="contact-item"><span>&#9993;</span><a href="mailto:support@pantrypromax.com">support@pantrypromax.com</a></div>
+        </div>
+        <a class="top-action" href="inventory.html">Use Inventory Data</a>
+    </header>
+
+    <div class="main-nav">
+        <p class="brand">Pantry ProMax</p>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="inventory.html">Inventory</a>
+            <a class="active" href="mealgeneration.html">Meal Generation</a>
+            <a href="signin.html">Sign In</a>
+            <a href="register.html">Register</a>
+        </nav>
+    </div>
+
+    <main class="page-shell">
+        <section class="hero" style="background-image: url('Assets/bckgrnd-signin.jpg'); min-height: 260px;">
+            <div class="hero-inner">
+                <h1>Meal Generation</h1>
+                <p>Create meal suggestions using the ingredients you already have in pantry stock.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="panel" style="text-align: center;">
+                <h2>Generate Meals</h2>
+                <p>Use your current pantry inventory as input and generate recipe inspiration instantly.</p>
+                <p>
+                    <button type="button" class="btn primary" onclick="window.location.href='https://www.youtube.com'">Generate Meals</button>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-bottom">&copy; 2026 Pantry ProMax</footer>
 </body>
 
 </html>
