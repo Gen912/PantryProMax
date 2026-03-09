@@ -98,8 +98,12 @@ th, td {
 
     <!-- These are the buttons at the bottom -->
     <div class="myDiv">
+        <!-- This is the input boxes -->
+        Ingredient: <input type="text" id="ingredient" value="">
+        Amount: <input type="text" id="amount" value="">
+
         <button type="button" class="button increaseButton" onclick="newIngredient()">+</button>
-        <button type="button" class="button decreaseButton" onclick="removeIngredientBottom()">-</button>
+        <!-- <button type="button" class="button decreaseButton" onclick="removeIngredientBottom()">-</button> -->
     </div>
 
     <script>
@@ -109,9 +113,6 @@ th, td {
         var testIngredient2 = ["Wheat", 10]
         var testIngredient3 = ["Egg(s)", 10]
         ingredientsList.push(testIngredient1, testIngredient2, testIngredient3) // This puts the ingredients into a list turning the ingredients list into a list of lists
-
-
-        var ingredientName = ["Bob", "Rob", "Sob", "Bobby Builder"]
 
         var table = document.getElementById("Ingredients"); // Gets the table
 
@@ -143,22 +144,19 @@ th, td {
         // Bottom button functions starts here
         // This function adds a ingredient at the bottom. Currently used by all plus buttons
         function newIngredient(){
-            
+            var ingredientName = document.getElementById("ingredient").value;
+            var amount = document.getElementById("amount").value;
             var row = table.insertRow(-1);
             var cell1 = row.insertCell(0);
             var cell2 = row.insertCell(1);
             var cell3 = row.insertCell(2);
-            var ranName = Math.floor(Math.random() * ingredientName.length);
-            cell1.innerHTML = ingredientName[ranName];
-            
-            // Temporary testing thingy start
-            amount = Math.floor(Math.random() * 1000)
-            // Temporary testing thingy end
 
+            // These use the values from the input boxes
+            cell1.innerHTML = ingredientName;
             cell2.innerHTML = amount;
             // This line is used to add the + and - buttons at the sides of ingredients
             cell3.innerHTML = theButtons;
-            ingredientsList.push([cell1.innerHTML, Number(cell2.innerHTML)])
+            ingredientsList.push([ingredientName, amount])
             tableSize += 1;    
         }
 
