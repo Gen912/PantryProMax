@@ -2,117 +2,94 @@
 <html lang="en">
 
 <head>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
-        }
-
-        /* .button {
-    border: none;
-    color: white;
-    padding: 15px 32px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 16px;
-    margin: 4px 2px;
-    cursor: pointer;
-}
-.button1 {
-    background-color: blue;
-    border-radius: 50%;
-}
-.button1:hover {
-  background-color: #04AA6D;
-  color: white;
-} */
-        /* .myDiv {
-    text-align: center;
-} */
-
-
-        /* This is the top right buttons settings */
-
-        .topNav {
-            background-color: #333;
-            overflow: hidden;
-        }
-
-        .topNav a {
-            float: right;
-            color: #f2f2f2;
-            text-align: center;
-            padding: 14px 16px;
-            text-decoration: none;
-            font-size: 17px;
-        }
-
-        /* Change the color of links on hover */
-        .topNav a:hover {
-            background-color: #ddd;
-            color: black;
-        }
-
-        /* This is the side bar settings*/
-        .sideNav {
-            height: 100%;
-            width: 160px;
-            position: fixed;
-            z-index: 1;
-            top: 0;
-            left: 0;
-            background-color: rgb(187, 178, 178);
-            overflow-x: hidden;
-            padding-top: 20px;
-        }
-
-        /* This is the settings for how the buttons look on the side bar */
-        .sideNav a {
-            padding: 6px 8px 6px 16px;
-            text-decoration: none;
-            font-size: 25px;
-            color: rgb(0, 0, 0);
-            display: block;
-        }
-
-        /* This is for when you hover over the button */
-        .sideNav a:hover {
-            color: #f1f1f1;
-        }
-    </style>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Pantry ProMax</title>
+    <link rel="stylesheet" href="pantry-theme.css">
 </head>
 
 <body>
-    <div class="topNav">
-        <a href="https://www.youtube.com/">Profile</a>
-        <a href="inventory.html">Notification</a>
+    <header class="top-contact">
+        <div class="contact-info">
+            <div class="contact-item"><span>&#9742;</span><a href="tel:123-456-7890">123-456-7890</a></div>
+            <div class="contact-item"><span>&#9993;</span><a href="mailto:support@pantrypromax.com">support@pantrypromax.com</a></div>
+        </div>
+        <a class="top-action" href="inventory.html">Check Inventory</a>
+    </header>
 
+    <div class="main-nav">
+        <p class="brand">Pantry ProMax</p>
+        <nav class="nav-links">
+            <a class="active" href="index.html">Home</a>
+            <a href="inventory.html">Inventory</a>
+            <a href="mealgeneration.html">Meal Generation</a>
+            <a href="signin.html">Sign In</a>
+            <a href="register.html">Register</a>
+        </nav>
     </div>
 
-    <!-- This is the stuff that shows in the middle top of the screen -->
-    <h1 style="color: blue; text-align: center;">Welcome to Pantry ProMax</h1>
-    <h2 style="color: green; text-align: center;">Your Ultimate Pantry Management Solution</h2>
-    <h2 style="text-align: center;">Tap here to <button onclick="window.location.href='signin.html'"
-            style="font-size: inherit; background: none; border: 1px solid black; cursor: pointer; padding: 5px 10px; border-radius: 4px;">Sign
-            In</button></h2>
+    <main class="page-shell">
+        <section class="hero" style="background-image: url('Assets/bckgrnd-signin.jpg');">
+            <div class="hero-inner">
+                <h1>Smarter pantry tracking starts here</h1>
+                <p>Track ingredients, catch expiry dates at the right time, and turn what you already have into useful meal plans.</p>
+                <div class="hero-actions">
+                    <a class="btn primary" href="signin.html">Sign In</a>
+                    <a class="btn secondary" href="register.html">Create Account</a>
+                </div>
+            </div>
+        </section>
 
-    <!-- <div class="myDiv">
-        <button class="button button1">Click Me!</button>
-    </div> -->
+        <section class="section">
+            <h2>How Pantry ProMax Helps</h2>
+            <div class="card-grid">
+                <article class="info-card">
+                    <h3>Expiry Tracking</h3>
+                    <p>Inventory labels update automatically so expired ingredients are easy to spot before planning meals.</p>
+                </article>
+                <article class="info-card">
+                    <h3>Inventory Control</h3>
+                    <p>Keep your pantry list organized with item category, quantity, units, and expiry date details.</p>
+                </article>
+                <article class="info-card">
+                    <h3>Meal Planning</h3>
+                    <p>Generate meal ideas from what you have and reduce food waste week by week.</p>
+                </article>
+            </div>
+        </section>
 
+        <section class="section">
+            <div class="panel">
+                <h2>Start In Two Steps</h2>
+                <p>1. Sign in and open your inventory page.</p>
+                <p>2. Add ingredients with expiry dates so Pantry ProMax can surface real-time status labels.</p>
+            </div>
+        </section>
+    </main>
 
-
-    <!-- This is the stuff that shows in the sidebar -->
-    <div class="sideNav">
-        <a href="https://www.youtube.com/">Dashboard</a>
-        <a href="inventory.html">Inventory</a>
-        <a href="mealgeneration.html">Recipe Generation</a>
-    </div>
-
+    <footer class="site-footer">
+        <div class="inner">
+            <section>
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="inventory.html">Inventory</a></li>
+                    <li><a href="mealgeneration.html">Meal Generation</a></li>
+                </ul>
+            </section>
+            <section>
+                <h3>Support</h3>
+                <p><a href="mailto:support@pantrypromax.com">support@pantrypromax.com</a></p>
+                <p><a href="tel:123-456-7890">123-456-7890</a></p>
+            </section>
+            <section>
+                <h3>Account</h3>
+                <p><a href="signin.html">Sign In</a></p>
+                <p><a href="register.html">Register</a></p>
+            </section>
+        </div>
+        <div class="footer-bottom">&copy; 2026 Pantry ProMax. All rights reserved.</div>
+    </footer>
 </body>
 
 </html>
