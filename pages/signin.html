@@ -6,6 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign In</title>
     <link rel="stylesheet" href="pantry-theme.css">
+    <style>
+        .error-alert {
+            background-color: #ffe9e7;
+            color: #9f1c1c;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            border-left: 4px solid #9f1c1c;
+            font-size: 0.95rem;
+        }
+    </style>
 </head>
 
 <body>
@@ -39,7 +50,10 @@
         <section class="form-card">
             <h2>Welcome Back</h2>
             <p class="form-subtitle">Enter your credentials to continue.</p>
-            <form action="" method="GET">
+            
+            <div id="errorMessage" class="error-alert" style="display: none;"></div>
+            
+            <form id="signinForm">
                 <div class="form-field">
                     <label for="username">Username</label>
                     <input type="text" id="username" name="username" required>
@@ -60,6 +74,58 @@
     </main>
 
     <footer class="footer-bottom">&copy; 2026 Pantry ProMax</footer>
+
+    <script>
+        document.getElementById('signinForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const loginId = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const errorDiv = document.getElementById('errorMessage');
+
+            // Clear previous error message
+            errorDiv.style.display = 'none';
+            errorDiv.textContent = '';
+
+            // Validate inputs
+            if (!loginId || !password) {
+                errorDiv.textContent = 'Please enter both username/email and password.';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/users/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ loginId, password })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    // Login failed
+                    errorDiv.textContent = data.message || 'Login failed. Please check your credentials.';
+                    errorDiv.style.display = 'block';
+                    return;
+                }
+
+                // Login successful
+                if (data.token) {
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('username', data.user.username);
+                    // Redirect to welcome page
+                    window.location.href = `welcome.html?username=${encodeURIComponent(data.user.username)}`;
+                }
+            } catch (error) {
+                errorDiv.textContent = 'An error occurred. Please try again.';
+                errorDiv.style.display = 'block';
+                console.error('Login error:', error);
+            }
+        });
+    </script>
 </body>
 
 </html>
