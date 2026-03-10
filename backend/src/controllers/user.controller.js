@@ -9,7 +9,7 @@ import User from "../models/user.model.js";
  */
 export const registerUser = async (req, res) => {
   try {
-    const { username, email, password } = req.body;
+    const { username, email, password, firstName, lastName } = req.body;
 
     // Validate user input
     if (!username || !email || !password) {
@@ -32,12 +32,14 @@ export const registerUser = async (req, res) => {
       username: username,
       email: email.toLowerCase(),
       password: password,
+      firstName: firstName || '',
+      lastName: lastName || '',
       loggedIn: false
     });
 
     res.status(201).json({
       message: "User registered.",
-      user: { id: user._id, email: user.email, username: user.username }
+      user: { id: user._id, email: user.email, username: user.username, firstName: user.firstName, lastName: user.lastName }
     });
   } catch (error) {
     res.status(500).json({ message: "Unexpected internal server error", error: error.message })
@@ -83,7 +85,7 @@ export const loginUser = async (req, res) => {
     res.status(200).json({
       message: "User logged in.",
       token: token,
-      user: { id: user._id, email: user.email, username: user.username }
+      user: { id: user._id, email: user.email, username: user.username, firstName: user.firstName, lastName: user.lastName }
     });
   } catch (error) {
     res.status(500).json({ message: "Unexpected internal server error", error: error.message })

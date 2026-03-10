@@ -110,16 +110,21 @@
     <footer class="footer-bottom">&copy; 2026 Pantry ProMax</footer>
 
     <script>
-        // Get username from URL parameters
+        // Get full name from URL parameters
         const urlParams = new URLSearchParams(window.location.search);
-        const username = urlParams.get('username');
+        const fullName = urlParams.get('fullName');
 
-        if (username) {
-            document.getElementById('usernameDisplay').textContent = username;
+        if (fullName) {
+            document.getElementById('usernameDisplay').textContent = fullName;
         } else {
-            // If no username in URL, try to get from localStorage
+            // If no fullName in URL, try to get from localStorage
+            const firstName = localStorage.getItem('firstName') || '';
+            const lastName = localStorage.getItem('lastName') || '';
             const storedUsername = localStorage.getItem('username');
-            if (storedUsername) {
+            
+            if (firstName || lastName) {
+                document.getElementById('usernameDisplay').textContent = `${firstName} ${lastName}`.trim();
+            } else if (storedUsername) {
                 document.getElementById('usernameDisplay').textContent = storedUsername;
             }
         }
@@ -128,6 +133,8 @@
             // Clear authentication data
             localStorage.removeItem('token');
             localStorage.removeItem('username');
+            localStorage.removeItem('firstName');
+            localStorage.removeItem('lastName');
             // Redirect to home page
             window.location.href = 'index.html';
         }

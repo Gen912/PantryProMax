@@ -11,6 +11,8 @@ import jwt from "jsonwebtoken";
  * @property {string} username - Unique identifier for the user (required, min 3 chars)
  * @property {string} email - User's email address (required, unique, lowercase)
  * @property {string} password - User's password (required, min 6 chars)
+ * @property {string} firstName - User's first name
+ * @property {string} lastName - User's last name
  * @property {Date} createdAt - Timestamp of user creation
  * @property {Date} updatedAt - Timestamp of last user update
  */
@@ -35,6 +37,18 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: [true, 'Password is required'],
     minLength: [6, 'Password must be at least 6 characters long']
+  },
+
+  firstName: {
+    type: String,
+    trim: true,
+    default: ''
+  },
+
+  lastName: {
+    type: String,
+    trim: true,
+    default: ''
   }
 }, {
   timestamps: true

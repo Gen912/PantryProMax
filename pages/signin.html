@@ -116,8 +116,11 @@
                 if (data.token) {
                     localStorage.setItem('token', data.token);
                     localStorage.setItem('username', data.user.username);
+                    localStorage.setItem('firstName', data.user.firstName);
+                    localStorage.setItem('lastName', data.user.lastName);
                     // Redirect to welcome page
-                    window.location.href = `welcome.html?username=${encodeURIComponent(data.user.username)}`;
+                    const fullName = `${data.user.firstName} ${data.user.lastName}`;
+                    window.location.href = `welcome.html?fullName=${encodeURIComponent(fullName)}`;
                 }
             } catch (error) {
                 errorDiv.textContent = 'An error occurred. Please try again.';
