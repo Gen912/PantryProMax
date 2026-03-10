@@ -91,12 +91,17 @@
         </section>
 
         <section class="section">
-            <div class="panel" style="text-align: center;">
+            <div class="panel" style="text-align: center; position: relative;">
                 <h2>Generate Meals</h2>
-                <p>Click here to <button type="button" class="generate-btn" onclick="showRecipeLinks()">Generate
-                        Meals</button></p>
+                
+                <div id="generate-prompt-section">
+                    <p>Click here to <button type="button" class="generate-btn" onclick="showRecipeLinks()">Generate Meals</button></p>
+                </div>
 
                 <div id="recipe-links-section">
+                    <div style="text-align: left; margin-bottom: 20px;">
+                        <button type="button" class="btn alt" style="background: none; border: none; font-size: 1.1rem; color: #de8920; font-weight: bold; cursor: pointer; padding: 0;" onclick="hideRecipeLinks()">← Back</button>
+                    </div>
                     <fieldset class="recipe-fieldset">
                         <div class="recipe-list">
                             <h3 style="margin-top: 0; color: #0f235f; text-align: center;">Select a Recipe:</h3>
@@ -138,7 +143,16 @@
 
     <script>
         function showRecipeLinks() {
+            document.getElementById('generate-prompt-section').style.display = 'none';
             document.getElementById('recipe-links-section').style.display = 'block';
+        }
+
+        function hideRecipeLinks() {
+            if (window.location.hash === '#generated') {
+                history.replaceState(null, null, ' ');
+            }
+            document.getElementById('generate-prompt-section').style.display = 'block';
+            document.getElementById('recipe-links-section').style.display = 'none';
         }
 
         window.onload = function () {
