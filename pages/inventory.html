@@ -52,11 +52,12 @@
                                 <th>Quantity</th>
                                 <th>Expiry Date</th>
                                 <th>Status</th>
+                                <th>User</th>
                             </tr>
                         </thead>
                         <tbody id="inventoryRows">
                             <tr>
-                                <td colspan="5" class="empty-state">Loading...</td>
+                                <td colspan="6" class="empty-state">Loading...</td>
                             </tr>
                         </tbody>
                     </table>
@@ -137,7 +138,7 @@
 
         function renderIngredients(ingredients) {
             if (!ingredients.length) {
-                rowsEl.innerHTML = '<tr><td colspan="5" class="empty-state">No ingredients found. Add one to start tracking expiry.</td></tr>';
+                rowsEl.innerHTML = '<tr><td colspan="6" class="empty-state">No ingredients found. Add one to start tracking expiry.</td></tr>';
                 return;
             }
 
@@ -147,6 +148,7 @@
                 const escapedCategory = escapeHtml(ingredient.category || 'Other');
                 const quantityText = escapeHtml(`${ingredient.quantity ?? '-'} ${ingredient.unit || ''}`.trim());
                 const escapedExpiry = escapeHtml(expiryValue);
+                const userName = escapeHtml(ingredient.userName || ingredient.user?.name || 'Unknown');
 
                 return `
                     <tr>
@@ -155,6 +157,7 @@
                         <td>${quantityText}</td>
                         <td>${formatDate(expiryValue)}</td>
                         <td><span class="badge" data-expiry-value="${escapedExpiry}"></span></td>
+                        <td>${userName}</td>
                     </tr>
                 `;
             }).join('');
@@ -168,12 +171,12 @@
             if (!token) {
                 // Display sample ingredients for testing without authentication
                 const sampleIngredients = [
-                    { name: 'Milk', category: 'Dairy', quantity: 2, unit: 'L', expiryDate: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString() },
-                    { name: 'Eggs', category: 'Dairy', quantity: 12, unit: 'pieces', expiryDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString() },
-                    { name: 'Bread', category: 'Bakery', quantity: 1, unit: 'loaf', expiryDate: new Date().toISOString() },
-                    { name: 'Chicken Breast', category: 'Meat', quantity: 500, unit: 'g', expiryDate: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString() },
-                    { name: 'Tomatoes', category: 'Vegetables', quantity: 6, unit: 'pieces', expiryDate: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString() },
-                    { name: 'Rice', category: 'Grains', quantity: 1, unit: 'kg', expiryDate: '' }
+                    { name: 'Milk', category: 'Dairy', quantity: 2, unit: 'L', expiryDate: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString(), userName: 'John Doe' },
+                    { name: 'Eggs', category: 'Dairy', quantity: 12, unit: 'pieces', expiryDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(), userName: 'John Doe' },
+                    { name: 'Bread', category: 'Bakery', quantity: 1, unit: 'loaf', expiryDate: new Date().toISOString(), userName: 'Jane Smith' },
+                    { name: 'Chicken Breast', category: 'Meat', quantity: 500, unit: 'g', expiryDate: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(), userName: 'Jane Smith' },
+                    { name: 'Tomatoes', category: 'Vegetables', quantity: 6, unit: 'pieces', expiryDate: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString(), userName: 'Bob Johnson' },
+                    { name: 'Rice', category: 'Grains', quantity: 1, unit: 'kg', expiryDate: '', userName: 'Alice Williams' }
                 ];
                 renderIngredients(sampleIngredients);
                 statusMessageEl.textContent = `Showing ${sampleIngredients.length} sample ingredients (sign in to view your actual inventory).`;
@@ -197,7 +200,7 @@
                 statusMessageEl.textContent = `Loaded ${ingredients.length} ingredient${ingredients.length === 1 ? '' : 's'}.`; 
             } catch (error) {
                 statusMessageEl.textContent = error.message;
-                rowsEl.innerHTML = '<tr><td colspan="5" class="empty-state">Could not load inventory right now.</td></tr>';
+                rowsEl.innerHTML = '<tr><td colspan="6" class="empty-state">Could not load inventory right now.</td></tr>';
             }
         }
 
