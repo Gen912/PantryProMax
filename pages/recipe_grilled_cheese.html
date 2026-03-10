@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Details</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+            padding-top: 20px;
+            /* Gives some space from the top, starting from top middle */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('Assets/bckgrnd-signin.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+        }
+
+        .recipe-fieldset {
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            padding: 20px;
+            width: 50%;
+            max-width: 400px;
+            margin: 20px auto;
+            /* Centers the fieldset horizontally and separates them */
+            background-color: white;
+            text-align: left;
+            /* Aligns content inside the fieldbox to the left */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            color: #333;
+        }
+
+        .recipe-fieldset h3 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .recipe-fieldset ul,
+        .recipe-fieldset ol {
+            padding-left: 20px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        /* Navigate to meal Generation page*/
+        .back-btn {
+            background: none;
+            border: none;
+            color: rgb(222, 137, 32);
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 10px 20px;
+            font-family: inherit;
+        }
+
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <button type="button" class="back-btn" onclick="window.location.href='mealgenration.html#generated'">← Back to
+        Recipes</button>
+
+    <h2 style="margin-top: 10px;">Grilled Cheese Sandwich</h2>
+
+    <!-- Recipe Ingredients go here -->
+    <fieldset class="recipe-fieldset">
+        <h3>Ingredients:</h3>
+        <ul>
+            <li>2 slices of Bread</li>
+            <li>2 slices of American Cheese</li>
+            <li>1 tbsp Butter</li>
+        </ul>
+    </fieldset>
+
+    <!-- Recipe Steps go here -->
+    <fieldset class="recipe-fieldset">
+        <h3>Steps:</h3>
+        <ol>
+            <li>Heat a pan over medium heat.</li>
+            <li>Butter one side of each bread slice.</li>
+            <li>Place one slice butter-side down in the pan.</li>
+            <li>Add the cheese slices on top, then place the second bread slice butter-side up.</li>
+            <li>Cook until the bottom is golden brown, flip, and cook until the other side is golden and cheese is melted.</li>
+        </ol>
+    </fieldset>
+
+</body>
+
+</html>
