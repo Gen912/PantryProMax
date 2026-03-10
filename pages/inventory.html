@@ -148,7 +148,7 @@
 
         // var theButtons = '<div class="myDiv"><button type="button" class="button increaseButton" onclick="increaseIngredient(this)">+</button><button type="button" class="button decreaseButton" onclick="decreaseIngredient(this)">-</button><button type="button" class="button removeButton" onclick="removeIngredient(this)">Remove</button></div>'
         var theButtons = '<button type="button" class="button removeButton" onclick="removeIngredient(this)">Remove</button></div>'
-
+        var ingredientsList = []
 
         function escapeHtml(value) {
             return String(value)
@@ -286,14 +286,16 @@
             var newList = []
             // This makes a new list minus the removed ingredient
             for (i in ingredientsList){
-                if (ingredientsList[i][0] != cell[0].innerHTML){
+                if (ingredientsList[i].name != cell[0].innerHTML){
                     newList.push(ingredientsList[i])
                 }
+                
             }
+            // console.log(cell[0].innerHTML)
             // console.log(ingredientsList);
             // This makes the old list a clone of the new one
             ingredientsList = structuredClone(newList);
-
+            renderIngredients(ingredientsList);
             // Removes the table row
             row.remove();
 
@@ -376,8 +378,9 @@
                     { name: 'Tomatoes', category: 'Vegetables', quantity: 6, unit: 'pieces', expiryDate: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString(), userName: 'Bob Johnson' },
                     { name: 'Rice', category: 'Grains', quantity: 1, unit: 'kg', expiryDate: '', userName: 'Alice Williams' }
                 ];
-                renderIngredients(sampleIngredients);
-                statusMessageEl.textContent = `Showing ${sampleIngredients.length} sample ingredients (sign in to view your actual inventory).`;
+                ingredientsList = structuredClone(sampleIngredients)
+                renderIngredients(ingredientsList);
+                statusMessageEl.textContent = `Showing ${ingredientsList.length} sample ingredients (sign in to view your actual inventory).`;
                 return;
             }
             else{
