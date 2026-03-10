@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Details</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+            padding-top: 20px;
+            /* Gives some space from the top, starting from top middle */
+            background-color: rgb(218, 251, 216);
+        }
+
+        .recipe-fieldset {
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            padding: 20px;
+            width: 50%;
+            max-width: 400px;
+            margin: 20px auto;
+            /* Centers the fieldset horizontally and separates them */
+            background-color: white;
+            text-align: left;
+            /* Aligns content inside the fieldbox to the left */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .recipe-fieldset h3 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .recipe-fieldset ul,
+        .recipe-fieldset ol {
+            padding-left: 20px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        /* Navigate to meal Generation page*/
+        .back-btn {
+            background: none;
+            border: none;
+            color: rgb(9, 102, 243);
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 10px 20px;
+            font-family: inherit;
+        }
+
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <button type="button" class="back-btn" onclick="window.location.href='mealgenration.html#generated'">← Back to
+        Recipes</button>
+
+    <h2 style="margin-top: 10px;">Chicken Salad</h2>
+
+    <!-- Recipe Ingredients go here -->
+    <fieldset class="recipe-fieldset">
+        <h3>Ingredients:</h3>
+        <ul>
+            <li>1 Chicken Breast</li>
+            <li>100g Lettuce</li>
+            <li>30ml Salad Dressing</li>
+        </ul>
+    </fieldset>
+
+    <!-- Recipe Steps go here -->
+    <fieldset class="recipe-fieldset">
+        <h3>Steps:</h3>
+        <ol>
+            <li>Grill or pan-fry the chicken breast until cooked through.</li>
+            <li>Slice the cooked chicken into bite-sized pieces.</li>
+            <li>Wash and chop the lettuce.</li>
+            <li>Toss the lettuce and chicken together in a bowl.</li>
+            <li>Drizzle with salad dressing and serve.</li>
+        </ol>
+    </fieldset>
+
+</body>
+
+</html>
