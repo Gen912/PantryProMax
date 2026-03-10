@@ -166,8 +166,17 @@
             const token = readAuthToken();
 
             if (!token) {
-                statusMessageEl.textContent = 'No auth token found. Sign in first so ingredients can be loaded.';
-                rowsEl.innerHTML = '<tr><td colspan="5" class="empty-state">Sign in to view your inventory.</td></tr>';
+                // Display sample ingredients for testing without authentication
+                const sampleIngredients = [
+                    { name: 'Milk', category: 'Dairy', quantity: 2, unit: 'L', expiryDate: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString() },
+                    { name: 'Eggs', category: 'Dairy', quantity: 12, unit: 'pieces', expiryDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString() },
+                    { name: 'Bread', category: 'Bakery', quantity: 1, unit: 'loaf', expiryDate: new Date().toISOString() },
+                    { name: 'Chicken Breast', category: 'Meat', quantity: 500, unit: 'g', expiryDate: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString() },
+                    { name: 'Tomatoes', category: 'Vegetables', quantity: 6, unit: 'pieces', expiryDate: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString() },
+                    { name: 'Rice', category: 'Grains', quantity: 1, unit: 'kg', expiryDate: '' }
+                ];
+                renderIngredients(sampleIngredients);
+                statusMessageEl.textContent = `Showing ${sampleIngredients.length} sample ingredients (sign in to view your actual inventory).`;
                 return;
             }
 
