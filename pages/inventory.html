@@ -240,6 +240,7 @@
         function newIngredient(){
             var ingredientName = document.getElementById("ingredient").value;
             var amount = document.getElementById("amount").value;
+            // Checks if ingredient name is empty doesn't do anything if it is
             if (ingredientName != ""){
 
                 var row = table.insertRow(-1);
@@ -249,6 +250,7 @@
 
                 // These use the values from the input boxes
                 cell1.innerHTML = ingredientName;
+                // Empty field checker for amount defaults to 0 if user doesn't input a number
                 if (amount != ""){
                     cell2.innerHTML = amount;
                 } else{
@@ -272,14 +274,19 @@
             var row = buttonCur.closest("tr");
             cell = row.cells
             var newList = []
+            // This makes a new list minus the removed ingredient
             for (i in ingredientsList){
                 if (ingredientsList[i][0] != cell[0].innerHTML){
                     newList.push(ingredientsList[i])
                 }
             }
             // console.log(ingredientsList);
+            // This makes the old list a clone of the new one
             ingredientsList = structuredClone(newList);
+
+            // Removes the table row
             row.remove();
+
             // console.log(ingredientsList);
 
 
@@ -292,7 +299,8 @@
             cell = row.cells
             if (Number(cell[1].innerHTML) > 0) {
                 // ingredientsList[ingredientsList.find(cell[0].innerHTML)][1] -= 1
-                cell[1].innerHTML = Number(cell[1].innerHTML) - 1
+                // This decreases the number directly in the table and also in the array
+                cell[1].innerHTML = Number(cell[1].innerHTML) - 1 // This part is obsolete if we modify the array only
                 ingredientsList[ingredientFinder(cell[0].innerHTML, ingredientsList)][1] -= 1
             }
 
@@ -305,10 +313,11 @@
             // var table = document.getElementById("Ingredients");
             var row = buttonCur.closest("tr");
             cell = row.cells
-            cell[1].innerHTML = Number(cell[1].innerHTML) + 1
+            // This increases the number directly in the table and also in the array
+            cell[1].innerHTML = Number(cell[1].innerHTML) + 1 // This part is obsolete if we modify the array only
             ingredientsList[ingredientFinder(cell[0].innerHTML, ingredientsList)][1] += 1
 
-            console.log(ingredientsList[ingredientFinder(cell[0].innerHTML, ingredientsList)])
+            // console.log(ingredientsList[ingredientFinder(cell[0].innerHTML, ingredientsList)])
 
         }
 
@@ -325,12 +334,14 @@
             return null
         }
 
+        // This function shows the ingredient entry thing
         function showAdd(){
-            var showing = document.getElementById("IngredientEntry");
-            var hiding = document.getElementById("IngredientShow");
+            var showing = document.getElementById("IngredientEntry"); // The ingredient entry boxes
+            var hiding = document.getElementById("IngredientShow"); // The Add ingredient button
+            // Shows the hidden  one and hides the showing one
             showing.hidden = false;
             hiding.hidden = true;
-            console.log(showing);
+            // console.log(showing);
         }
 
 
