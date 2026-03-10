@@ -1,42 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recipe Details</title>
+    <title>Simple Fruit Salad - Pantry ProMax</title>
+    <link rel="stylesheet" href="pantry-theme.css">
     <style>
-        body {
-            margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            text-align: center;
-            padding-top: 20px;
-            /* Gives some space from the top, starting from top middle */
-            background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('Assets/bckgrnd-signin.jpg');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            color: white;
+        .back-btn {
+            background: none;
+            border: none;
+            color: #de8920;
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 10px 0;
+            font-family: inherit;
+            font-weight: bold;
         }
 
+        .back-btn:hover {
+            color: #f1a23d;
+            text-decoration: underline;
+        }
+        
         .recipe-fieldset {
-            border: 2px solid #ccc;
+            border: 1px solid #d7dfef;
             border-radius: 8px;
-            padding: 20px;
-            width: 50%;
-            max-width: 400px;
-            margin: 20px auto;
-            /* Centers the fieldset horizontally and separates them */
+            padding: 24px;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto 24px;
             background-color: white;
             text-align: left;
-            /* Aligns content inside the fieldbox to the left */
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            color: #333;
         }
 
         .recipe-fieldset h3 {
             margin-top: 0;
-            color: #333;
+            color: #0f235f;
             border-bottom: 2px solid #eee;
             padding-bottom: 10px;
         }
@@ -44,57 +44,92 @@
         .recipe-fieldset ul,
         .recipe-fieldset ol {
             padding-left: 20px;
-            color: #555;
+            color: #4b5f92;
             line-height: 1.6;
             margin-bottom: 0;
         }
-
-        /* Navigate to meal Generation page*/
-        .back-btn {
-            background: none;
-            border: none;
-            color: rgb(222, 137, 32);
-            font-size: 1.1rem;
-            cursor: pointer;
-            padding: 10px 20px;
-            font-family: inherit;
-        }
-
-        .back-btn:hover {
-            text-decoration: underline;
-        }
     </style>
 </head>
-
 <body>
-    <button type="button" class="back-btn" onclick="window.location.href='mealgenration.html#generated'">← Back to
-        Recipes</button>
+    <header class="top-contact">
+        <div class="contact-info">
+            <div class="contact-item"><span>&#9742;</span><a href="tel:123-456-7890">123-456-7890</a></div>
+            <div class="contact-item"><span>&#9993;</span><a href="mailto:support@pantrypromax.com">support@pantrypromax.com</a></div>
+        </div>
+        <a class="top-action" href="inventory.html">Check Inventory</a>
+    </header>
 
-    <h2 style="margin-top: 10px;">Simple Fruit Salad</h2>
+    <div class="main-nav">
+        <p class="brand">Pantry ProMax</p>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="inventory.html">Inventory</a>
+            <a class="active" href="mealgenration.html">Meal Generation</a>
+            <a href="signin.html">Sign In</a>
+            <a href="register.html">Register</a>
+        </nav>
+    </div>
 
-    <!-- Recipe Ingredients go here -->
-    <fieldset class="recipe-fieldset">
-        <h3>Ingredients:</h3>
-        <ul>
-            <li>1 Apple</li>
-            <li>1 Banana</li>
-            <li>1 cup Grapes</li>
-            <li>1 tbsp Honey (optional)</li>
-        </ul>
-    </fieldset>
+    <main class="page-shell">
+        <section class="hero" style="background-image: url('Assets/bckgrnd-signin.jpg'); min-height: 200px;">
+            <div class="hero-inner">
+                <h1>Recipe Details</h1>
+                <p>Simple meals from your pantry ingredients.</p>
+            </div>
+        </section>
 
-    <!-- Recipe Steps go here -->
-    <fieldset class="recipe-fieldset">
-        <h3>Steps:</h3>
-        <ol>
-            <li>Wash the apple and grapes.</li>
-            <li>Core and chop the apple into bite-sized pieces.</li>
-            <li>Peel and slice the banana.</li>
-            <li>Mix the apple, banana, and grapes in a large bowl.</li>
-            <li>Drizzle with honey if desired and toss gently before serving.</li>
-        </ol>
-    </fieldset>
+        <section class="section">
+            <div class="panel">
+                <button type="button" class="back-btn" onclick="window.location.href='mealgenration.html#generated'">← Back to Recipes</button>
 
+                <h2 style="margin-top: 10px; color: #0f235f; text-align: center;">Simple Fruit Salad</h2>
+
+                <fieldset class="recipe-fieldset">
+                    <h3>Ingredients:</h3>
+                    <ul>
+                        <li>1 Apple</li>
+                        <li>1 Banana</li>
+                        <li>1 cup Grapes</li>
+                        <li>1 tbsp Honey (optional)</li>
+                    </ul>
+                </fieldset>
+
+                <fieldset class="recipe-fieldset">
+                    <h3>Steps:</h3>
+                    <ol>
+                        <li>Wash the apple and grapes.</li>
+                        <li>Core and chop the apple into bite-sized pieces.</li>
+                        <li>Peel and slice the banana.</li>
+                        <li>Mix the apple, banana, and grapes in a large bowl.</li>
+                        <li>Drizzle with honey if desired and toss gently before serving.</li>
+                    </ol>
+                </fieldset>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="inner">
+            <section>
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="inventory.html">Inventory</a></li>
+                    <li><a href="mealgenration.html">Meal Generation</a></li>
+                </ul>
+            </section>
+            <section>
+                <h3>Support</h3>
+                <p><a href="mailto:support@pantrypromax.com">support@pantrypromax.com</a></p>
+                <p><a href="tel:123-456-7890">123-456-7890</a></p>
+            </section>
+            <section>
+                <h3>Account</h3>
+                <p><a href="signin.html">Sign In</a></p>
+                <p><a href="register.html">Register</a></p>
+            </section>
+        </div>
+        <div class="footer-bottom">&copy; 2026 Pantry ProMax. All rights reserved.</div>
+    </footer>
 </body>
-
 </html>
