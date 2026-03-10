@@ -6,6 +6,83 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inventory</title>
     <link rel="stylesheet" href="pantry-theme.css">
+    <style>
+        .inventory-controls {
+            margin-bottom: 16px;
+            padding: 14px;
+            border: 1px solid #d7dfef;
+            border-radius: 8px;
+            background: #f9fbff;
+        }
+
+        .inventory-form {
+            display: grid;
+            gap: 10px;
+            grid-template-columns: repeat(6, minmax(110px, 1fr));
+            align-items: end;
+        }
+
+        .inventory-form .field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .inventory-form label {
+            font-size: 0.86rem;
+            color: #1f376f;
+        }
+
+        .inventory-form input,
+        .inventory-form select {
+            border: 1px solid #c5d2ed;
+            border-radius: 6px;
+            padding: 8px 10px;
+            font-family: inherit;
+        }
+
+        .inventory-form .actions {
+            display: flex;
+            align-items: end;
+            height: 100%;
+        }
+
+        .inventory-form .btn {
+            width: 100%;
+            background: #0f6b38;
+            color: #ffffff;
+        }
+
+        .inventory-form .btn:hover {
+            background: #18894b;
+        }
+
+        .remove-btn {
+            background: #9f1c1c;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 10px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .remove-btn:hover {
+            background: #c52727;
+        }
+
+        .inventory-feedback {
+            margin: 0 0 10px;
+            color: #4b5f92;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 980px) {
+            .inventory-form {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -43,6 +120,56 @@
                     <p id="statusMessage" class="inventory-status">Loading ingredients...</p>
                 </div>
 
+                <div class="inventory-controls">
+                    <p id="formMessage" class="inventory-feedback">Add ingredients by name, category, quantity, unit, and expiry date.</p>
+                    <form id="addIngredientForm" class="inventory-form">
+                        <div class="field">
+                            <label for="ingredientName">Name</label>
+                            <input type="text" id="ingredientName" required>
+                        </div>
+                        <div class="field">
+                            <label for="ingredientCategory">Category</label>
+                            <select id="ingredientCategory">
+                                <option value="Other">Other</option>
+                                <option value="Produce">Produce</option>
+                                <option value="Meat">Meat</option>
+                                <option value="Dairy">Dairy</option>
+                                <option value="Frozen">Frozen</option>
+                                <option value="Seafood">Seafood</option>
+                                <option value="Spices">Spices</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="ingredientQuantity">Quantity</label>
+                            <input type="number" id="ingredientQuantity" min="0" step="1" required>
+                        </div>
+                        <div class="field">
+                            <label for="ingredientUnit">Unit</label>
+                            <select id="ingredientUnit" required>
+                                <option value="count">count</option>
+                                <option value="g">g</option>
+                                <option value="kg">kg</option>
+                                <option value="ml">ml</option>
+                                <option value="l">l</option>
+                                <option value="tbsp">tbsp</option>
+                                <option value="tsp">tsp</option>
+                                <option value="cup">cup</option>
+                                <option value="oz">oz</option>
+                                <option value="lb">lb</option>
+                                <option value="bunch">bunch</option>
+                                <option value="pack">pack</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="ingredientExpiry">Expiry Date</label>
+                            <input type="date" id="ingredientExpiry">
+                        </div>
+                        <div class="actions">
+                            <button type="submit" class="btn">Add Ingredient</button>
+                        </div>
+                    </form>
+                </div>
+
                 <div class="table-wrap">
                     <table>
                         <thead>
@@ -52,11 +179,12 @@
                                 <th>Quantity</th>
                                 <th>Expiry Date</th>
                                 <th>Status</th>
+                                <th>Actions</th>
                             </tr>
                         </thead>
                         <tbody id="inventoryRows">
                             <tr>
-                                <td colspan="5" class="empty-state">Loading...</td>
+                                <td colspan="6" class="empty-state">Loading...</td>
                             </tr>
                         </tbody>
                     </table>
@@ -70,6 +198,8 @@
     <script>
         const rowsEl = document.getElementById('inventoryRows');
         const statusMessageEl = document.getElementById('statusMessage');
+        const formMessageEl = document.getElementById('formMessage');
+        const addIngredientFormEl = document.getElementById('addIngredientForm');
         const REFRESH_LABEL_MS = 1000;
 
         function escapeHtml(value) {
@@ -137,7 +267,7 @@
 
         function renderIngredients(ingredients) {
             if (!ingredients.length) {
-                rowsEl.innerHTML = '<tr><td colspan="5" class="empty-state">No ingredients found. Add one to start tracking expiry.</td></tr>';
+                rowsEl.innerHTML = '<tr><td colspan="6" class="empty-state">No ingredients found. Add one to start tracking expiry.</td></tr>';
                 return;
             }
 
@@ -147,6 +277,7 @@
                 const escapedCategory = escapeHtml(ingredient.category || 'Other');
                 const quantityText = escapeHtml(`${ingredient.quantity ?? '-'} ${ingredient.unit || ''}`.trim());
                 const escapedExpiry = escapeHtml(expiryValue);
+                const ingredientId = escapeHtml(ingredient._id || '');
 
                 return `
                     <tr>
@@ -155,6 +286,7 @@
                         <td>${quantityText}</td>
                         <td>${formatDate(expiryValue)}</td>
                         <td><span class="badge" data-expiry-value="${escapedExpiry}"></span></td>
+                        <td><button type="button" class="remove-btn" data-ingredient-id="${ingredientId}">Remove</button></td>
                     </tr>
                 `;
             }).join('');
@@ -167,9 +299,13 @@
 
             if (!token) {
                 statusMessageEl.textContent = 'No auth token found. Sign in first so ingredients can be loaded.';
-                rowsEl.innerHTML = '<tr><td colspan="5" class="empty-state">Sign in to view your inventory.</td></tr>';
+                rowsEl.innerHTML = '<tr><td colspan="6" class="empty-state">Sign in to view your inventory.</td></tr>';
+                addIngredientFormEl.querySelector('button[type="submit"]').disabled = true;
+                formMessageEl.textContent = 'Sign in first before adding ingredients.';
                 return;
             }
+
+            addIngredientFormEl.querySelector('button[type="submit"]').disabled = false;
 
             try {
                 const response = await fetch('/api/ingredients', {
@@ -188,9 +324,103 @@
                 statusMessageEl.textContent = `Loaded ${ingredients.length} ingredient${ingredients.length === 1 ? '' : 's'}.`; 
             } catch (error) {
                 statusMessageEl.textContent = error.message;
-                rowsEl.innerHTML = '<tr><td colspan="5" class="empty-state">Could not load inventory right now.</td></tr>';
+                rowsEl.innerHTML = '<tr><td colspan="6" class="empty-state">Could not load inventory right now.</td></tr>';
             }
         }
+
+        function normalizeExpiryDate(rawDate) {
+            if (!rawDate) {
+                return null;
+            }
+            return `${rawDate}T00:00:00.000Z`;
+        }
+
+        async function addIngredient(event) {
+            event.preventDefault();
+            const token = readAuthToken();
+            if (!token) {
+                formMessageEl.textContent = 'Sign in first before adding ingredients.';
+                return;
+            }
+
+            const name = document.getElementById('ingredientName').value.trim();
+            const category = document.getElementById('ingredientCategory').value.trim();
+            const quantity = Number(document.getElementById('ingredientQuantity').value);
+            const unit = document.getElementById('ingredientUnit').value;
+            const expiryDate = normalizeExpiryDate(document.getElementById('ingredientExpiry').value);
+
+            if (!name || Number.isNaN(quantity) || quantity < 0 || !unit) {
+                formMessageEl.textContent = 'Please enter valid name, quantity, and unit.';
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/ingredients', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        name,
+                        category,
+                        quantity,
+                        unit,
+                        ...(expiryDate ? { expiryDate } : {})
+                    })
+                });
+
+                const payload = await response.json();
+                if (!response.ok) {
+                    throw new Error(payload.message || 'Failed to add ingredient.');
+                }
+
+                formMessageEl.textContent = `Added ${name}.`;
+                addIngredientFormEl.reset();
+                await loadIngredients();
+            } catch (error) {
+                formMessageEl.textContent = error.message;
+            }
+        }
+
+        async function removeIngredient(ingredientId) {
+            const token = readAuthToken();
+            if (!token || !ingredientId) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/ingredients/${ingredientId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                });
+
+                const payload = await response.json();
+                if (!response.ok) {
+                    throw new Error(payload.message || 'Failed to remove ingredient.');
+                }
+
+                formMessageEl.textContent = 'Ingredient removed.';
+                await loadIngredients();
+            } catch (error) {
+                formMessageEl.textContent = error.message;
+            }
+        }
+
+        addIngredientFormEl.addEventListener('submit', addIngredient);
+
+        rowsEl.addEventListener('click', (event) => {
+            const target = event.target;
+            if (!(target instanceof HTMLElement)) {
+                return;
+            }
+            if (target.matches('.remove-btn')) {
+                const ingredientId = target.getAttribute('data-ingredient-id');
+                removeIngredient(ingredientId);
+            }
+        });
 
         loadIngredients();
         setInterval(updateExpiryBadges, REFRESH_LABEL_MS);
