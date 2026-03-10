@@ -6,6 +6,54 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inventory</title>
     <link rel="stylesheet" href="pantry-theme.css">
+    <style>
+    /* This is Ali's Stuff */
+    .increaseButton {
+    background-color: rgb(0, 0, 156);
+    color: white;
+    /* border-radius: 0%; */
+    }
+    .decreaseButton {
+        background-color: rgb(156, 2, 2);
+        /* border-radius: 0%; */
+    }
+
+    .removeButton {
+        background-color: rgb(255, 0, 0);
+        border-radius: 50%;
+    }
+
+    .increaseButton:hover {
+    background-color: blue;
+    color: white;
+    }
+
+    .decreaseButton:hover {
+    background-color: #ff0000;
+    color: white;
+    }
+
+    .removeButton:hover {
+    background-color: #550000;
+    color: white;
+    }
+
+    .newIngredient{
+        background-color: #28921ca5;
+    }
+
+    .newIngredient:hover{
+        background-color: #1aff00a5;
+        color: white;
+    }
+
+    .myDiv {
+        text-align: center;
+    }
+    </style>
+
+
+
 </head>
 
 <body>
@@ -61,6 +109,21 @@
                             </tr>
                         </tbody>
                     </table>
+
+                        <!-- These are the buttons at the bottom. Also Ali's Stuff-->
+                    <div class="myDiv" id="IngredientEntry" hidden>
+                        <!-- This is the input boxes -->
+                        Ingredient: <input type="text" id="ingredient" value="">
+                        Amount: <input type="text" id="amount" value="">
+                        <button type="button" class="button increaseButton" onclick="newIngredient()">+</button>
+                        <!-- <button type="button" class="button decreaseButton" onclick="removeIngredientBottom()">-</button> -->
+                    </div>
+
+                        <div class="myDiv" id="IngredientShow">
+                            <button type="button" class="button newIngredient" onclick="showAdd()">Add Ingredient</button>
+                        </div>
+
+
                 </div>
             </div>
         </section>
@@ -72,6 +135,10 @@
         const rowsEl = document.getElementById('inventoryRows');
         const statusMessageEl = document.getElementById('statusMessage');
         const REFRESH_LABEL_MS = 1000;
+
+        var theButtons = '<div class="myDiv"><button type="button" class="button increaseButton" onclick="increaseIngredient(this)">+</button><button type="button" class="button decreaseButton" onclick="decreaseIngredient(this)">-</button><button type="button" class="button removeButton" onclick="removeIngredient(this)">Remove</button></div>'
+
+
 
         function escapeHtml(value) {
             return String(value)
@@ -158,12 +225,118 @@
                         <td>${formatDate(expiryValue)}</td>
                         <td><span class="badge" data-expiry-value="${escapedExpiry}"></span></td>
                         <td>${userName}</td>
+                        <td><div class="myDiv"><button type="button" class="button increaseButton" onclick="increaseIngredient(this)">+</button><button type="button" class="button decreaseButton" onclick="decreaseIngredient(this)">-</button><button type="button" class="button removeButton" onclick="removeIngredient(this)">Remove</button></div></td>
                     </tr>
                 `;
             }).join('');
 
             updateExpiryBadges();
         }
+
+
+        // Ali's functions start here
+                // Bottom button functions starts here
+        // This function adds a ingredient at the bottom. Currently used by all plus buttons
+        function newIngredient(){
+            var ingredientName = document.getElementById("ingredient").value;
+            var amount = document.getElementById("amount").value;
+            if (ingredientName != ""){
+
+                var row = table.insertRow(-1);
+                var cell1 = row.insertCell(0);
+                var cell2 = row.insertCell(1);
+                var cell3 = row.insertCell(2);
+
+                // These use the values from the input boxes
+                cell1.innerHTML = ingredientName;
+                if (amount != ""){
+                    cell2.innerHTML = amount;
+                } else{
+                    cell2.innerHTML = 0;
+                    amount = 0;
+                }
+                // This line is used to add the + and - buttons at the sides of ingredients
+                cell3.innerHTML = theButtons;
+                ingredientsList.push([ingredientName, amount])
+                tableSize += 1;
+            }    
+        }
+
+         // Bottom button functions ends here
+
+        // Side button functions start here
+
+
+        // This function removes the ingredient from the list
+        function removeIngredient(buttonCur) {
+            var row = buttonCur.closest("tr");
+            cell = row.cells
+            var newList = []
+            for (i in ingredientsList){
+                if (ingredientsList[i][0] != cell[0].innerHTML){
+                    newList.push(ingredientsList[i])
+                }
+            }
+            // console.log(ingredientsList);
+            ingredientsList = structuredClone(newList);
+            row.remove();
+            // console.log(ingredientsList);
+
+
+        }
+
+        // This function is used by the minus buttons at the side of the ingredients this removes that ingredient from the table
+        function decreaseIngredient(buttonCur){
+            // var table = document.getElementById("Ingredients");
+            var row = buttonCur.closest("tr");
+            cell = row.cells
+            if (Number(cell[1].innerHTML) > 0) {
+                // ingredientsList[ingredientsList.find(cell[0].innerHTML)][1] -= 1
+                cell[1].innerHTML = Number(cell[1].innerHTML) - 1
+                ingredientsList[ingredientFinder(cell[0].innerHTML, ingredientsList)][1] -= 1
+            }
+
+            console.log(ingredientsList[ingredientFinder(cell[0].innerHTML, ingredientsList)])
+        }
+
+
+        // This function is used by the plus buttons at the side of the ingredients this removes that ingredient from the table
+        function increaseIngredient(buttonCur){
+            // var table = document.getElementById("Ingredients");
+            var row = buttonCur.closest("tr");
+            cell = row.cells
+            cell[1].innerHTML = Number(cell[1].innerHTML) + 1
+            ingredientsList[ingredientFinder(cell[0].innerHTML, ingredientsList)][1] += 1
+
+            console.log(ingredientsList[ingredientFinder(cell[0].innerHTML, ingredientsList)])
+
+        }
+
+        // Side button functions end here here
+
+        // ingItem is a ingredient name, ingList is a list of lists
+        function ingredientFinder(ingItem, ingList){
+            for (i in ingList){
+                if (ingList[i][0] == ingItem){
+                    return i
+                }
+            }
+            // This part is used for troubleshooting if no ingredient is found
+            return null
+        }
+
+        function showAdd(){
+            var showing = document.getElementById("IngredientEntry");
+            var hiding = document.getElementById("IngredientShow");
+            showing.hidden = false;
+            hiding.hidden = true;
+            console.log(showing);
+        }
+
+
+        // Ali's functions end here
+
+
 
         async function loadIngredients() {
             const token = readAuthToken();
