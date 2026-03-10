@@ -124,17 +124,14 @@
                     </table>
 
                         <!-- These are the buttons at the bottom. Also Ali's Stuff-->
-                    <div class="myDiv" id="IngredientEntry" hidden>
+                    <div class="myDiv" id="IngredientEntry">
                         <!-- This is the input boxes -->
-                        Ingredient: <input type="text" id="ingredient" value="">
-                        Amount: <input type="text" id="amount" value="">
-                        <button type="button" class="button increaseButton" onclick="newIngredient()">+</button>
-                        <!-- <button type="button" class="button decreaseButton" onclick="removeIngredientBottom()">-</button> -->
+                         <!-- They are all hidden individually -->
+                        <p id="ingtext" hidden>Ingredient:</p> <input type="text" id="ingredient" value="" hidden>
+                        <p id="amttext" hidden>Amount:</p> <input type="text" id="amount" value="" hidden>
+                        <button type="button" id="addButton" class="button increaseButton" onclick="newIngredient()" hidden>+</button>
+                        <button type="button" id="IngredientShow" class="button newIngredient" onclick="showAdd()">Add Ingredient</button>
                     </div>
-
-                        <div class="myDiv" id="IngredientShow">
-                            <button type="button" class="button newIngredient" onclick="showAdd()">Add Ingredient</button>
-                        </div>
 
 
                 </div>
@@ -149,8 +146,8 @@
         const statusMessageEl = document.getElementById('statusMessage');
         const REFRESH_LABEL_MS = 1000;
 
-        var theButtons = '<div class="myDiv"><button type="button" class="button increaseButton" onclick="increaseIngredient(this)">+</button><button type="button" class="button decreaseButton" onclick="decreaseIngredient(this)">-</button><button type="button" class="button removeButton" onclick="removeIngredient(this)">Remove</button></div>'
-
+        // var theButtons = '<div class="myDiv"><button type="button" class="button increaseButton" onclick="increaseIngredient(this)">+</button><button type="button" class="button decreaseButton" onclick="decreaseIngredient(this)">-</button><button type="button" class="button removeButton" onclick="removeIngredient(this)">Remove</button></div>'
+        var theButtons = '<button type="button" class="button removeButton" onclick="removeIngredient(this)">Remove</button></div>'
 
 
         function escapeHtml(value) {
@@ -238,7 +235,7 @@
                         <td>${formatDate(expiryValue)}</td>
                         <td><span class="badge" data-expiry-value="${escapedExpiry}"></span></td>
                         <td>${userName}</td>
-                        <td><div class="myDiv"><button type="button" class="button increaseButton" onclick="increaseIngredient(this)">+</button><button type="button" class="button decreaseButton" onclick="decreaseIngredient(this)">-</button><button type="button" class="button removeButton" onclick="removeIngredient(this)">Remove</button></div></td>
+                        <td>${theButtons}</td>
                     </tr>
                 `;
             }).join('');
@@ -349,14 +346,18 @@
 
         // This function shows the ingredient entry thing
         function showAdd(){
-            var showing = document.getElementById("IngredientEntry"); // The ingredient entry boxes
+            var gonnaShow = ["addButton", "ingtext", "amttext", "ingredient", "amount"]
+     
             var hiding = document.getElementById("IngredientShow"); // The Add ingredient button
             // Shows the hidden  one and hides the showing one
-            showing.hidden = false;
+            gonnaShow.forEach(element => {
+                var showing = document.getElementById(element); // The ingredient entry boxes
+                showing.hidden = false;
+            });
+            
             hiding.hidden = true;
             // console.log(showing);
         }
-
 
         // Ali's functions end here
 
@@ -367,7 +368,7 @@
 
             if (!token) {
                 // Display sample ingredients for testing without authentication
-                const sampleIngredients = [
+                var sampleIngredients = [
                     { name: 'Milk', category: 'Dairy', quantity: 2, unit: 'L', expiryDate: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString(), userName: 'John Doe' },
                     { name: 'Eggs', category: 'Dairy', quantity: 12, unit: 'pieces', expiryDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(), userName: 'John Doe' },
                     { name: 'Bread', category: 'Bakery', quantity: 1, unit: 'loaf', expiryDate: new Date().toISOString(), userName: 'Jane Smith' },
@@ -378,6 +379,9 @@
                 renderIngredients(sampleIngredients);
                 statusMessageEl.textContent = `Showing ${sampleIngredients.length} sample ingredients (sign in to view your actual inventory).`;
                 return;
+            }
+            else{
+                document.getElementById("IngredientShow").hidden = true;
             }
 
             try {
