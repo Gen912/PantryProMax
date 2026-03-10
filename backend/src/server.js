@@ -2,9 +2,8 @@ import express from 'express';
 import path from 'path';
 import dotenv from 'dotenv';
 import connectDB from './config/database.js';
-import { registerUser, loginUser, logoutUser } from './controllers/user.controller.js';
-import { createIngredient, getUserIngredients, updateIngredient, deleteIngredient } from './controllers/ingredient.controller.js';
-import { protectRoute } from './middlewares/auth.middleware.js';
+import userRoutes from './routes/user.route.js';
+import ingredientRoutes from './routes/ingredient.route.js';
 
 dotenv.config();
 
@@ -30,15 +29,10 @@ app.get('/inventory', (req, res) => {
 
 
 // User routes
-app.post('/api/users/register', registerUser);
-app.post('/api/users/login', loginUser);
-app.post('/api/users/logout', protectRoute, logoutUser);
+app.use('/api/users', userRoutes);
 
 // Ingredient routes (protected - require authentication)
-app.post('/api/ingredients', protectRoute, createIngredient);
-app.get('/api/ingredients', protectRoute, getUserIngredients);
-app.put('/api/ingredients/:ingredientId', protectRoute, updateIngredient);
-app.delete('/api/ingredients/:ingredientId', protectRoute, deleteIngredient);
+app.use('/api/ingredients', ingredientRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
