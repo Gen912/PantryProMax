@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scrambled Eggs - Pantry ProMax</title>
+    <link rel="stylesheet" href="pantry-theme.css">
+    <style>
+        .back-btn {
+            background: none;
+            border: none;
+            color: #de8920;
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 10px 0;
+            font-family: inherit;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            color: #f1a23d;
+            text-decoration: underline;
+        }
+        
+        .recipe-fieldset {
+            border: 1px solid #d7dfef;
+            border-radius: 8px;
+            padding: 24px;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto 24px;
+            background-color: white;
+            text-align: left;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .recipe-fieldset h3 {
+            margin-top: 0;
+            color: #0f235f;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .recipe-fieldset ul,
+        .recipe-fieldset ol {
+            padding-left: 20px;
+            color: #4b5f92;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <header class="top-contact">
+        <div class="contact-info">
+            <div class="contact-item"><span>&#9742;</span><a href="tel:123-456-7890">123-456-7890</a></div>
+            <div class="contact-item"><span>&#9993;</span><a href="mailto:support@pantrypromax.com">support@pantrypromax.com</a></div>
+        </div>
+        <a class="top-action" href="inventory.html">Check Inventory</a>
+    </header>
+
+    <div class="main-nav">
+        <p class="brand">Pantry ProMax</p>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="inventory.html">Inventory</a>
+            <a class="active" href="mealgenration.html">Meal Generation</a>
+            <a href="signin.html">Sign In</a>
+            <a href="register.html">Register</a>
+        </nav>
+    </div>
+
+    <main class="page-shell">
+        <section class="hero" style="background-image: url('Assets/bckgrnd-signin.jpg'); min-height: 200px;">
+            <div class="hero-inner">
+                <h1>Recipe Details</h1>
+                <p>Simple meals from your pantry ingredients.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="panel">
+                <button type="button" class="back-btn" onclick="window.location.href='mealgenration.html#generated'">← Back to Recipes</button>
+
+                <h2 style="margin-top: 10px; color: #0f235f; text-align: center;">Scrambled Eggs</h2>
+
+                <fieldset class="recipe-fieldset">
+                    <h3>Ingredients:</h3>
+                    <ul>
+                        <li>3 Large Eggs</li>
+                        <li>1 tbsp Milk</li>
+                        <li>1/2 tbsp Butter</li>
+                        <li>Salt and pepper to taste</li>
+                    </ul>
+                </fieldset>
+
+                <fieldset class="recipe-fieldset">
+                    <h3>Steps:</h3>
+                    <ol>
+                        <li>Crack the eggs into a bowl, add milk, and whisk until smooth.</li>
+                        <li>Melt the butter in a pan over medium-low heat.</li>
+                        <li>Pour in the egg mixture and let it sit for a few seconds.</li>
+                        <li>Gently pull the eggs across the pan with a spatula to form large curds.</li>
+                        <li>Remove from heat just before they are fully cooked to prevent drying out, season with salt and pepper.</li>
+                    </ol>
+                </fieldset>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="inner">
+            <section>
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="inventory.html">Inventory</a></li>
+                    <li><a href="mealgenration.html">Meal Generation</a></li>
+                </ul>
+            </section>
+            <section>
+                <h3>Support</h3>
+                <p><a href="mailto:support@pantrypromax.com">support@pantrypromax.com</a></p>
+                <p><a href="tel:123-456-7890">123-456-7890</a></p>
+            </section>
+            <section>
+                <h3>Account</h3>
+                <p><a href="signin.html">Sign In</a></p>
+                <p><a href="register.html">Register</a></p>
+            </section>
+        </div>
+        <div class="footer-bottom">&copy; 2026 Pantry ProMax. All rights reserved.</div>
+    </footer>
+</body>
+</html>
