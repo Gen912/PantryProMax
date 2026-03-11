@@ -21,7 +21,7 @@
 
     .increaseButton {
         background-color: #27ae60;
-        width: 100%;
+        width: 90%;
         font-size: x-large;
         color: white;
     }
@@ -70,13 +70,13 @@
     .myTestDiv {
         position: absolute;
         text-align: center;
-        background: rgb(173, 172, 172);
+        background: rgb(206, 85, 85);
         border-radius: 30px;
         gap: 6px;
         display: none;
         justify-content: center;
         flex-wrap: wrap;
-        z-index: 4;
+        z-index: 1;
         width: 25%;
         height: 25%;
         left: 35%;
@@ -85,9 +85,14 @@
     }
     .myTestDiv2 {
         position: absolute;
-        text-align: center;
-        bottom: 30%;
+        text-align: left;
+        /* bottom: auto; */
+        left: 10%;
         gap: 6px;
+    }
+
+    .Category {
+        width: 20%;
     }
 
 
@@ -184,13 +189,40 @@
         </section>
     </main>
 
+    <!-- This is the dark background -->
     <div id="myModal" class="modal">
         <div id="inputForm" class="myTestDiv" hidden>
             <div class="myTestDiv2">
-            <label for="fname">Ingredient:</label><br>
-            <input type="text" id="ingredient" value=""><br><br>
-            <label for="lname">Amount:</label><br>
-            <input type="text" id="amount" value=""><br><br>
+                <!-- The ingredient -->
+            <label for="fname">Ingredient Name:</label><br>
+            <input type="text" id="ingredient" value="">
+            
+            <!-- The drop down of the category of food -->
+            <select name="Category" class="Category" id="foodGroups">
+                <option value="-">-</option>
+                <option value="Grains">Grains</option>
+                <option value="Dairy">Dairy</option>
+                <option value="Meat">Meat</option>
+                <option value="Fruits And Vegetables">Fruits And Vegetables</option>
+            </select>
+
+            <label for="fname">Category</label>
+            <br><br>
+
+            <!-- Quanitity and units -->
+            <label for="lname">Quantity:</label><br>
+            <input type="text" id="amount" value="">
+            
+            <select name="Units" class="Category" id="units">
+                <option value="-">-</option>
+                <option value="g">g</option>
+                <option value="kg">kg</option>
+                <option value="mL">mL</option>
+                <option value="L">L</option>
+            </select>
+            <label for="lname">Units</label>
+            
+            <br><br>
             <button type="button" id="addButton" class="button increaseButton" onclick="newIngredient()">+</button>
             </div>
         </div>
@@ -306,7 +338,9 @@
         // This function adds a ingredient at the bottom. Currently used by all plus buttons
         function newIngredient(){
             var ingredientName = document.getElementById("ingredient").value;
+            var category = document.getElementById("foodGroups").value;
             var amount = document.getElementById("amount").value;
+            var units = document.getElementById("units").value;
             // console.log(ingredientName, amount)
             // Checks if ingredient name is empty doesn't do anything if it is
             if (!isIngredientIn(ingredientsList, ingredientName)){
@@ -318,7 +352,8 @@
                     if (amount == ""){
                         amount = 0;
                     }
-                    ingredientItem = { name: ingredientName, category: '-', quantity: amount, unit: '-', expiryDate: '-', userName: '-' }
+
+                    ingredientItem = { name: ingredientName, category: category, quantity: amount, unit: units, expiryDate: '-', userName: '-' }
 
                     // This line is used to add the + and - buttons at the sides of ingredients
 
