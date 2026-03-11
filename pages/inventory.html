@@ -349,17 +349,19 @@
 
                     // These use the values from the input boxes
                     // Empty field checker for amount defaults to 0 if user doesn't input a number
+                    
                     if (amount == ""){
                         amount = 0;
                     }
-
+                    if (!isNaN(Number(amount))){
                     ingredientItem = { name: ingredientName, category: category, quantity: amount, unit: units, expiryDate: '-', userName: '-' }
 
                     // This line is used to add the + and - buttons at the sides of ingredients
-
+                    
                     ingredientsList.push(ingredientItem)
                     renderIngredients(ingredientsList);
                     hideAdd();
+                }
                 }
                 // console.log(ingredientsList)
             }
