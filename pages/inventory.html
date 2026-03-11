@@ -21,6 +21,8 @@
 
     .increaseButton {
         background-color: #27ae60;
+        width: 100%;
+        font-size: x-large;
         color: white;
     }
 
@@ -63,6 +65,46 @@
         justify-content: center;
         flex-wrap: wrap;
     }
+
+    /* These 2 are the divs for the form */
+    .myTestDiv {
+        position: absolute;
+        text-align: center;
+        background: rgb(173, 172, 172);
+        border-radius: 30px;
+        gap: 6px;
+        display: none;
+        justify-content: center;
+        flex-wrap: wrap;
+        z-index: 4;
+        width: 25%;
+        height: 25%;
+        left: 35%;
+        bottom: 30%;
+        /* visibility: hidden; */
+    }
+    .myTestDiv2 {
+        position: absolute;
+        text-align: center;
+        bottom: 30%;
+        gap: 6px;
+    }
+
+
+    .modal {
+        display: none; /* Hidden by default */
+        position: fixed; /* Stay in place */
+        z-index: 1; /* Sit on top */
+        padding-top: 100px; /* Location of the box */
+        left: 0;
+        top: 0;
+        width: 100%; /* Full width */
+        height: 100%; /* Full height */
+        overflow: auto; /* Enable scroll if needed */
+        background-color: rgb(0,0,0); /* Fallback color */
+        background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+}
+
     </style>
 
 
@@ -89,6 +131,7 @@
         </nav>
     </div>
 
+
     <main class="page-shell">
         <section class="hero" style="background-image: url('Assets/bckgrnd-signin.jpg'); min-height: 250px;">
             <div class="hero-inner">
@@ -96,6 +139,8 @@
                 <p>Expiry labels update automatically in real time as each ingredient passes its expiry date.</p>
             </div>
         </section>
+
+
 
         <section class="section">
             <div class="panel">
@@ -127,9 +172,9 @@
                     <div class="myDiv" id="IngredientEntry">
                         <!-- This is the input boxes -->
                          <!-- They are all hidden individually -->
-                        <p id="ingtext" hidden>Ingredient:</p> <input type="text" id="ingredient" value="" hidden>
-                        <p id="amttext" hidden>Amount:</p> <input type="text" id="amount" value="" hidden>
-                        <button type="button" id="addButton" class="button increaseButton" onclick="newIngredient()" hidden>+</button>
+                        <!-- <p id="ingtext" hidden>Ingredient:</p> <input type="text" id="ingredient" value="" hidden>
+                        <p id="amttext" hidden>Amount:</p> <input type="text" id="amount" value="" hidden> -->
+                        <!-- <button type="button" id="addButton" class="button increaseButton" onclick="newIngredient()" hidden>+</button> -->
                         <button type="button" id="IngredientShow" class="button newIngredient" onclick="showAdd()">Add Ingredient</button>
                     </div>
 
@@ -138,6 +183,18 @@
             </div>
         </section>
     </main>
+
+    <div id="myModal" class="modal">
+        <div id="inputForm" class="myTestDiv" hidden>
+            <div class="myTestDiv2">
+            <label for="fname">Ingredient:</label><br>
+            <input type="text" id="ingredient" value=""><br><br>
+            <label for="lname">Amount:</label><br>
+            <input type="text" id="amount" value=""><br><br>
+            <button type="button" id="addButton" class="button increaseButton" onclick="newIngredient()">+</button>
+            </div>
+        </div>
+    </div>
 
     <footer class="footer-bottom">&copy; 2026 Pantry ProMax</footer>
 
@@ -250,8 +307,8 @@
         function newIngredient(){
             var ingredientName = document.getElementById("ingredient").value;
             var amount = document.getElementById("amount").value;
+            // console.log(ingredientName, amount)
             // Checks if ingredient name is empty doesn't do anything if it is
-            var ingredientItem
             if (!isIngredientIn(ingredientsList, ingredientName)){
                 if (ingredientName != ""){
                     
@@ -267,8 +324,9 @@
 
                     ingredientsList.push(ingredientItem)
                     renderIngredients(ingredientsList);
+                    hideAdd();
                 }
-                console.log(ingredientsList)
+                // console.log(ingredientsList)
             }
             else {
                 console.log("Item Already In List")
@@ -357,18 +415,32 @@
             return null
         }
 
-        // This function shows the ingredient entry thing
+        // This function shows the ingredient entry form
         function showAdd(){
-            var gonnaShow = ["addButton", "ingtext", "amttext", "ingredient", "amount"]
-     
+
+            var showing = document.getElementById("inputForm"); // The input field in the middle of the screen
             var hiding = document.getElementById("IngredientShow"); // The Add ingredient button
-            // Shows the hidden  one and hides the showing one
-            gonnaShow.forEach(element => {
-                var showing = document.getElementById(element); // The ingredient entry boxes
-                showing.hidden = false;
-            });
-            
+            var backgroundDarken = document.getElementById("myModal"); // The dark background
+
+            backgroundDarken.style.display = "inline-flex";
+            showing.style.display = "inline-flex";
+
             hiding.hidden = true;
+            // console.log(showing);
+        }
+
+        // This function hides the ingredient entry form
+        function hideAdd(){
+            var showing = document.getElementById("inputForm"); // The input field in the middle of the screen
+            var hiding = document.getElementById("IngredientShow"); // The Add ingredient button
+            var backgroundDarken = document.getElementById("myModal"); // The dark background
+
+            backgroundDarken.style.display = "none";
+            showing.style.display = "none";
+
+
+
+            hiding.hidden = false;
             // console.log(showing);
         }
 
