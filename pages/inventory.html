@@ -125,6 +125,24 @@
         font-size: 150%;
     }
 
+    .closeButton {
+        position: relative;
+        background-color: #a10000;
+        left: 40%;
+        width: 10%;
+        height: 10%;
+        top: 5%;
+        gap: 10px;
+        z-index: 2;
+        font-size: x-large;
+        color: white;
+        text-align: center;
+    }
+
+    .closeButton:hover {
+        background-color: #ff0000;
+    }
+
     </style>
 
 
@@ -207,11 +225,12 @@
     <!-- This is the dark background -->
     <div id="myModal" class="modal">
         <div id="inputForm" class="myTestDiv" hidden>
+            <button type="button" class="closeButton" onclick=hideAdd()>X</button>
             <div class="myTestDiv2">
                 <!-- The ingredient -->
 
             <label class="inputFormText" for="fname">Ingredient Name:</label><br>
-            <input class="Category1" type="text" id="ingredient" value=""><br>
+            <input class="Category1" type="text" id="ingredient" value=""> <br>
             
             <!-- The drop down of the category of food -->
             <br>
@@ -270,6 +289,7 @@
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
                 .replace(/\"/g, '&quot;')
+                
                 .replace(/'/g, '&#39;');
         }
 
@@ -367,6 +387,9 @@
             var amount = document.getElementById("amount").value;
             var units = document.getElementById("units").value;
             var expiryDateValueRecieved = document.getElementById("expiringDate").value;
+
+            
+
             // console.log(ingredientName, amount)
             // Checks if ingredient name is empty doesn't do anything if it is
             if (!isIngredientIn(ingredientsList, ingredientName)){
@@ -386,6 +409,14 @@
                     
                     ingredientsList.push(ingredientItem)
                     renderIngredients(ingredientsList);
+
+                    // This portion clears the form data after user inputs
+                    document.getElementById("ingredient").value = "";
+                    document.getElementById("foodGroups").value = "-";
+                    document.getElementById("amount").value = "";
+                    document.getElementById("units").value = "-";
+                    document.getElementById("expiringDate").value = "";
+                    
                     hideAdd();
                 }
                 }
