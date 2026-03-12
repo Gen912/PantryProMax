@@ -1,11 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
+    <!-- 
+        Document Metadata
+        Defines encoding, responsive viewport behavior,
+        page title, and links the shared Pantry ProMax stylesheet.
+    -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chicken Salad - Pantry ProMax</title>
+
+    <!-- Main stylesheet used throughout the Pantry ProMax application -->
     <link rel="stylesheet" href="pantry-theme.css">
+
+     <!-- 
+        Page-specific styling
+        Defines styles for the back button and recipe display layout.
+    -->
     <style>
+
+        /* Back navigation button allowing the user to return to the recipe list */
         .back-btn {
             background: none;
             border: none;
@@ -17,11 +32,16 @@
             font-weight: bold;
         }
 
+        /* Hover effect for back button */
         .back-btn:hover {
             color: #f1a23d;
             text-decoration: underline;
         }
         
+        /* 
+            Recipe container styling
+            Displays ingredients and steps in a structured card-like layout.
+        */
         .recipe-fieldset {
             border: 1px solid #d7dfef;
             border-radius: 8px;
@@ -34,6 +54,7 @@
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
 
+        /* Section headings within recipe cards */
         .recipe-fieldset h3 {
             margin-top: 0;
             color: #0f235f;
@@ -41,6 +62,7 @@
             padding-bottom: 10px;
         }
 
+        /* List styling for ingredients and preparation steps */
         .recipe-fieldset ul,
         .recipe-fieldset ol {
             padding-left: 20px;
@@ -51,16 +73,36 @@
     </style>
 </head>
 <body>
+
+    <!-- 
+        Top Contact Header
+        Displays support phone and email information
+        along with a quick link to the user's inventory.
+    -->
     <header class="top-contact">
         <div class="contact-info">
+
+            <!-- Phone contact -->  
             <div class="contact-item"><span>&#9742;</span><a href="tel:123-456-7890">123-456-7890</a></div>
+
+            <!-- Email contact -->
             <div class="contact-item"><span>&#9993;</span><a href="mailto:support@pantrypromax.com">support@pantrypromax.com</a></div>
         </div>
+
+        <!-- Quick navigation button to access pantry inventory -->
         <a class="top-action" href="inventory.html">Check Inventory</a>
     </header>
 
+    <!-- 
+        Main Navigation Bar
+        Allows users to move between major application sections.
+    -->
     <div class="main-nav">
+
+        <!-- Application brand name -->
         <p class="brand">Pantry ProMax</p>
+
+        <!-- Navigation menu -->
         <nav class="nav-links">
             <a href="index.html">Home</a>
             <a href="inventory.html">Inventory</a>
@@ -70,6 +112,10 @@
         </nav>
     </div>
 
+    <!-- 
+        Main Page Container
+        Holds the hero banner and recipe details section.
+    -->
     <main class="page-shell">
         <section class="hero" style="background-image: url('Assets/bckgrnd-signin.jpg'); min-height: 200px;">
             <div class="hero-inner">
@@ -78,12 +124,24 @@
             </div>
         </section>
 
+        <!-- 
+            Recipe Details Section
+            Displays a specific recipe including ingredients
+            and preparation steps.
+        -->     
         <section class="section">
             <div class="panel">
+
+                <!-- Back button to return to recipe list -->
                 <button type="button" class="back-btn" onclick="window.location.href='mealgenration.html#generated'">← Back to Recipes</button>
 
+                <!-- Recipe title -->
                 <h2 style="margin-top: 10px; color: #0f235f; text-align: center;">Chicken Salad</h2>
 
+                <!-- 
+                    Ingredients Section
+                    Lists the required ingredients for the recipe.
+                -->
                 <fieldset class="recipe-fieldset">
                     <h3>Ingredients:</h3>
                     <ul>
@@ -93,6 +151,10 @@
                     </ul>
                 </fieldset>
 
+                <!-- 
+                    Preparation Steps Section
+                    Provides ordered instructions for preparing the meal.
+                -->
                 <fieldset class="recipe-fieldset">
                     <h3>Steps:</h3>
                     <ol>
@@ -107,8 +169,15 @@
         </section>
     </main>
 
+    <!-- 
+        Website Footer
+        Displays quick navigation links, support contact details,
+        and account-related links.
+    -->
     <footer class="site-footer">
         <div class="inner">
+
+            <!-- Quick navigation links -->
             <section>
                 <h3>Quick Links</h3>
                 <ul>
@@ -117,17 +186,23 @@
                     <li><a href="mealgenration.html">Meal Generation</a></li>
                 </ul>
             </section>
+
+            <!-- Support information -->
             <section>
                 <h3>Support</h3>
                 <p><a href="mailto:support@pantrypromax.com">support@pantrypromax.com</a></p>
                 <p><a href="tel:123-456-7890">123-456-7890</a></p>
             </section>
+
+            <!-- Account navigation -->
             <section>
                 <h3>Account</h3>
                 <p><a href="signin.html">Sign In</a></p>
                 <p><a href="register.html">Register</a></p>
             </section>
         </div>
+
+        <!-- Copyright notice -->
         <div class="footer-bottom">&copy; 2026 Pantry ProMax. All rights reserved.</div>
     </footer>
 </body>

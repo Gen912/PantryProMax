@@ -2,23 +2,43 @@
 <html lang="en">
 
 <head>
+    <!-- 
+        Document Metadata
+        Defines character encoding, viewport for responsive design,
+        page title, and external stylesheet for UI styling.
+    -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pantry ProMax</title>
+    <!-- Main stylesheet containing theme and layout styles -->
     <link rel="stylesheet" href="pantry-theme.css">
 </head>
 
 <body>
+    <!-- 
+        Top Contact Header
+        Displays quick contact information such as phone number and email.
+        Also includes a shortcut button allowing users to quickly navigate
+        to the inventory management page.
+    -->
     <header class="top-contact">
         <div class="contact-info">
+            <!-- Phone contact link -->
             <div class="contact-item"><span>&#9742;</span><a href="tel:123-456-7890">123-456-7890</a></div>
             <div class="contact-item"><span>&#9993;</span><a href="mailto:support@pantrypromax.com">support@pantrypromax.com</a></div>
         </div>
         <a class="top-action" href="inventory.html">Check Inventory</a>
     </header>
 
+    <!-- 
+        Main Navigation Bar
+        Contains the application branding and links to all main pages
+        within the Pantry ProMax system.
+    -->
     <div class="main-nav">
+        <!-- Website brand title --> 
         <p class="brand">Pantry ProMax</p>
+        <!-- Navigation menu -->
         <nav class="nav-links">
             <a class="active" href="index.html">Home</a>
             <a href="inventory.html">Inventory</a>
@@ -28,11 +48,18 @@
         </nav>
     </div>
 
+    <!-- 
+        Main Page Content
+        Wrapper container that holds all primary sections of the homepage.
+    -->
     <main class="page-shell">
         <section class="hero" style="background-image: url('Assets/bckgrnd-signin.jpg');">
             <div class="hero-inner">
+                <!-- Main heading introducing the application -->  
                 <h1>Smarter pantry tracking starts here</h1>
+                <!-- Description of the platform features --> 
                 <p>Track ingredients, catch expiry dates at the right time, and turn what you already have into useful meal plans.</p>
+                <!-- Action buttons for user authentication -->
                 <div class="hero-actions">
                     <a class="btn primary" href="signin.html">Sign In</a>
                     <a class="btn secondary" href="register.html">Create Account</a>
@@ -40,17 +67,30 @@
             </div>
         </section>
 
+        <!-- 
+            Feature Section
+            Highlights the core capabilities of Pantry ProMax including
+            expiry tracking, inventory management, and meal planning.
+        -->
         <section class="section">
+            <!-- Section heading -->
             <h2>How Pantry ProMax Helps</h2>
+            <!-- Grid container for feature cards -->
             <div class="card-grid">
-                <article class="info-card">
+
+                <!-- Expiry tracking feature -->  
+                <article class="info-card"> 
                     <h3>Expiry Tracking</h3>
                     <p>Inventory labels update automatically so expired ingredients are easy to spot before planning meals.</p>
                 </article>
+
+                <!-- Inventory management feature -->
                 <article class="info-card">
                     <h3>Inventory Control</h3>
                     <p>Keep your pantry list organized with item category, quantity, units, and expiry date details.</p>
                 </article>
+
+                <!-- Meal planning feature -->
                 <article class="info-card">
                     <h3>Meal Planning</h3>
                     <p>Generate meal ideas from what you have and reduce food waste week by week.</p>
@@ -58,17 +98,31 @@
             </div>
         </section>
 
+        <!-- 
+            Quick Start Section
+            Provides a simple guide explaining how users can begin using
+            the Pantry ProMax system in two steps.
+        -->
         <section class="section">
             <div class="panel">
                 <h2>Start In Two Steps</h2>
+
+                <!-- Step instructions -->
                 <p>1. Sign in and open your inventory page.</p>
                 <p>2. Add ingredients with expiry dates so Pantry ProMax can surface real-time status labels.</p>
             </div>
         </section>
     </main>
 
+    <!-- 
+        Website Footer
+        Displays quick navigation links, support contact information,
+        and account access links.
+    -->
     <footer class="site-footer">
         <div class="inner">
+
+             <!-- Quick navigation links -->
             <section>
                 <h3>Quick Links</h3>
                 <ul>
@@ -77,17 +131,23 @@
                     <li><a href="mealgeneration.html">Meal Generation</a></li>
                 </ul>
             </section>
+
+            <!-- Support contact information -->
             <section>
                 <h3>Support</h3>
                 <p><a href="mailto:support@pantrypromax.com">support@pantrypromax.com</a></p>
                 <p><a href="tel:123-456-7890">123-456-7890</a></p>
             </section>
+
+            <!-- Account navigation -->
             <section>
                 <h3>Account</h3>
                 <p><a href="signin.html">Sign In</a></p>
                 <p><a href="register.html">Register</a></p>
             </section>
         </div>
+
+        <!-- Footer copyright notice -->
         <div class="footer-bottom">&copy; 2026 Pantry ProMax. All rights reserved.</div>
     </footer>
 </body>

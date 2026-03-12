@@ -1,6 +1,6 @@
 import assert from 'assert';
 
-// --- Mock Models / Data ---
+// --- Data for recipes ---
 const recipes = [
   {
     id: 1,

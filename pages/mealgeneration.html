@@ -2,23 +2,41 @@
 <html lang="en">
 
 <head>
+
+    <!-- 
+        Document Metadata
+        Defines page encoding, responsive viewport configuration,
+        page title, and links the shared Pantry ProMax stylesheet.
+    -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meal Generation</title>
+
+    <!-- Main stylesheet used across the Pantry ProMax interface -->
     <link rel="stylesheet" href="pantry-theme.css">
 </head>
 
 <body>
     <header class="top-contact">
         <div class="contact-info">
+
+            <!-- Phone support contact -->  
             <div class="contact-item"><span>&#9742;</span><a href="tel:123-456-7890">123-456-7890</a></div>
+
+            <!-- Email support contact -->
             <div class="contact-item"><span>&#9993;</span><a href="mailto:support@pantrypromax.com">support@pantrypromax.com</a></div>
         </div>
+
+        <!-- Quick navigation button to access pantry inventory -->
         <a class="top-action" href="inventory.html">Use Inventory Data</a>
     </header>
 
     <div class="main-nav">
+
+        <!-- Application brand name --> 
         <p class="brand">Pantry ProMax</p>
+
+        <!-- Navigation links to main pages -->
         <nav class="nav-links">
             <a href="index.html">Home</a>
             <a href="inventory.html">Inventory</a>
@@ -28,23 +46,52 @@
         </nav>
     </div>
 
+    <!-- 
+        Main Page Content
+        Contains the hero banner and the meal generation interface.
+    -->
     <main class="page-shell">
+
+        <!-- 
+            Hero Section
+            Introduces the meal generation feature and explains
+            that meal ideas are created using pantry ingredients.
+        -->
         <section class="hero" style="background-image: url('Assets/bckgrnd-signin.jpg'); min-height: 260px;">
             <div class="hero-inner">
+
+                <!-- Page heading -->
                 <h1>Meal Generation</h1>
+
+                <!-- Description of feature -->
                 <p>Create meal suggestions using the ingredients you already have in pantry stock.</p>
             </div>
         </section>
 
+        <!-- 
+            Meal Generation Section
+            Provides a simple interface allowing users to trigger
+            meal suggestion generation based on their pantry inventory.
+        -->
         <section class="section">
             <div class="panel" style="text-align: center;">
+
+                <!-- Section heading -->    
                 <h2>Generate Meals</h2>
+
+                <!-- Description of feature -->
                 <p>Use your current pantry inventory as input and generate recipe inspiration instantly.</p>
+
+                <!-- Button to trigger meal generation -->
                     <button type="button" class="btn primary" onclick="window.location.href='mealgenration.html#generated'">Generate Meals</button>
             </div>
         </section>
     </main>
 
+    <!-- 
+        Footer Section
+        Displays copyright information for the Pantry ProMax application.
+    -->
     <footer class="footer-bottom">&copy; 2026 Pantry ProMax</footer>
 </body>
 

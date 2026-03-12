@@ -17,6 +17,14 @@ import jwt from "jsonwebtoken";
  * @property {Date} updatedAt - Timestamp of last user update
  */
 const userSchema = new mongoose.Schema({
+
+  /**
+   * Username for the user account.
+   * - Required field.
+   * - Must be unique across all users.
+   * - Trim removes leading/trailing whitespace.
+   * - Minimum length of 3 characters.
+   */
   username: {
     type: String,
     required: [true, 'Username is required'],
@@ -25,6 +33,13 @@ const userSchema = new mongoose.Schema({
     minLength: [3, 'Username must be at least 3 characters long']
   },
 
+  /**
+   * Email address of the user.
+   * - Required field.
+   * - Must be unique.
+   * - Stored in lowercase for consistency.
+   * - Trim removes extra whitespace.
+   */
   email: {
     type: String,
     required: [true, 'Email is required'],
@@ -33,24 +48,46 @@ const userSchema = new mongoose.Schema({
     lowercase: true
   },
 
+  /**
+   * Password for the user account.
+   * - Required field.
+   * - Minimum length of 6 characters.
+   * - Will be hashed before being saved to the database.
+   */
   password: {
     type: String,
     required: [true, 'Password is required'],
     minLength: [6, 'Password must be at least 6 characters long']
   },
 
+  /**
+   * User's first name.
+   * Optional profile information.
+   * Default value is an empty string.
+   */
   firstName: {
     type: String,
     trim: true,
     default: ''
   },
 
+  /**
+   * User's last name.
+   * Optional profile information.
+   * Default value is an empty string.
+   */
   lastName: {
     type: String,
     trim: true,
     default: ''
   }
 }, {
+  
+  /**
+   * Automatically adds timestamp fields:
+   * - createdAt: when the user was created
+   * - updatedAt: when the user was last modified
+   */
   timestamps: true
 });
 

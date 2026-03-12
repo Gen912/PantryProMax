@@ -23,34 +23,61 @@ const ingredientSchema = new mongoose.Schema({
     lowercase: true
   },
 
+  /**
+   * Category of the ingredient.
+   * Used for organizing ingredients into groups.
+   * Defaults to "Other" if no category is specified.
+   */
   category: {
     type: String,
     enum: ['Produce', 'Meat', 'Dairy', 'Frozen', 'Seafood', 'Spices', 'Other'],
     default: 'Other'
   },
 
+  /**
+   * Quantity of the ingredient.
+   * - Must be provided.
+   * - Cannot be negative.
+   */
   quantity: {
     type: Number,
     required: [true, 'Quantity is required'],
     min: [0, 'Quantity cannot be negative']
   },
 
+  /**
+   * Unit of measurement associated with the quantity.
+   * Restricts values to predefined measurement units.
+   */
   unit: {
     type: String,
     required: [true, 'Unit for ingredient is required'],
     enum: ['g', 'kg', 'ml', 'l', 'oz', 'lb', 'tbsp', 'tsp', 'count', 'bunch', 'pack'],
   },
 
+  /**
+   * Expiration date of the ingredient.
+   */
   expiryDate: {
     type: Date
   },
 
+  /**
+   * Reference to the user who owns this ingredient.
+   * Stored as a MongoDB ObjectId linking to the User collection.
+   * Required to associate ingredients with specific users.
+   */
   user: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
     required: true
   }
 }, {
+  /**
+   * Automatically adds:
+   * - createdAt: when the ingredient was created
+   * - updatedAt: when the ingredient was last modified
+   */
   timestamps: true
 })
 
