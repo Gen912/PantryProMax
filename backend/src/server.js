@@ -43,6 +43,10 @@ app.use('/api/users', userRoutes);
 // Ingredient routes (protected - require authentication)
 app.use('/api/ingredients', ingredientRoutes);
 
+// Recipe routes
+import recipeRoutes from './routes/recipe.route.js';
+app.use('/api/recipes', recipeRoutes);
+
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
