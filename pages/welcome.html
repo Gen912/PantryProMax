@@ -2,15 +2,24 @@
 <html lang="en">
 
 <head>
+    <!-- Character encoding for proper text display --> 
     <meta charset="UTF-8">
+    
+    <!-- Responsive viewport settings -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Title shown in the browser tab -->
     <title>Welcome</title>
+    
+    <!-- CSS file for website styling -->
     <link rel="stylesheet" href="pantry-theme.css">
+    
     <style>
+        /* Main container card for the welcome message */
         .welcome-card {
             width: min(600px, calc(100% - 32px));
             margin: 60px auto;
-            background: #ffffff;
+            background: #ffffff;        
             border: 1px solid #d7dfef;
             border-radius: 10px;
             padding: 40px;
@@ -18,18 +27,21 @@
             text-align: center;
         }
 
+        /* Main welcome heading */
         .welcome-card h1 {
             margin-top: 0;
             color: #0f235f;
             font-size: 2.5rem;
         }
 
+        /* Style used to highlight the username */
         .username-display {
             color: #de8920;
             font-weight: bold;
             font-size: 1.3rem;
         }
 
+        /* Paragraph styling inside the welcome card */
         .welcome-card p {
             color: #4b5f92;
             font-size: 1.05rem;
@@ -37,12 +49,14 @@
             line-height: 1.6;
         }
 
+        /* Container for action buttons */
         .welcome-actions {
             display: flex;
             flex-direction: column;
             gap: 12px;
         }
 
+        /* Base styling for buttons */
         .welcome-actions .btn {
             width: 100%;
             text-align: center;
@@ -59,10 +73,12 @@
             transition: background-color 0.2s ease;
         }
 
+        /* Hover effect for buttons */
         .welcome-actions .btn:hover {
             background-color: #002086;
         }
 
+        /* Primary action button styling */
         .welcome-actions .btn.primary {
             background: #de8920;
         }
@@ -74,16 +90,27 @@
 </head>
 
 <body>
+
+    <!-- Top contact bar -->
     <header class="top-contact">
+
+        <!-- Phone contact -->  
         <div class="contact-info">
             <div class="contact-item"><span>&#9742;</span><a href="tel:123-456-7890">123-456-7890</a></div>
+            <!-- Email contact -->
             <div class="contact-item"><span>&#9993;</span><a href="mailto:support@pantrypromax.com">support@pantrypromax.com</a></div>
         </div>
+        <!-- Quick link to generate meals -->
         <a class="top-action" href="mealgeneration.html">Generate Meals</a>
     </header>
 
+    <!-- Main navigation bar -->
     <div class="main-nav">
+
+        <!-- Website brand -->  
         <p class="brand">Pantry ProMax</p>
+
+        <!-- Navigation links -->
         <nav class="nav-links">
             <a href="index.html">Home</a>
             <a href="inventory.html">Inventory</a>
@@ -92,28 +119,46 @@
             <a href="register.html">Register</a>
         </nav>
     </div>
-
+    
+    <!-- Main content section -->
     <main class="page-shell">
+
+        <!-- Welcome message card -->
         <div class="welcome-card">
             <h1>Welcome Back!</h1>
+
+            <!-- Display logged-in user's name -->
             <p>Hello, <span class="username-display" id="usernameDisplay">User</span></p>
+
+            <!-- Description message -->
             <p>You've successfully signed in to your Pantry ProMax account. You're all set to manage your ingredients and generate meals.</p>
             
             <div class="welcome-actions">
+
+                <!-- Navigate to inventory page --> 
                 <button type="button" class="btn primary" onclick="window.location.href='inventory.html'">Go to Inventory</button>
+
+                <!-- Navigate to meal generation page -->
                 <button type="button" class="btn" onclick="window.location.href='mealgeneration.html'">Generate Meals</button>
+
+                <!-- Logout button -->
                 <button type="button" class="btn" onclick="logout()">Logout</button>
             </div>
         </div>
     </main>
 
+    <!-- Footer section -->
     <footer class="footer-bottom">&copy; 2026 Pantry ProMax</footer>
 
     <script>
+
         // Get full name from URL parameters
         const urlParams = new URLSearchParams(window.location.search);
+
+        // Get the full name passed from the login page
         const fullName = urlParams.get('fullName');
 
+        // If fullName exists in URL, display it
         if (fullName) {
             document.getElementById('usernameDisplay').textContent = fullName;
         } else {
@@ -122,19 +167,25 @@
             const lastName = localStorage.getItem('lastName') || '';
             const storedUsername = localStorage.getItem('username');
             
+            // Display first + last name if available
             if (firstName || lastName) {
                 document.getElementById('usernameDisplay').textContent = `${firstName} ${lastName}`.trim();
+
+            // Otherwise display the username
             } else if (storedUsername) {
                 document.getElementById('usernameDisplay').textContent = storedUsername;
             }
         }
 
+        // Logout function
         function logout() {
+
             // Clear authentication data
             localStorage.removeItem('token');
             localStorage.removeItem('username');
             localStorage.removeItem('firstName');
             localStorage.removeItem('lastName');
+        
             // Redirect to home page
             window.location.href = 'index.html';
         }
