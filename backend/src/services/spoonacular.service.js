@@ -1,4 +1,5 @@
 import dotenv from "dotenv";
+import mongoose from "mongoose";
 dotenv.config();
 
 /** Spoonacular API base url */
@@ -6,19 +7,33 @@ const BASE_URL = "https://api.spoonacular.com/";
 const SPOONACULAR_API_KEY = process.env.SPOONACULAR_API_KEY;
 
 /**
+ * Find recipes from Spoonacular API based on a list of ingredients.
  * 
- * @param {*} ingredients 
- * @param {*} number 
- * @returns 
+ * This function receives a list of ingredients, and uses them along with the number of recipes
+ * to construct a URL-encoded query parameter string that will be safely used in an API request.
+ * 
+ * @param {string[]} ingredients - The list of ingredients to find recipes for
+ * @param {number} number - The number of recipes to find (default = 5)
+ * @returns {Promise<Object[]>} The list of recipes
+ * 
+ * @example const recipes = await findRecipesByIngredients(["eggs", "milk", "flour"]);
+ * @example
+ * // The number of recipes is specified
+ * const recipes = await findRecipesByIngredients(["eggs", "milk", "flour"], 10);
  */
 export const findRecipesByIngredients = async (ingredients, number = 5) => {
+  // Validate Spoonacular API
   if (!SPOONACULAR_API_KEY) {
     throw new Error("Spoonacular API key is not configured. Add SPOONACULAR_API_KEY to your .env file");
   }
 
   try {
-    const ingredientsParam = ingredients.map(ingredient => encodeURIComponent(ingredient)).join(",+");
+    // Set up the parameters for the API request
+    const ingredientsParam = ingredients
+      .map(i => encodeURIComponent(i))
+      .join(",+");
 
+    // Convert the parameters to a query string for the URL
     const url = `${BASE_URL}/recipes/findByIngredients?ingredients=${ingredientsParam}&number=${number}&apiKey=${SPOONACULAR_API_KEY}`;
 
     const response = await fetch(url);
@@ -35,23 +50,36 @@ export const findRecipesByIngredients = async (ingredients, number = 5) => {
 };
 
 /**
+ * Find recipes from Spoonacular API based on a list of nutrients.
  * 
- * @param {*} nutrients 
- * @param {*} number 
- * @returns 
+ * This function receives an object consisting of nutrients, and uses them along with the number of recipes
+ * to construct a URL-encoded query parameter string that will be safely used in an API request. Each nutrient 
+ * can have either minimum or maximum value, or both.
+ * 
+ * @param {Object} nutrients - The list of nutrients to find recipes for
+ * @param {number} number - The number of recipes to find (default = 5)
+ * @returns {Promise<Object[]>} The list of recipes
+ * 
+ * @example const recipes = await findRecipesByNutrients({ minCalories: 100, maxCalories: 500 });
+ * @example
+ * // The number of recipes is specified
+ * const recipes = await findRecipesByNutrients({ minCalories: 100, maxCalories: 500 }, 10);
  */
 export const findRecipesByNutrients = async (nutrients, number = 5) => {
+  // Validate Spoonacular API
   if (!SPOONACULAR_API_KEY) {
     throw new Error("Spoonacular API key is not configured. Add SPOONACULAR_API_KEY to your .env file");
   }
 
   try {
+    // Set up the parameters for the API request
     const params = {
       ...nutrients,
       number: number.toString(),
       apiKey: SPOONACULAR_API_KEY
     };
 
+    // Convert the parameters to a query string for the URL
     const queryParams = new URLSearchParams(params).toString();
     const url = `${BASE_URL}/recipes/findByNutrients?${queryParams}`;
 
@@ -64,6 +92,55 @@ export const findRecipesByNutrients = async (nutrients, number = 5) => {
     return data;
   } catch (error) {
     console.error("Error fetching recipes by nutrients from Spoonacular API:", error);
+    throw error;
+  }
+};
+
+/**
+ * Find similar recipes based on a give recipe ID using Spoonacular API
+ * 
+ * @param {mongoose.Schema.Types.ObjectId} recipeId - The ID of the recipe to find similar recipes for
+ * @param {Number} number - The number of similar recipes to find
+ * @returns {Promise<Array<Object>>} - The list of similar recipes
+ * 
+ * @example const similarRecipes = await findSimilarRecipes(recipeId);
+ * @example
+ * // Specify the number of recipes
+ * const similarRecipes = await findSimilarRecipes(recipeId, 10);
+ */
+export const findSimilarRecipes = async (recipeId, number = 5) => {
+  // Validate Spoonacular API
+  if (!SPOONACULAR_API_KEY) {
+    throw new Error("Spoonacular API key is not configured. Add SPOONACULAR_API_KEY to your .env file");
+  }
+
+  try {
+    /**
+     * Spoonacular API includes the original recipe in the response, but then it excludes it from the result
+     * This is why we request for one more recipe than needed, to get the actual number of recipes
+     */
+    const requestedNumber = number + 1;
+    
+    // Set up the parameters for the API request
+    const params = {
+      number: requestedNumber.toString(),
+      apiKey: SPOONACULAR_API_KEY
+    };
+
+    // Convert the parameters to a query string for the URL
+    const queryParams = new URLSearchParams(params).toString();
+    const url = `${BASE_URL}/recipes/${recipeId}/similar/${queryParams}`;
+
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`Spoonacular API error: ${response.status} ${response.statusText}`);
+    }
+
+    // Convert the response to JSON
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Error fetching similar recipes from Spoonacular API:", error);
     throw error;
   }
 };
