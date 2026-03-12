@@ -99,7 +99,7 @@ export const findRecipesByNutrients = async (nutrients, number = 5) => {
 /**
  * Find similar recipes based on a give recipe ID using Spoonacular API
  * 
- * @param {mongoose.Schema.Types.ObjectId} recipeId - The ID of the recipe to find similar recipes for
+ * @param {Number} recipeId - The ID of the recipe to find similar recipes for
  * @param {Number} number - The number of similar recipes to find
  * @returns {Promise<Array<Object>>} - The list of similar recipes
  * 
