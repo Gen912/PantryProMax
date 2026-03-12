@@ -13,7 +13,7 @@
         border-radius: 4px;
         cursor: pointer;
         font-family: inherit;
-        padding: 8px 12px;
+        padding: 6px 12px;
         font-size: 0.9rem;
         font-weight: 500;
         transition: background-color 0.2s ease, color 0.2s ease;
@@ -78,7 +78,7 @@
         flex-wrap: wrap;
         z-index: 1;
         width: 25%;
-        height: 25%;
+        height: 39%;
         left: 35%;
         bottom: 30%;
         /* visibility: hidden; */
@@ -91,8 +91,14 @@
         gap: 6px;
     }
 
+
+    .Category1 {
+        font-size: 20px;
+    }
+
     .Category {
-        width: 20%;
+        size: 20;
+        font-size: 20px;
     }
 
 
@@ -108,7 +114,16 @@
         overflow: auto; /* Enable scroll if needed */
         background-color: rgb(0,0,0); /* Fallback color */
         background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
-}
+    }
+
+    .inputFormText {
+        font-size: 20px;
+        color: #011659;
+    }
+
+    .dateExpiring {
+        font-size: 150%;
+    }
 
     </style>
 
@@ -194,10 +209,14 @@
         <div id="inputForm" class="myTestDiv" hidden>
             <div class="myTestDiv2">
                 <!-- The ingredient -->
-            <label for="fname">Ingredient Name:</label><br>
-            <input type="text" id="ingredient" value="">
+
+            <label class="inputFormText" for="fname">Ingredient Name:</label><br>
+            <input class="Category1" type="text" id="ingredient" value=""><br>
             
             <!-- The drop down of the category of food -->
+            <br>
+            <label class="inputFormText" for="fname">Food Group:</label>
+            <br>
             <select name="Category" class="Category" id="foodGroups">
                 <option value="-">-</option>
                 <option value="Grains">Grains</option>
@@ -206,12 +225,11 @@
                 <option value="Fruits And Vegetables">Fruits And Vegetables</option>
             </select>
 
-            <label for="fname">Category</label>
             <br><br>
 
             <!-- Quanitity and units -->
-            <label for="lname">Quantity:</label><br>
-            <input type="text" id="amount" value="">
+            <label class="inputFormText" for="lname">Quantity:</label><br>
+            <input class="Category1" type="text" id="amount" value="">
             
             <select name="Units" class="Category" id="units">
                 <option value="-">-</option>
@@ -220,9 +238,16 @@
                 <option value="mL">mL</option>
                 <option value="L">L</option>
             </select>
-            <label for="lname">Units</label>
+            <!-- <label for="lname">Units</label> -->
             
             <br><br>
+
+            <label class="inputFormText" for="lname">Expiry Date:</label>
+            <input class="dateExpiring"type="date" id="expiringDate">
+
+
+            <br>
+            <br>
             <button type="button" id="addButton" class="button increaseButton" onclick="newIngredient()">+</button>
             </div>
         </div>
@@ -341,6 +366,7 @@
             var category = document.getElementById("foodGroups").value;
             var amount = document.getElementById("amount").value;
             var units = document.getElementById("units").value;
+            var expiryDateValueRecieved = document.getElementById("expiringDate").value;
             // console.log(ingredientName, amount)
             // Checks if ingredient name is empty doesn't do anything if it is
             if (!isIngredientIn(ingredientsList, ingredientName)){
@@ -354,7 +380,7 @@
                         amount = 0;
                     }
                     if (!isNaN(Number(amount))){
-                    ingredientItem = { name: ingredientName, category: category, quantity: amount, unit: units, expiryDate: '-', userName: '-' }
+                    ingredientItem = { name: ingredientName, category: category, quantity: amount, unit: units, expiryDate: expiryDateValueRecieved, userName: '-' }
 
                     // This line is used to add the + and - buttons at the sides of ingredients
                     
