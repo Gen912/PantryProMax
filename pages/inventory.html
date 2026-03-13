@@ -46,12 +46,20 @@
             color: #1f376f;
         }
 
-        .inventory-form input,
+        .inventory-form input {
+            border: 1px solid #c5d2ed;
+            border-radius: 6px;
+            padding: 8px 10px;
+            font-family: inherit;
+        }
+
         .inventory-form select {
             border: 1px solid #c5d2ed;
             border-radius: 6px;
             padding: 8px 10px;
             font-family: inherit;
+            max-height: 200px;
+            overflow-y: auto;
         }
 
         .inventory-form .actions {
@@ -158,14 +166,8 @@
                         </div>
                         <div class="field">
                             <label for="ingredientCategory">Category</label>
-                            <select id="ingredientCategory">
-                                <option value="Other">Other</option>
-                                <option value="Produce">Produce</option>
-                                <option value="Meat">Meat</option>
-                                <option value="Dairy">Dairy</option>
-                                <option value="Frozen">Frozen</option>
-                                <option value="Seafood">Seafood</option>
-                                <option value="Spices">Spices</option>
+                            <select id="ingredientCategory" onmousedown="if(this.options.length>5){this.size=6;}" onchange="this.size=0;" onblur="this.size=0;">
+                                <option value="" disabled selected>Loading options...</option>
                             </select>
                         </div>
                         <div class="field">
@@ -174,19 +176,8 @@
                         </div>
                         <div class="field">
                             <label for="ingredientUnit">Unit</label>
-                            <select id="ingredientUnit" required>
-                                <option value="count">count</option>
-                                <option value="g">g</option>
-                                <option value="kg">kg</option>
-                                <option value="ml">ml</option>
-                                <option value="l">l</option>
-                                <option value="tbsp">tbsp</option>
-                                <option value="tsp">tsp</option>
-                                <option value="cup">cup</option>
-                                <option value="oz">oz</option>
-                                <option value="lb">lb</option>
-                                <option value="bunch">bunch</option>
-                                <option value="pack">pack</option>
+                            <select id="ingredientUnit" required onmousedown="if(this.options.length>5){this.size=6;}" onchange="this.size=0;" onblur="this.size=0;">
+                                <option value="" disabled selected>Loading options...</option>
                             </select>
                         </div>
                         <div class="field">
@@ -451,6 +442,42 @@
             }
         });
 
+        async function loadIngredientEnums() {
+            const token = readAuthToken();
+            if (!token) return;
+
+            try {
+                const response = await fetch('/api/ingredients/enums', {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Failed to load enums (${response.status}).`);
+                }
+
+                const payload = await response.json();
+                
+                const categorySelect = document.getElementById('ingredientCategory');
+                if (payload.categories && Array.isArray(payload.categories)) {
+                    categorySelect.innerHTML = payload.categories.map(cat => 
+                        `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`
+                    ).join('');
+                }
+
+                const unitSelect = document.getElementById('ingredientUnit');
+                if (payload.units && Array.isArray(payload.units)) {
+                    unitSelect.innerHTML = payload.units.map(unit => 
+                        `<option value="${escapeHtml(unit)}">${escapeHtml(unit)}</option>`
+                    ).join('');
+                }
+            } catch (error) {
+                console.error("Error loading enums:", error);
+            }
+        }
+
+        loadIngredientEnums();
         loadIngredients();
         setInterval(updateExpiryBadges, REFRESH_LABEL_MS);
     </script>
