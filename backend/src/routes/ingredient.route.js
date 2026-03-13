@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createIngredient, getUserIngredients, updateIngredient, deleteIngredient } from "../controllers/ingredient.controller.js";
+import { createIngredient, getUserIngredients, updateIngredient, deleteIngredient, getIngredientEnums } from "../controllers/ingredient.controller.js";
 import { protectRoute } from "../middlewares/auth.middleware.js";
 
 const router = Router();
@@ -31,5 +31,12 @@ router.put("/:ingredientId", protectRoute, updateIngredient);
  * @access  Private
  */
 router.delete("/:ingredientId", protectRoute, deleteIngredient);
+
+/**
+ * @route   GET /api/ingredients/enums
+ * @desc    Get all categories and units for the authenticated user
+ * @access  Private
+ */
+router.get("/enums", protectRoute, getIngredientEnums);
 
 export default router;
