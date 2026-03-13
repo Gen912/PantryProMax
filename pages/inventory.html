@@ -560,9 +560,6 @@
                 statusMessageEl.textContent = `Showing ${ingredientsList.length} sample ingredients (sign in to view your actual inventory).`;
                 return;
             }
-            else{
-                document.getElementById("IngredientShow").hidden = true;
-            }
 
             try {
                 const response = await fetch('/api/ingredients', {
@@ -577,6 +574,8 @@
 
                 const payload = await response.json();
                 const ingredients = Array.isArray(payload.ingredients) ? payload.ingredients : [];
+                // This takes the list of ingredients we got from user and makes a clone of it and stores it in a variable
+                ingredientsList = structuredClone(ingredients)
                 renderIngredients(ingredients);
                 statusMessageEl.textContent = `Loaded ${ingredients.length} ingredient${ingredients.length === 1 ? '' : 's'}.`; 
             } catch (error) {
@@ -584,7 +583,6 @@
                 rowsEl.innerHTML = '<tr><td colspan="6" class="empty-state">Could not load inventory right now.</td></tr>';
             }
         }
-
         loadIngredients();
         setInterval(updateExpiryBadges, REFRESH_LABEL_MS);
     </script>
