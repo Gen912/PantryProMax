@@ -83,7 +83,13 @@
                 <p>Use your current pantry inventory as input and generate recipe inspiration instantly.</p>
 
                 <!-- Button to trigger meal generation -->
-                    <button type="button" class="btn primary" onclick="window.location.href='mealgenration.html#generated'">Generate Meals</button>
+                <button type="button" class="btn primary" id="generate-btn" onclick="fetchRecipes()">Get your recipes</button>
+                
+                <!-- Loading indicator -->
+                <div id="loading" style="display: none; margin-top: 20px;">Loading recipes...</div>
+
+                <!-- Container to display generated recipes -->
+                <div id="recipe-results" style="margin-top: 30px; text-align: left; display: grid; gap: 20px;"></div>
             </div>
         </section>
     </main>
@@ -93,6 +99,103 @@
         Displays copyright information for the Pantry ProMax application.
     -->
     <footer class="footer-bottom">&copy; 2026 Pantry ProMax</footer>
+    
+    <script>
+        async function fetchRecipes() {
+            // Retrieve HTML elements
+            const btn = document.getElementById('generate-btn');
+            const loading = document.getElementById('loading');
+            const resultsContainer = document.getElementById('recipe-results');
+            
+            // UI state when the recipes are being fetched from the backend
+            // Button is disabled to prevent multiple requests
+            // Loading indicator is displayed while fetching
+            // Results container is cleared
+            btn.disabled = true;
+            loading.style.display = 'block';
+            resultsContainer.innerHTML = '';
+            
+            try {
+                // Call the backend API
+                const response = await fetch('/api/recipes/random?number=3');
+                const result = await response.json();
+                
+                // Display the recipes once fetch is succeeded
+                if (result.success && result.data) {
+                    displayRecipes(result.data);
+                } else {
+                    // Reddened text to indicate an error
+                    resultsContainer.innerHTML = '<p style="color: red;">Failed to load recipes. Please try again.</p>';
+                }
+            } catch (error) {
+                console.error("Error fetching recipes:", error);
+                resultsContainer.innerHTML = '<p style="color: red;">An error occurred while communicating with the server.</p>';
+            } finally {
+                // Reset UI state
+                btn.disabled = false;
+                loading.style.display = 'none';
+            }
+        }
+
+        function displayRecipes(recipes) {
+            // Retrieve the display container
+            const resultsContainer = document.getElementById('recipe-results');
+            
+            if (recipes.length === 0) {
+                resultsContainer.innerHTML = '<p>No recipes found.</p>';
+                return;
+            }
+
+            // Format each found recipe
+            recipes.forEach(recipe => {
+                // Create a new recipt container
+                const card = document.createElement('div');
+                card.style.border = '1px solid #ccc';
+                card.style.borderRadius = '8px';
+                card.style.padding = '15px';
+                card.style.display = 'flex';
+                card.style.gap = '20px';
+
+                // Style the image
+                const img = document.createElement('img');
+                img.src = recipe.image || 'https://via.placeholder.com/150';
+                img.alt = recipe.title;
+                img.style.width = '150px';
+                img.style.height = '150px';
+                img.style.objectFit = 'cover';
+                img.style.borderRadius = '4px';
+
+                // Create a new recipe's content container
+                const content = document.createElement('div');
+                
+                // Recipe's title
+                const title = document.createElement('h3');
+                title.textContent = recipe.title;
+                title.style.marginTop = '0';
+                
+                // Recipe's details - serving portions and cooking time
+                const details = document.createElement('p');
+                details.innerHTML = `<strong>Ready in:</strong> ${recipe.readyInMinutes || '?'} mins | <strong>Servings:</strong> ${recipe.servings || '?'}`;
+                
+                // Recipe's instruction
+                const summary = document.createElement('div');
+                // The API gives an HTML string for the summary, so we set it using innerHTML safely or cut the text.
+                summary.innerHTML = recipe.summary ? recipe.summary.substring(0, 150) + "..." : "No description available.";
+                summary.style.fontSize = '0.9em';
+                summary.style.color = '#555';
+                
+                // Append the recipe's title, details and summary to the content container
+                content.appendChild(title);
+                content.appendChild(details);
+                content.appendChild(summary);
+                
+                card.appendChild(img);
+                card.appendChild(content);
+
+                resultsContainer.appendChild(card);
+            });
+        }
+    </script>
 </body>
 
 </html>
