@@ -236,7 +236,8 @@
      <!-- This is for the add and edit ingredient  forms that pop up -->
     <div id="myModal" class="modal">
         <div id="inputForm" class="myTestDiv" hidden>
-            <button type="button" class="closeButton" onclick=hideAdd()>X</button>
+            <button id="addHideButton" type="button" class="closeButton" onclick=hideAdd() hidden>X</button>
+            <button id="editHideButton" type="button" class="closeButton" onclick=hideEdit() hidden>X</button>
             <div class="myTestDiv2">
                 <!-- The ingredient -->
 
@@ -253,6 +254,7 @@
                 <option value="Dairy">Dairy</option>
                 <option value="Meat">Meat</option>
                 <option value="Produce">Produce</option>
+                <option value="Seafood">Seafood</option>
             </select>
 
             <br><br>
@@ -282,54 +284,6 @@
             </div>
         </div>
 
-        
-        <!-- This is the edit form -->
-        <div id="editForm" class="myTestDiv">
-                        <button type="button" class="closeButton" onclick=hideEdit()>X</button>
-            <div class="myTestDiv2">
-                <!-- The ingredient -->
-
-            <label class="inputFormText" for="fname">Ingredient Name:</label><br>
-            <input class="Category1" type="text" id="editIngredient" value=""> <br>
-            
-            <!-- The drop down of the category of food -->
-            <br>
-            <label class="inputFormText" for="fname">Food Group:</label>
-            <br>
-            <select name="Category" class="Category" id="editFoodGroups">
-                <option value="-">-</option>
-                <option value="Grains">Grains</option>
-                <option value="Dairy">Dairy</option>
-                <option value="Meat">Meat</option>
-                <option value="Produce">Produce</option>
-            </select>
-
-            <br><br>
-
-            <!-- Quanitity and units -->
-            <label class="inputFormText" for="lname">Quantity:</label><br>
-            <input class="Category1" type="text" id="editAmount" value="">
-            
-            <select name="Units" class="Category" id="editUnits">
-                <option value="-">-</option>
-                <option value="g">g</option>
-                <option value="kg">kg</option>
-                <option value="mL">mL</option>
-                <option value="L">L</option>
-            </select>
-            <!-- <label for="lname">Units</label> -->
-            
-            <br><br>
-
-            <label class="inputFormText" for="lname">Expiry Date:</label>
-            <input class="dateExpiring"type="date" id="editExpiringDate">
-
-
-            <br>
-            <br>
-            <button type="button" id="addButton" class="button increaseButton" onclick="newIngredient()">+</button>
-            </div>
-        </div>
     </div>
 
     <footer class="footer-bottom">&copy; 2026 Pantry ProMax</footer>
@@ -532,13 +486,13 @@
         // This function editss the ingredient from the list
         function editsIngredient(buttonCur) {
             var row = buttonCur.closest("tr");
-
-            var ingredientName = document.getElementById("editIngredient")
-            var category = document.getElementById("editFoodGroups")
-            var amount = document.getElementById("editAmount")
-            var units = document.getElementById("editUnits")
-            var expiryDateValueRecieved = document.getElementById("editExpiringDate")
             
+            var ingredientName = document.getElementById("ingredient");
+            var category = document.getElementById("foodGroups");
+            var amount = document.getElementById("amount");
+            var units = document.getElementById("units");
+            var expiryDateValueRecieved = document.getElementById("expiringDate");
+
             
             cell = row.cells
             // console.log(cell)
@@ -558,7 +512,8 @@
             category.value = ingredientObject.category;
             amount.value = ingredientObject.quantity;
             units.value = ingredientObject.unit;
-            expiryDateValueRecieved.value = ingredientObject.expiryDate;
+            expiryDateValueRecieved.value = ingredientObject.expiryDate.substring(0,10);
+
 
             showEdit();
 
@@ -629,10 +584,13 @@
             var hiding = document.getElementById("IngredientShow"); // The Add ingredient button
             var backgroundDarken = document.getElementById("myModal"); // The dark background
 
+            var showButton = document.getElementById("addHideButton"); // The Add Hide button
+
             backgroundDarken.style.display = "inline-flex";
             showing.style.display = "inline-flex";
 
             hiding.hidden = true;
+            showButton.hidden = false;
             // console.log(showing);
         }
 
@@ -642,12 +600,16 @@
             var hiding = document.getElementById("IngredientShow"); // The Add ingredient button
             var backgroundDarken = document.getElementById("myModal"); // The dark background
 
+            var showButton = document.getElementById("addHideButton"); // The Add Hide button
+
             backgroundDarken.style.display = "none";
             showing.style.display = "none";
 
 
 
             hiding.hidden = false;
+
+            showButton.hidden = true;
             // console.log(showing);
         }
 
@@ -657,21 +619,21 @@
                 // This function shows the ingredient entry form
         function showEdit(){
 
-            var showing = document.getElementById("editForm"); // The input field in the middle of the screen
-            // var hiding = document.getElementById("IngredientShow"); // The Add ingredient button
+            var showing = document.getElementById("inputForm"); // The input field in the middle of the screen
+            var showButton = document.getElementById("editHideButton"); // The Edit ingredient button
             var backgroundDarken = document.getElementById("myModal"); // The dark background
 
             backgroundDarken.style.display = "inline-flex";
             showing.style.display = "inline-flex";
 
-            // hiding.hidden = true;
+            showButton.hidden = false;
             // console.log(showing);
         }
 
         // This function hides the ingredient entry form
         function hideEdit(){
-            var showing = document.getElementById("editForm"); // The input field in the middle of the screen
-            // var hiding = document.getElementById("IngredientShow"); // The Add ingredient button
+            var showing = document.getElementById("inputForm"); // The input field in the middle of the screen
+            var showButton = document.getElementById("editHideButton"); // The Edit ingredient button
             var backgroundDarken = document.getElementById("myModal"); // The dark background
 
             backgroundDarken.style.display = "none";
@@ -679,7 +641,7 @@
 
 
 
-            // hiding.hidden = false;
+            showButton.hidden = true;
             // console.log(showing);
         }
 
