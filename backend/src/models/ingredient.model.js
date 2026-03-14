@@ -52,7 +52,7 @@ const ingredientSchema = new mongoose.Schema({
   unit: {
     type: String,
     required: [true, 'Unit for ingredient is required'],
-    enum: ['g', 'kg', 'ml', 'l', 'oz', 'lb', 'tbsp', 'tsp', 'count', 'bunch', 'pack'],
+    enum: ['g', 'kg', 'mL', 'L', 'oz', 'lb', 'tbsp', 'tsp', 'count', 'bunch', 'pack'],
   },
 
   /**

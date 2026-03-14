@@ -262,13 +262,19 @@
             <!-- Quanitity and units -->
             <label class="inputFormText" for="lname">Quantity:</label><br>
             <input class="Category1" type="text" id="amount" value="">
-            
             <select name="Units" class="Category" id="units">
                 <option value="-">-</option>
                 <option value="g">g</option>
                 <option value="kg">kg</option>
                 <option value="mL">mL</option>
-                <option value="L">L</option>
+                <option value="oz">oz</option>
+                <option value="lb">lb</option>
+                <option value="tbsp">tbsp</option>
+                <option value="tsp">tsp</option>
+                <option value="count">count</option>
+                <option value="bunch">bunch</option>
+                <option value="pack">pack</option>
+                
             </select>
             <!-- <label for="lname">Units</label> -->
             
@@ -294,9 +300,10 @@
         const statusMessageEl = document.getElementById('statusMessage');
         const REFRESH_LABEL_MS = 1000;
 
-        // var theButtons = '<div class="myDiv"><button type="button" class="button increaseButton" onclick="increaseIngredient(this)">+</button><button type="button" class="button decreaseButton" onclick="decreaseIngredient(this)">-</button><button type="button" class="button removeButton" onclick="removeIngredient(this)">Remove</button></div>'
         var theButtons = '<button type="button" class="button editsButton" onclick="editsIngredient(this)">Edit</button></div>      <button type="button" class="button removeButton" onclick="removeIngredient(this)">Remove</button></div>'
         var ingredientsList = []
+
+        var editingSpot;
 
         function escapeHtml(value) {
             return String(value)
@@ -381,7 +388,7 @@
                         <td>${escapedName}</td>
                         <td>${escapedCategory}</td>
                         <td>${quantityText}</td>
-                        <td>${formatDate(expiryValue)}</td>
+                        <td>${expiryValue.substring(0,10)}</td>
                         <td><span class="badge" data-expiry-value="${escapedExpiry}"></span></td>
                         <td>${userName}</td>
                         <td>${theButtons}</td>
@@ -402,8 +409,6 @@
             var amount = document.getElementById("amount").value;
             var units = document.getElementById("units").value;
             var expiryDateValueRecieved = document.getElementById("expiringDate").value;
-
-            
 
             // console.log(ingredientName, amount)
             // Checks if ingredient name is empty doesn't do anything if it is
@@ -516,19 +521,9 @@
             units.value = ingredientObject.unit;
             expiryDateValueRecieved.value = ingredientObject.expiryDate.substring(0,10);
 
+            editingSpot = spot;
 
-
-            showEdit(buttonCur);
-
-            console.log(spot);
-            // console.log(ingredientsList)
-
-
-            var newList = []
-
-            // This makes the old list a clone of the new one
-            // ingredientsList = structuredClone(newList);
-            renderIngredients(ingredientsList);
+            showEdit();
 
             // console.log(ingredientsList);
 
@@ -554,13 +549,15 @@
                 if (amount == ""){
                     amount = 0;
                 }
+
                 if (!isNaN(Number(amount))){
                 ingredientItem = { name: ingredientName, category: category, quantity: amount, unit: units, expiryDate: expiryDateValueRecieved, userName: '-' }
 
                 // This line is used to add the + and - buttons at the sides of ingredients
-                
-                ingredientsList.push(ingredientItem)
+
+                ingredientsList[editingSpot] = ingredientItem;
                 renderIngredients(ingredientsList);
+
 
                 // This portion clears the form data after user inputs
                 document.getElementById("ingredient").value = "";
@@ -666,7 +663,7 @@
         // This shows the ingredient edit form
 
                 // This function shows the ingredient edit form
-        function showEdit(closestButton){
+        function showEdit(){
 
             var showing = document.getElementById("inputForm"); // The input field in the middle of the screen
             var showButton = document.getElementById("editHideButton"); // The Edit ingredient button
