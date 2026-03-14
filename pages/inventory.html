@@ -49,6 +49,16 @@
         background-color: #f15c5c;
     }
 
+    .editsButton {
+        background-color: #0003c5;
+        color: white;
+        border-radius: 4px;
+    }
+
+    .editsButton:hover {
+        background-color: #0004ff;
+    }
+
     .newIngredient {
         background-color: #011659;
         color: white;
@@ -223,9 +233,59 @@
     </main>
 
     <!-- This is the dark background -->
+     <!-- This is for the add and edit ingredient  forms that pop up -->
     <div id="myModal" class="modal">
         <div id="inputForm" class="myTestDiv" hidden>
             <button type="button" class="closeButton" onclick=hideAdd()>X</button>
+            <div class="myTestDiv2">
+                <!-- The ingredient -->
+
+            <label class="inputFormText" for="fname">Ingredient Name:</label><br>
+            <input class="Category1" type="text" id="ingredient" value=""> <br>
+            
+            <!-- The drop down of the category of food -->
+            <br>
+            <label class="inputFormText" for="fname">Food Group:</label>
+            <br>
+            <select name="Category" class="Category" id="foodGroups">
+                <option value="-">-</option>
+                <option value="Grains">Grains</option>
+                <option value="Dairy">Dairy</option>
+                <option value="Meat">Meat</option>
+                <option value="Fruits And Vegetables">Fruits And Vegetables</option>
+            </select>
+
+            <br><br>
+
+            <!-- Quanitity and units -->
+            <label class="inputFormText" for="lname">Quantity:</label><br>
+            <input class="Category1" type="text" id="amount" value="">
+            
+            <select name="Units" class="Category" id="units">
+                <option value="-">-</option>
+                <option value="g">g</option>
+                <option value="kg">kg</option>
+                <option value="mL">mL</option>
+                <option value="L">L</option>
+            </select>
+            <!-- <label for="lname">Units</label> -->
+            
+            <br><br>
+
+            <label class="inputFormText" for="lname">Expiry Date:</label>
+            <input class="dateExpiring"type="date" id="expiringDate">
+
+
+            <br>
+            <br>
+            <button type="button" id="addButton" class="button increaseButton" onclick="newIngredient()">+</button>
+            </div>
+        </div>
+
+        
+        <!-- This is the edit form -->
+        <div id="editForm" class="myTestDiv">
+                        <button type="button" class="closeButton" onclick=hideAdd()>X</button>
             <div class="myTestDiv2">
                 <!-- The ingredient -->
 
@@ -280,7 +340,7 @@
         const REFRESH_LABEL_MS = 1000;
 
         // var theButtons = '<div class="myDiv"><button type="button" class="button increaseButton" onclick="increaseIngredient(this)">+</button><button type="button" class="button decreaseButton" onclick="decreaseIngredient(this)">-</button><button type="button" class="button removeButton" onclick="removeIngredient(this)">Remove</button></div>'
-        var theButtons = '<button type="button" class="button removeButton" onclick="removeIngredient(this)">Remove</button></div>'
+        var theButtons = '<button type="button" class="button editsButton" onclick="editsIngredient(this)">Edit</button></div>      <button type="button" class="button removeButton" onclick="removeIngredient(this)">Remove</button></div>'
         var ingredientsList = []
 
         function escapeHtml(value) {
@@ -467,6 +527,42 @@
 
         }
 
+
+
+        // This function editss the ingredient from the list
+        function editsIngredient(buttonCur) {
+            var row = buttonCur.closest("tr");
+            cell = row.cells
+            // console.log(cell)
+
+            var ingName = cell[0].innerHTML; // The one we looking for
+            var spot
+
+            for (ing in ingredientsList){
+                if (ingredientsList[ing].name == ingName){
+                    spot = ing;
+                    break
+                }
+            }
+
+            console.log(spot);
+            // console.log(ingredientsList)
+
+
+            var newList = []
+
+            // This makes the old list a clone of the new one
+            // ingredientsList = structuredClone(newList);
+            renderIngredients(ingredientsList);
+
+            // console.log(ingredientsList);
+
+
+        }
+
+
+
+
         // This function is used by the minus buttons at the side of the ingredients this removes that ingredient from the table
         function decreaseIngredient(buttonCur){
             // var table = document.getElementById("Ingredients");
@@ -575,6 +671,7 @@
                 const payload = await response.json();
                 const ingredients = Array.isArray(payload.ingredients) ? payload.ingredients : [];
                 // This takes the list of ingredients we got from user and makes a clone of it and stores it in a variable
+                // console.log(ingredients)
                 ingredientsList = structuredClone(ingredients)
                 renderIngredients(ingredients);
                 statusMessageEl.textContent = `Loaded ${ingredients.length} ingredient${ingredients.length === 1 ? '' : 's'}.`; 
