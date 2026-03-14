@@ -280,7 +280,8 @@
 
             <br>
             <br>
-            <button type="button" id="addButton" class="button increaseButton" onclick="newIngredient()">+</button>
+            <button type="button" id="addButton" class="button increaseButton" onclick="newIngredient()" hidden>+</button>
+            <button type="button" id="editButton" class="button increaseButton" onclick="finishEdit()" hidden>+</button>
             </div>
         </div>
 
@@ -494,6 +495,7 @@
             var expiryDateValueRecieved = document.getElementById("expiringDate");
 
             
+            
             cell = row.cells
             // console.log(cell)
 
@@ -515,7 +517,8 @@
             expiryDateValueRecieved.value = ingredientObject.expiryDate.substring(0,10);
 
 
-            showEdit();
+
+            showEdit(buttonCur);
 
             console.log(spot);
             // console.log(ingredientsList)
@@ -531,6 +534,47 @@
 
 
         }
+        
+        // Finish Edit
+
+        function finishEdit(){
+
+            var ingredientName = document.getElementById("ingredient").value;
+            var category = document.getElementById("foodGroups").value;
+            var amount = document.getElementById("amount").value;
+            var units = document.getElementById("units").value;
+            var expiryDateValueRecieved = document.getElementById("expiringDate").value;
+
+            if (ingredientName != ""){
+                
+
+                // These use the values from the input boxes
+                // Empty field checker for amount defaults to 0 if user doesn't input a number
+                
+                if (amount == ""){
+                    amount = 0;
+                }
+                if (!isNaN(Number(amount))){
+                ingredientItem = { name: ingredientName, category: category, quantity: amount, unit: units, expiryDate: expiryDateValueRecieved, userName: '-' }
+
+                // This line is used to add the + and - buttons at the sides of ingredients
+                
+                ingredientsList.push(ingredientItem)
+                renderIngredients(ingredientsList);
+
+                // This portion clears the form data after user inputs
+                document.getElementById("ingredient").value = "";
+                document.getElementById("foodGroups").value = "-";
+                document.getElementById("amount").value = "";
+                document.getElementById("units").value = "-";
+                document.getElementById("expiringDate").value = "";
+                
+                hideEdit();
+            }
+            }
+            // console.log(ingredientsList)
+        }
+
 
 
 
@@ -584,12 +628,15 @@
             var hiding = document.getElementById("IngredientShow"); // The Add ingredient button
             var backgroundDarken = document.getElementById("myModal"); // The dark background
 
+            var addedButton = document.getElementById("addButton"); // The Add button
             var showButton = document.getElementById("addHideButton"); // The Add Hide button
 
             backgroundDarken.style.display = "inline-flex";
             showing.style.display = "inline-flex";
 
             hiding.hidden = true;
+
+            addedButton.hidden = false;
             showButton.hidden = false;
             // console.log(showing);
         }
@@ -600,6 +647,7 @@
             var hiding = document.getElementById("IngredientShow"); // The Add ingredient button
             var backgroundDarken = document.getElementById("myModal"); // The dark background
 
+            var addedButton = document.getElementById("addButton"); // The Add button
             var showButton = document.getElementById("addHideButton"); // The Add Hide button
 
             backgroundDarken.style.display = "none";
@@ -609,6 +657,7 @@
 
             hiding.hidden = false;
 
+            addedButton.hidden = true;
             showButton.hidden = true;
             // console.log(showing);
         }
@@ -616,25 +665,30 @@
 
         // This shows the ingredient edit form
 
-                // This function shows the ingredient entry form
-        function showEdit(){
+                // This function shows the ingredient edit form
+        function showEdit(closestButton){
 
             var showing = document.getElementById("inputForm"); // The input field in the middle of the screen
             var showButton = document.getElementById("editHideButton"); // The Edit ingredient button
             var backgroundDarken = document.getElementById("myModal"); // The dark background
+
+            var editededButton = document.getElementById("editButton"); // The edit button at bottom
 
             backgroundDarken.style.display = "inline-flex";
             showing.style.display = "inline-flex";
 
             showButton.hidden = false;
+            editededButton.hidden = false;
             // console.log(showing);
         }
 
-        // This function hides the ingredient entry form
+        // This function hides the ingredient edit form
         function hideEdit(){
             var showing = document.getElementById("inputForm"); // The input field in the middle of the screen
             var showButton = document.getElementById("editHideButton"); // The Edit ingredient button
             var backgroundDarken = document.getElementById("myModal"); // The dark background
+
+            var editededButton = document.getElementById("editButton"); // The edit button at bottom
 
             backgroundDarken.style.display = "none";
             showing.style.display = "none";
@@ -642,6 +696,7 @@
 
 
             showButton.hidden = true;
+            editededButton.hidden = true;
             // console.log(showing);
         }
 
