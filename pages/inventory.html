@@ -252,7 +252,7 @@
                 <option value="Grains">Grains</option>
                 <option value="Dairy">Dairy</option>
                 <option value="Meat">Meat</option>
-                <option value="Fruits And Vegetables">Fruits And Vegetables</option>
+                <option value="Produce">Produce</option>
             </select>
 
             <br><br>
@@ -290,27 +290,27 @@
                 <!-- The ingredient -->
 
             <label class="inputFormText" for="fname">Ingredient Name:</label><br>
-            <input class="Category1" type="text" id="ingredient" value=""> <br>
+            <input class="Category1" type="text" id="editIngredient" value=""> <br>
             
             <!-- The drop down of the category of food -->
             <br>
             <label class="inputFormText" for="fname">Food Group:</label>
             <br>
-            <select name="Category" class="Category" id="foodGroups">
+            <select name="Category" class="Category" id="editFoodGroups">
                 <option value="-">-</option>
                 <option value="Grains">Grains</option>
                 <option value="Dairy">Dairy</option>
                 <option value="Meat">Meat</option>
-                <option value="Fruits And Vegetables">Fruits And Vegetables</option>
+                <option value="Produce">Produce</option>
             </select>
 
             <br><br>
 
             <!-- Quanitity and units -->
             <label class="inputFormText" for="lname">Quantity:</label><br>
-            <input class="Category1" type="text" id="amount" value="">
+            <input class="Category1" type="text" id="editAmount" value="">
             
-            <select name="Units" class="Category" id="units">
+            <select name="Units" class="Category" id="editUnits">
                 <option value="-">-</option>
                 <option value="g">g</option>
                 <option value="kg">kg</option>
@@ -322,7 +322,7 @@
             <br><br>
 
             <label class="inputFormText" for="lname">Expiry Date:</label>
-            <input class="dateExpiring"type="date" id="expiringDate">
+            <input class="dateExpiring"type="date" id="editExpiringDate">
 
 
             <br>
@@ -340,7 +340,7 @@
         const REFRESH_LABEL_MS = 1000;
 
         // var theButtons = '<div class="myDiv"><button type="button" class="button increaseButton" onclick="increaseIngredient(this)">+</button><button type="button" class="button decreaseButton" onclick="decreaseIngredient(this)">-</button><button type="button" class="button removeButton" onclick="removeIngredient(this)">Remove</button></div>'
-        var theButtons = '<button type="button" class="button editsButton" onclick="showEdit()">Edit</button></div>      <button type="button" class="button removeButton" onclick="removeIngredient(this)">Remove</button></div>'
+        var theButtons = '<button type="button" class="button editsButton" onclick="editsIngredient(this)">Edit</button></div>      <button type="button" class="button removeButton" onclick="removeIngredient(this)">Remove</button></div>'
         var ingredientsList = []
 
         function escapeHtml(value) {
@@ -532,8 +532,12 @@
         // This function editss the ingredient from the list
         function editsIngredient(buttonCur) {
             var row = buttonCur.closest("tr");
-            var editForms = document.getElementById("editForm");
 
+            var ingredientName = document.getElementById("editIngredient")
+            var category = document.getElementById("editFoodGroups")
+            var amount = document.getElementById("editAmount")
+            var units = document.getElementById("editUnits")
+            var expiryDateValueRecieved = document.getElementById("editExpiringDate")
             
             
             cell = row.cells
@@ -546,8 +550,17 @@
                 if (ingredientsList[ing].name == ingName){
                     spot = ing;
                     break
-                }
-            }
+                };
+            };
+            var ingredientObject = ingredientsList[ing];
+
+            ingredientName.value = ingredientObject.name;
+            category.value = ingredientObject.category;
+            amount.value = ingredientObject.quantity;
+            units.value = ingredientObject.unit;
+            expiryDateValueRecieved.value = ingredientObject.expiryDate;
+
+            showEdit();
 
             console.log(spot);
             // console.log(ingredientsList)
