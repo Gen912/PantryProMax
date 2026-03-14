@@ -285,7 +285,7 @@
         
         <!-- This is the edit form -->
         <div id="editForm" class="myTestDiv">
-                        <button type="button" class="closeButton" onclick=hideAdd()>X</button>
+                        <button type="button" class="closeButton" onclick=hideEdit()>X</button>
             <div class="myTestDiv2">
                 <!-- The ingredient -->
 
@@ -340,7 +340,7 @@
         const REFRESH_LABEL_MS = 1000;
 
         // var theButtons = '<div class="myDiv"><button type="button" class="button increaseButton" onclick="increaseIngredient(this)">+</button><button type="button" class="button decreaseButton" onclick="decreaseIngredient(this)">-</button><button type="button" class="button removeButton" onclick="removeIngredient(this)">Remove</button></div>'
-        var theButtons = '<button type="button" class="button editsButton" onclick="editsIngredient(this)">Edit</button></div>      <button type="button" class="button removeButton" onclick="removeIngredient(this)">Remove</button></div>'
+        var theButtons = '<button type="button" class="button editsButton" onclick="showEdit()">Edit</button></div>      <button type="button" class="button removeButton" onclick="removeIngredient(this)">Remove</button></div>'
         var ingredientsList = []
 
         function escapeHtml(value) {
@@ -532,6 +532,10 @@
         // This function editss the ingredient from the list
         function editsIngredient(buttonCur) {
             var row = buttonCur.closest("tr");
+            var editForms = document.getElementById("editForm");
+
+            
+            
             cell = row.cells
             // console.log(cell)
 
@@ -631,6 +635,38 @@
 
 
             hiding.hidden = false;
+            // console.log(showing);
+        }
+
+
+        // This shows the ingredient edit form
+
+                // This function shows the ingredient entry form
+        function showEdit(){
+
+            var showing = document.getElementById("editForm"); // The input field in the middle of the screen
+            // var hiding = document.getElementById("IngredientShow"); // The Add ingredient button
+            var backgroundDarken = document.getElementById("myModal"); // The dark background
+
+            backgroundDarken.style.display = "inline-flex";
+            showing.style.display = "inline-flex";
+
+            // hiding.hidden = true;
+            // console.log(showing);
+        }
+
+        // This function hides the ingredient entry form
+        function hideEdit(){
+            var showing = document.getElementById("editForm"); // The input field in the middle of the screen
+            // var hiding = document.getElementById("IngredientShow"); // The Add ingredient button
+            var backgroundDarken = document.getElementById("myModal"); // The dark background
+
+            backgroundDarken.style.display = "none";
+            showing.style.display = "none";
+
+
+
+            // hiding.hidden = false;
             // console.log(showing);
         }
 
