@@ -1,4 +1,5 @@
 import { getRandomRecipes, findRecipesByIngredients, findRecipesByNutrients } from "../services/spoonacular.service.js";
+import Ingredient from "../models/ingredient.model.js";
 
 /**
  * Controller to handle fetching random recipes
@@ -138,6 +139,65 @@ export const fetchRecipesByNutrients = async (req, res) => {
     res.status(500).json({
       success: false,
       message: "Failed to fetch recipes by nutrients",
+      error: error.message
+    });
+  }
+};
+
+
+/**
+ * Controller to handle fetching recipes based on ingredients expiring soon
+ * 
+ * @param {Object} req - Express request object
+ * @param {Object} res - Express response object
+ * 
+ * @example
+ * GET /api/recipes/rescue?number=5
+ */
+export const fetchRecipesByRescue = async (req, res) => {
+  try {
+    // Get the requested number of recipes from query params, or default to 5
+    const number = req.query.number ? parseInt(req.query.number) : 5;
+    
+    // Get the date 7 days from now
+    const nextWeek = new Date();
+    nextWeek.setDate(nextWeek.getDate() + 7);
+
+    // Find all ingredients for this user that expire within the next 7 days
+    const expiringSoon = await Ingredient.find({ 
+        user: req.user._id,
+        expiryDate: { 
+            $exists: true, 
+            $ne: null,
+            $lte: nextWeek
+        } 
+    }).sort({ expiryDate: 1 });
+
+    // Return if no ingredients are expiring soon
+    if (expiringSoon.length === 0) {
+        return res.status(200).json({
+            success: true,
+            message: "No ingredients are expiring soon!",
+            data: []
+        });
+    }
+
+    // Extract just the names of the expiring ingredients for the Spoonacular API
+    const ingredientNames = expiringSoon.map(ing => ing.name);
+    
+    // Call the spoonacular service to fetch recipes by ingredients
+    const data = await findRecipesByIngredients(ingredientNames, number);
+
+    // Send the data back to the client
+    res.status(200).json({
+        success: true,
+        data: data
+    });
+  } catch (error) {
+    console.error("Error in fetchRecipesByRescue controller:", error);
+    res.status(500).json({
+      success: false,
+      message: "Failed to fetch recipes by rescue",
       error: error.message
     });
   }
