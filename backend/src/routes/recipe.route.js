@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { fetchRandomRecipes } from "../controllers/recipe.controller.js";
+import { fetchRandomRecipes, fetchRecipesByIngredients, fetchRecipesByNutrients } from "../controllers/recipe.controller.js";
 
 const router = Router();
 
@@ -9,5 +9,21 @@ const router = Router();
  * @access Private
  */
 router.get('/random', fetchRandomRecipes);
+
+
+/**
+ * @route GET /api/recipes/ingredients
+ * @desc Fetch recipes by ingredients from Spoonacular API by calling findRecipesByIngredients() service
+ * @access Private
+ */
+router.get('/ingredients', fetchRecipesByIngredients);
+
+
+/**
+ * @route GET /api/recipes/nutrients
+ * @desc Fetch recipes by nutrients from Spoonacular API by calling findRecipesByNutrients() service
+ * @access Private
+ */
+router.get('/nutrients', fetchRecipesByNutrients);
 
 export default router;

@@ -1,4 +1,4 @@
-import { getRandomRecipes } from "../services/spoonacular.service.js";
+import { getRandomRecipes, findRecipesByIngredients, findRecipesByNutrients } from "../services/spoonacular.service.js";
 
 /**
  * Controller to handle fetching random recipes
@@ -24,6 +24,120 @@ export const fetchRandomRecipes = async (req, res) => {
     res.status(500).json({
       success: false,
       message: "Failed to fetch random recipes",
+      error: error.message
+    });
+  }
+};
+
+/**
+ * Controller to handle fetching recipes based on a list of ingredients
+ * 
+ * The request object should have a list of ingredients in the format of a comma-separated string,
+ * and an optional number of recipes to return.
+ * 
+ * @param {Object} req - Express request object
+ * @param {Object} res - Express response object
+ * 
+ * @example
+ * GET /api/recipes/ingredients?ingredients=chicken,carrots,spinach&number=5
+ */
+export const fetchRecipesByIngredients = async (req, res) => {
+  try {
+    // Get the ingredients from query params, expecting a comma-separated string
+    const ingredientsQuery = req.query.ingredients;
+    
+    // Validate the ingredients query
+    if (!ingredientsQuery) {
+      return res.status(400).json({
+        success: false,
+        message: "Ingredients are required. Please provide a comma-separated list of ingredients."
+      });
+    }
+
+    // Split the comma-separated string into an array and trim whitespace
+    const ingredientsList = ingredientsQuery.split(',').map(i => i.trim()).filter(i => i.length > 0);
+    
+    if (ingredientsList.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide at least one valid ingredient."
+      });
+    }
+
+    // Get the requested number of recipes from query params, or default to 5
+    const number = req.query.number ? parseInt(req.query.number) : 5;
+    
+    // Call the spoonacular service to fetch recipes by ingredients
+    const data = await findRecipesByIngredients(ingredientsList, number);
+    
+    // Send the data back to the client
+    res.status(200).json({
+      success: true,
+      data: data
+    });
+  } catch (error) {
+    console.error("Error in fetchRecipesByIngredients controller:", error);
+    res.status(500).json({
+      success: false,
+      message: "Failed to fetch recipes by ingredients",
+      error: error.message
+    });
+  }
+};
+
+
+/**
+ * Controller to handle fetching recipes based on nutritional requirements
+ * 
+ * The request object can contain various min/max nutrient parameters 
+ * (e.g., minCarbs, maxProtein, minCalories) and an optional number of recipes.
+ * 
+ * @param {Object} req - Express request object
+ * @param {Object} res - Express response object
+ * 
+ * @example
+ * GET /api/recipes/nutrients?minProtein=10&maxFat=50&number=5
+ */
+export const fetchRecipesByNutrients = async (req, res) => {
+  try {
+    // Get the nutrients from query params, expecting a JSON string
+    const nutrientsQuery = req.query.nutrients;
+
+    // Validate the nutrients query
+    if (!nutrientsQuery) {
+      return res.status(400).json({
+        success: false,
+        message: "Nutrients are required. Please provide a JSON string of nutrients."
+      });
+    }
+
+    // Parse the nutrients query
+    let nutrients;
+    try {
+        nutrients = JSON.parse(nutrientsQuery);
+    } catch (e) {
+        return res.status(400).json({
+            success: false,
+            message: "Invalid nutrients format. Must be a valid JSON string."
+        });
+    }
+
+    // Get the requested number of recipes from query params, or default to 5
+    const number = req.query.number ? parseInt(req.query.number) : 5;
+    
+    // Call the spoonacular service to fetch recipes by nutrients
+    const data = await findRecipesByNutrients(nutrients, number);
+
+    // Send the data back to the client
+    res.status(200).json({
+      success: true,
+      data: data
+    });
+  } catch (error) {
+    console.error("Error in fetchRecipesByNutrients controller:", error);
+    res.status(500).json({
+      success: false,
+      message: "Failed to fetch recipes by nutrients",
       error: error.message
     });
   }

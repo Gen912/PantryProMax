@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import connectDB from './config/database.js';
 import userRoutes from './routes/user.route.js';
 import ingredientRoutes from './routes/ingredient.route.js';
+import recipeRoutes from './routes/recipe.route.js';
 
 dotenv.config();
 
@@ -44,7 +45,6 @@ app.use('/api/users', userRoutes);
 app.use('/api/ingredients', ingredientRoutes);
 
 // Recipe routes
-import recipeRoutes from './routes/recipe.route.js';
 app.use('/api/recipes', recipeRoutes);
 
 app.listen(PORT, () => {
