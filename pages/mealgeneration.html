@@ -86,6 +86,12 @@
                     <button type="button" class="btn primary" id="generate-random-btn" onclick="fetchRecipes('random')">Get Random Recipes</button>
                 </div>
 
+                <div class="generation-option" style="margin-bottom: 30px; padding: 20px; border: 1px solid #d7dfef; border-radius: 8px; background: #f9fbff;">
+                    <h3>Rescue Recipes</h3>
+                    <p>Get recipes that use up your expiring ingredients.</p>
+                    <button type="button" class="btn primary" id="generate-rescue-btn" onclick="fetchRecipes('rescue')">Get Rescue Recipes</button>
+                </div>
+
                 <!-- Generation by Ingredients Option -->
                 <div class="generation-option" style="margin-bottom: 30px; padding: 20px; border: 1px solid #d7dfef; border-radius: 8px; background: #f9fbff;">
                     <h3>Recipes by Ingredients</h3>
@@ -192,6 +198,9 @@
                 
                 // Construct the JSON string for the nutrients query format we built in the backend
                 url = `/api/recipes/nutrients?nutrients=${encodeURIComponent(JSON.stringify(nutrients))}&number=3`;
+            } else if (type === 'rescue') {
+                btn = document.getElementById('generate-rescue-btn');
+                url = `/api/recipes/rescue?number=3`;
             }
 
             const loading = document.getElementById('loading');
@@ -203,8 +212,23 @@
             resultsContainer.innerHTML = '';
             
             try {
+                // Get the auth token if the user is signed in
+                const token = localStorage.getItem('token') || localStorage.getItem('authToken') || localStorage.getItem('jwt');
+                
+                // Set up the fetch options, adding the auth token if present
+                const fetchOptions = {
+                    headers: {}
+                };
+                
+                if (token) {
+                    fetchOptions.headers.Authorization = `Bearer ${token}`;
+                } else if (type === 'rescue') {
+                    // Rescue recipes require a user account because they search the DB
+                    throw new Error("You must be signed in to search your pantry!");
+                }
+                
                 // Call the backend API
-                const response = await fetch(url);
+                const response = await fetch(url, fetchOptions);
                 const result = await response.json();
                 
                 // Display the recipes once fetch is succeeded
@@ -216,7 +240,7 @@
                 }
             } catch (error) {
                 console.error("Error fetching recipes:", error);
-                resultsContainer.innerHTML = '<p style="color: red;">An error occurred while communicating with the server.</p>';
+                resultsContainer.innerHTML = `<p style="color: red;">${error.message || 'An error occurred while communicating with the server.'}</p>`;
             } finally {
                 // Reset UI state
                 btn.disabled = false;
