@@ -51,6 +51,8 @@
             border-radius: 6px;
             padding: 8px 10px;
             font-family: inherit;
+            box-sizing: border-box;
+            height: 36px;
         }
 
         .inventory-form select {
@@ -60,6 +62,13 @@
             font-family: inherit;
             max-height: 200px;
             overflow-y: auto;
+            box-sizing: border-box;
+        }
+
+        .inventory-form select:not([size]),
+        .inventory-form select[size="0"],
+        .inventory-form select[size="1"] {
+            height: 36px;
         }
 
         .inventory-form .actions {
@@ -132,6 +141,7 @@
             <a href="index.html">Home</a>
             <a class="active" href="inventory.html">Inventory</a>
             <a href="mealgeneration.html">Meal Generation</a>
+            <a href="notifications.html">Notifications</a>
             <a href="signin.html">Sign In</a>
             <a href="register.html">Register</a>
         </nav>
@@ -166,7 +176,7 @@
                         </div>
                         <div class="field">
                             <label for="ingredientCategory">Category</label>
-                            <select id="ingredientCategory" onmousedown="if(this.options.length>5){this.size=6;}" onchange="this.size=0;" onblur="this.size=0;">
+                            <select id="ingredientCategory">
                                 <option value="" disabled selected>Loading options...</option>
                             </select>
                         </div>
@@ -176,7 +186,7 @@
                         </div>
                         <div class="field">
                             <label for="ingredientUnit">Unit</label>
-                            <select id="ingredientUnit" required onmousedown="if(this.options.length>5){this.size=6;}" onchange="this.size=0;" onblur="this.size=0;">
+                            <select id="ingredientUnit" required>
                                 <option value="" disabled selected>Loading options...</option>
                             </select>
                         </div>
