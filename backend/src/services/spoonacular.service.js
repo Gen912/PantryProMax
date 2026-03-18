@@ -41,8 +41,30 @@ export const findRecipesByIngredients = async (ingredients, number = 5) => {
       throw new Error(`Spoonacular API error: ${response.status} ${response.statusText}`);
     }
 
-    const data = await response.json();
-    return data;
+    // The findByIngredients endpoint returns simplified recipes without detailed information.
+    const simpleRecipes = await response.json();
+    
+    // If no recipes found, return empty array immediately
+    if (!simpleRecipes || simpleRecipes.length === 0) {
+      return [];
+    }
+    
+    // Retrieve the recipes' detailed information at /api.spoonacular.com/recipes/informationBulk using their IDs 
+    const recipeIds = simpleRecipes.map(recipe => recipe.id).join(',');
+    
+    // Set up the parameters for the bulk query that will be used at /recipes/informationBulk
+    const bulkUrl = `${BASE_URL}/recipes/informationBulk?ids=${recipeIds}&apiKey=${SPOONACULAR_API_KEY}`;
+    const bulkResponse = await fetch(bulkUrl);
+    
+    // Validate the response from the bulk query
+    if (!bulkResponse.ok) {
+        // If the bulk query fails, return the simple recipes instead
+        console.warn(`Spoonacular Bulk API error: ${bulkResponse.status}. Falling back to simple recipes.`);
+        return simpleRecipes;
+    }
+    
+    const fullRecipes = await bulkResponse.json();
+    return fullRecipes;
   } catch (error) {
     console.error("Error fetching recipes by ingredients from Spoonacular API:", error);
     throw error;
@@ -141,6 +163,48 @@ export const findSimilarRecipes = async (recipeId, number = 5) => {
     return data;
   } catch (error) {
     console.error("Error fetching similar recipes from Spoonacular API:", error);
+    throw error;
+  }
+};
+
+/**
+ * Find random recipes using the Spoonacular API
+ * 
+ * @param {number} number - The number of random recipes to fetch (default = 5, max = 100)
+ * @returns {Promise<Object>} An object containing an array of random recipes
+ * 
+ * @example const randomRecipes = await getRandomRecipes();
+ * @example
+ * // Fetch 10 random recipes
+ * const randomRecipes = await getRandomRecipes(10);
+ */
+export const getRandomRecipes = async (number = 5) => {
+  // Validate Spoonacular API
+  if (!SPOONACULAR_API_KEY) {
+    throw new Error("Spoonacular API key is not configured. Add SPOONACULAR_API_KEY to your .env file");
+  }
+
+  try {
+    // Set up the parameters for the API request
+    const params = {
+      number: number.toString(),
+      apiKey: SPOONACULAR_API_KEY
+    };
+
+    // Convert the parameters to a query string for the URL
+    const queryParams = new URLSearchParams(params).toString();
+    const url = `${BASE_URL}/recipes/random?${queryParams}`;
+
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`Spoonacular API error: ${response.status} ${response.statusText}`);
+    }
+
+    // Convert the response to JSON
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Error fetching random recipes from Spoonacular API:", error);
     throw error;
   }
 };

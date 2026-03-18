@@ -130,3 +130,26 @@ export const deleteIngredient = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
+/**
+ * Get all categories and units for the authenticated user
+ * 
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns {Promise<void>}
+ */
+export const getIngredientEnums = async (req, res) => {
+  try {
+    // Get all categories and units from the Ingredient model
+    const categories = Ingredient.schema.path('category').enumValues;
+    const units = Ingredient.schema.path('unit').enumValues;
+  
+    res.status(200).json({
+      message: "Categories and units retrieved successfully.",
+      categories: categories,
+      units: units
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+}

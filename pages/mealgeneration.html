@@ -41,6 +41,7 @@
             <a href="index.html">Home</a>
             <a href="inventory.html">Inventory</a>
             <a class="active" href="mealgeneration.html">Meal Generation</a>
+            <a href="notifications.html">Notifications</a>
             <a href="signin.html">Sign In</a>
             <a href="register.html">Register</a>
         </nav>
@@ -79,11 +80,44 @@
                 <!-- Section heading -->    
                 <h2>Generate Meals</h2>
 
-                <!-- Description of feature -->
-                <p>Use your current pantry inventory as input and generate recipe inspiration instantly.</p>
+                <!-- Random Generation Option -->
+                <div class="generation-option" style="margin-bottom: 30px; padding: 20px; border: 1px solid #d7dfef; border-radius: 8px; background: #f9fbff;">
+                    <h3>Random Recipe Inspiration</h3>
+                    <p>Get instant recipe ideas without any constraints.</p>
+                    <button type="button" class="btn primary" id="generate-random-btn" onclick="fetchRecipes('random')">Get Random Recipes</button>
+                </div>
 
-                <!-- Button to trigger meal generation -->
-                    <button type="button" class="btn primary" onclick="window.location.href='mealgenration.html#generated'">Generate Meals</button>
+                <div class="generation-option" style="margin-bottom: 30px; padding: 20px; border: 1px solid #d7dfef; border-radius: 8px; background: #f9fbff;">
+                    <h3>Rescue Recipes</h3>
+                    <p>Get recipes that use up your expiring ingredients.</p>
+                    <button type="button" class="btn primary" id="generate-rescue-btn" onclick="fetchRecipes('rescue')">Get Rescue Recipes</button>
+                </div>
+
+                <!-- Generation by Ingredients Option -->
+                <div class="generation-option" style="margin-bottom: 30px; padding: 20px; border: 1px solid #d7dfef; border-radius: 8px; background: #f9fbff;">
+                    <h3>Recipes by Ingredients</h3>
+                    <p>Enter ingredients you have (comma separated) to find matching recipes.</p>
+                    <input type="text" id="ingredients-input" placeholder="e.g. apples, flour, sugar" style="padding: 8px; width: 60%; margin-bottom: 10px; border: 1px solid #c5d2ed; border-radius: 6px;"><br>
+                    <button type="button" class="btn primary" id="generate-ingredients-btn" onclick="fetchRecipes('ingredients')">Find by Ingredients</button>
+                </div>
+
+                <!-- Generation by Nutrients Option -->
+                <div class="generation-option" style="margin-bottom: 30px; padding: 20px; border: 1px solid #d7dfef; border-radius: 8px; background: #f9fbff;">
+                    <h3>Recipes by Nutrients</h3>
+                    <p>Set your nutritional targets to find healthy options.</p>
+                    <div id="nutrients-container" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; align-items: center;">
+                        <!-- Nutrient rows will be generated and displayed here -->
+                    </div>
+                    <button type="button" class="btn secondary" onclick="addNutrientRow()" style="margin-bottom: 15px; background: #e0e6ed; color: #1f376f;">+ Add Nutrient</button>
+                    <br>
+                    <button type="button" class="btn primary" id="generate-nutrients-btn" onclick="fetchRecipes('nutrients')">Find by Nutrients</button>
+                </div>
+                
+                <!-- Loading indicator -->
+                <div id="loading" style="display: none; margin-top: 20px;">Loading recipes...</div>
+
+                <!-- Container to display generated recipes -->
+                <div id="recipe-results" style="margin-top: 30px; text-align: left; display: grid; gap: 20px;"></div>
             </div>
         </section>
     </main>
@@ -93,6 +127,187 @@
         Displays copyright information for the Pantry ProMax application.
     -->
     <footer class="footer-bottom">&copy; 2026 Pantry ProMax</footer>
+    
+    <script>
+        const availableNutrients = ['Carbs', 'Protein', 'Calories', 'Fat', 'Sugar', 'Sodium'];
+
+        function addNutrientRow() {
+            const container = document.getElementById('nutrients-container');
+            const row = document.createElement('div');
+            row.className = 'nutrient-row';
+            row.style.display = 'flex';
+            row.style.gap = '10px';
+            row.style.justifyContent = 'center';
+            row.style.alignItems = 'center';
+            row.style.width = '100%';
+            
+            row.innerHTML = `
+                <select class="nutrient-name" style="padding: 10px; border: 1px solid #c5d2ed; border-radius: 6px; width: 30%; font-family: inherit; font-size: 0.95rem; height: 42px; box-sizing: border-box; background-color: white;">
+                    ${availableNutrients.map(n => `<option value="${n}">${n}</option>`).join('')}
+                </select>
+                <input type="number" min="0" class="nutrient-min" placeholder="Min" style="padding: 10px; border: 1px solid #c5d2ed; border-radius: 6px; width: 25%; font-family: inherit; font-size: 0.95rem; height: 42px; box-sizing: border-box;">
+                <input type="number" min="0" class="nutrient-max" placeholder="Max" style="padding: 10px; border: 1px solid #c5d2ed; border-radius: 6px; width: 25%; font-family: inherit; font-size: 0.95rem; height: 42px; box-sizing: border-box;">
+                <button type="button" onclick="this.parentElement.remove()" style="padding: 10px 12px; background: #9f1c1c; color: white; border: none; border-radius: 6px; cursor: pointer; width: 42px;height: 42px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: inherit; font-weight: bold;">X</button>
+            `;
+            container.appendChild(row);
+        }
+
+        // Initialize with one empty row
+        document.addEventListener('DOMContentLoaded', () => {
+            addNutrientRow();
+        });
+
+        async function fetchRecipes(type = 'random') {
+            // Determine which button was clicked and build the appropriate API URL
+            let btn;
+            let url = '';
+            
+            if (type === 'random') {
+                btn = document.getElementById('generate-random-btn');
+                url = '/api/recipes/random?number=3';
+            } else if (type === 'ingredients') {
+                btn = document.getElementById('generate-ingredients-btn');
+                const ingredients = document.getElementById('ingredients-input').value.trim();
+                if (!ingredients) {
+                    alert('Please enter at least one ingredient.');
+                    return;
+                }
+                url = `/api/recipes/ingredients?ingredients=${encodeURIComponent(ingredients)}&number=3`;
+            } else if (type === 'nutrients') {
+                btn = document.getElementById('generate-nutrients-btn');
+                const nutrients = {};
+                
+                // Read all active dynamic nutrient rows
+                const rows = document.querySelectorAll('.nutrient-row');
+                rows.forEach(row => {
+                    const name = row.querySelector('.nutrient-name').value;
+                    const min = row.querySelector('.nutrient-min').value;
+                    const max = row.querySelector('.nutrient-max').value;
+                    
+                    if (min !== '') {
+                        nutrients[`min${name}`] = min;
+                    }
+                    if (max !== '') {
+                        nutrients[`max${name}`] = max;
+                    }
+                });
+                
+                if (Object.keys(nutrients).length === 0) {
+                    alert('Please enter at least one min or max nutrient value.');
+                    return;
+                }
+                
+                // Construct the JSON string for the nutrients query format we built in the backend
+                url = `/api/recipes/nutrients?nutrients=${encodeURIComponent(JSON.stringify(nutrients))}&number=3`;
+            } else if (type === 'rescue') {
+                btn = document.getElementById('generate-rescue-btn');
+                url = `/api/recipes/rescue?number=3`;
+            }
+
+            const loading = document.getElementById('loading');
+            const resultsContainer = document.getElementById('recipe-results');
+            
+            // UI state when the recipes are being fetched
+            btn.disabled = true;
+            loading.style.display = 'block';
+            resultsContainer.innerHTML = '';
+            
+            try {
+                // Get the auth token if the user is signed in
+                const token = localStorage.getItem('token') || localStorage.getItem('authToken') || localStorage.getItem('jwt');
+                
+                // Set up the fetch options, adding the auth token if present
+                const fetchOptions = {
+                    headers: {}
+                };
+                
+                if (token) {
+                    fetchOptions.headers.Authorization = `Bearer ${token}`;
+                } else if (type === 'rescue') {
+                    // Rescue recipes require a user account because they search the DB
+                    throw new Error("You must be signed in to search your pantry!");
+                }
+                
+                // Call the backend API
+                const response = await fetch(url, fetchOptions);
+                const result = await response.json();
+                
+                // Display the recipes once fetch is succeeded
+                if (result.success && result.data) {
+                    displayRecipes(result.data);
+                } else {
+                    // Reddened text to indicate an error
+                    resultsContainer.innerHTML = `<p style="color: red;">${result.message || 'Failed to load recipes. Please try again.'}</p>`;
+                }
+            } catch (error) {
+                console.error("Error fetching recipes:", error);
+                resultsContainer.innerHTML = `<p style="color: red;">${error.message || 'An error occurred while communicating with the server.'}</p>`;
+            } finally {
+                // Reset UI state
+                btn.disabled = false;
+                loading.style.display = 'none';
+            }
+        }
+
+        function displayRecipes(recipes) {
+            // Retrieve the display container
+            const resultsContainer = document.getElementById('recipe-results');
+            
+            if (recipes.length === 0) {
+                resultsContainer.innerHTML = '<p>No recipes found.</p>';
+                return;
+            }
+
+            // Format each found recipe
+            recipes.forEach(recipe => {
+                // Create a new recipt container
+                const card = document.createElement('div');
+                card.style.border = '1px solid #ccc';
+                card.style.borderRadius = '8px';
+                card.style.padding = '15px';
+                card.style.display = 'flex';
+                card.style.gap = '20px';
+
+                // Style the image
+                const img = document.createElement('img');
+                img.src = recipe.image || 'https://via.placeholder.com/150';
+                img.alt = recipe.title;
+                img.style.width = '150px';
+                img.style.height = '150px';
+                img.style.objectFit = 'cover';
+                img.style.borderRadius = '4px';
+
+                // Create a new recipe's content container
+                const content = document.createElement('div');
+                
+                // Recipe's title
+                const title = document.createElement('h3');
+                title.textContent = recipe.title;
+                title.style.marginTop = '0';
+                
+                // Recipe's details - serving portions and cooking time
+                const details = document.createElement('p');
+                details.innerHTML = `<strong>Ready in:</strong> ${recipe.readyInMinutes || '?'} mins | <strong>Servings:</strong> ${recipe.servings || '?'}`;
+                
+                // Recipe's instruction
+                const summary = document.createElement('div');
+                // The API gives an HTML string for the summary, so we set it using innerHTML safely or cut the text.
+                summary.innerHTML = recipe.summary ? recipe.summary.substring(0, 150) + "..." : "No description available.";
+                summary.style.fontSize = '0.9em';
+                summary.style.color = '#555';
+                
+                // Append the recipe's title, details and summary to the content container
+                content.appendChild(title);
+                content.appendChild(details);
+                content.appendChild(summary);
+                
+                card.appendChild(img);
+                card.appendChild(content);
+
+                resultsContainer.appendChild(card);
+            });
+        }
+    </script>
 </body>
 
 </html>

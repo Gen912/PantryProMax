@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import connectDB from './config/database.js';
 import userRoutes from './routes/user.route.js';
 import ingredientRoutes from './routes/ingredient.route.js';
+import recipeRoutes from './routes/recipe.route.js';
 
 dotenv.config();
 
@@ -42,6 +43,9 @@ app.use('/api/users', userRoutes);
 
 // Ingredient routes (protected - require authentication)
 app.use('/api/ingredients', ingredientRoutes);
+
+// Recipe routes
+app.use('/api/recipes', recipeRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
