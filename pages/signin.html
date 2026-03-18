@@ -4,9 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Title shown in the browser tab -->
     <title>Sign In</title>
+
+    <!-- CSS file for website styling -->
     <link rel="stylesheet" href="pantry-theme.css">
     <style>
+        /* Styling for error message displayed when login fails */
         .error-alert {
             background-color: #ffe9e7;
             color: #9f1c1c;
@@ -20,11 +25,19 @@
 </head>
 
 <body>
+
+    <!-- Top contact header section -->
     <header class="top-contact">
         <div class="contact-info">
+
+            <!-- Phone contact link -->
             <div class="contact-item"><span>&#9742;</span><a href="tel:123-456-7890">123-456-7890</a></div>
+
+            <!-- Email contact link -->
             <div class="contact-item"><span>&#9993;</span><a href="mailto:support@pantrypromax.com">support@pantrypromax.com</a></div>
         </div>
+
+        <!-- Quick link to create an account -->
         <a class="top-action" href="register.html">Create Account</a>
     </header>
 
@@ -34,11 +47,14 @@
             <a href="index.html">Home</a>
             <a href="inventory.html">Inventory</a>
             <a href="mealgeneration.html">Meal Generation</a>
+
+            <!-- Active page indicator -->
             <a class="active" href="signin.html">Sign In</a>
             <a href="register.html">Register</a>
         </nav>
     </div>
 
+    <!-- Main page content -->
     <main class="page-shell">
         <section class="hero" style="background-image: url('Assets/bckgrnd-signin.jpg'); min-height: 240px;">
             <div class="hero-inner">
@@ -47,40 +63,60 @@
             </div>
         </section>
 
+        <!-- Login form card -->
         <section class="form-card">
             <h2>Welcome Back</h2>
             <p class="form-subtitle">Enter your credentials to continue.</p>
             
+            <!-- Hidden error message container -->
             <div id="errorMessage" class="error-alert" style="display: none;"></div>
             
+            <!-- Sign in form -->
             <form id="signinForm">
+
+                <!-- Username field -->
                 <div class="form-field">
                     <label for="username">Username</label>
                     <input type="text" id="username" name="username" required>
                 </div>
 
+                <!-- Password field -->
                 <div class="form-field">
                     <label for="password">Password</label>
                     <input type="password" id="password" name="password" required>
                 </div>
 
+                <!-- Form action buttons -->
                 <div class="form-actions">
+
+                    <!-- Submit login credentials -->   
                     <button type="submit" class="btn">Enter</button>
+
+                    <!-- Navigate to home page -->
                     <button type="button" class="btn alt" onclick="window.location.href='index.html'">Home</button>
+
+                    <!-- Navigate to registeration page -->
                     <button type="button" class="btn" onclick="window.location.href='register.html'">Register</button>
                 </div>
             </form>
         </section>
     </main>
 
+    <!-- Footer section --> 
     <footer class="footer-bottom">&copy; 2026 Pantry ProMax</footer>
 
+    <!-- Sign in form submission handling -->
     <script>
+
+        // Add event listener to form submission
         document.getElementById('signinForm').addEventListener('submit', async (e) => {
             e.preventDefault();
 
+            // Get input values and remove whitespace
             const loginId = document.getElementById('username').value.trim();
             const password = document.getElementById('password').value.trim();
+
+            // Reference to error message container
             const errorDiv = document.getElementById('errorMessage');
 
             // Clear previous error message
@@ -95,34 +131,48 @@
             }
 
             try {
+
+                // Send login request to backend API
                 const response = await fetch('/api/users/login', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
                     },
+
+                    // Convert login data to JSON
                     body: JSON.stringify({ loginId, password })
                 });
 
+                // Parse server response
                 const data = await response.json();
 
+                // Handle login failure
                 if (!response.ok) {
-                    // Login failed
                     errorDiv.textContent = data.message || 'Login failed. Please check your credentials.';
                     errorDiv.style.display = 'block';
                     return;
                 }
 
-                // Login successful
+                // Handle successful login
                 if (data.token) {
+
+                    // Store authentication token in browser storage
                     localStorage.setItem('token', data.token);
+
+                    // Store user information
                     localStorage.setItem('username', data.user.username);
                     localStorage.setItem('firstName', data.user.firstName);
                     localStorage.setItem('lastName', data.user.lastName);
-                    // Redirect to welcome page
+                    
+                    // Create full name for welcome page
                     const fullName = `${data.user.firstName} ${data.user.lastName}`;
+
+                    // Redirect to welcome page with encoded name
                     window.location.href = `welcome.html?fullName=${encodeURIComponent(fullName)}`;
                 }
             } catch (error) {
+
+                // Handle unexpected errors (network/server issues)
                 errorDiv.textContent = 'An error occurred. Please try again.';
                 errorDiv.style.display = 'block';
                 console.error('Login error:', error);
