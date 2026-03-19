@@ -614,13 +614,14 @@
                         'Content-Type': 'application/json',
                         Authorization: `Bearer ${token}`
                     },
-                    body: JSON.stringify({
-                        ingredientName,
-                        category,
-                        amount,
-                        units,
-                        ...(expiryDateValueRecieved ? { expiryDateValueRecieved } : {})
-                    })
+                    // body: JSON.stringify({
+                    //     ingredientName,
+                    //     category,
+                    //     amount,
+                    //     units,
+                    //     ...(expiryDateValueRecieved ? { expiryDateValueRecieved } : {})
+                    // })
+                    body: JSON.stringify(ingredientItem)
                 });
 
                 const payload = await response.json();
