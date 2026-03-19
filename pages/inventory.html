@@ -148,6 +148,14 @@
     }
 
     .removeButton {
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-family: inherit;
+        padding: 6px 12px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: background-color 0.2s ease, color 0.2s ease;
         background-color: #d14444;
         color: white;
         border-radius: 4px;
@@ -503,7 +511,7 @@
                         <td>${quantityText}</td>
                         <td>${formatDate(expiryValue)}</td>
                         <td><span class="badge" data-expiry-value="${escapedExpiry}"></span></td>
-                        <td>${theButtons}</td>
+                        <td><button type="button" class="button editsButton" onclick="editsIngredient(this)">Edit</button></div>      <button type="button" class="removeButton" data-ingredient-id="${ingredientId}">Remove</button></div></td>
                     </tr>
                 `;
             }).join('');
@@ -537,6 +545,7 @@
                 const payload = await response.json();
                 const ingredients = Array.isArray(payload.ingredients) ? payload.ingredients : [];
                 ingredientsList = structuredClone(ingredients)
+            
                 renderIngredients(ingredientsList);
                 statusMessageEl.textContent = `Loaded ${ingredientsList.length} ingredient${ingredientsList.length === 1 ? '' : 's'}.`; 
             } catch (error) {
@@ -642,10 +651,12 @@
                         Authorization: `Bearer ${token}`
                     }
                 });
+                
 
                 const payload = await response.json();
                 if (!response.ok) {
                     throw new Error(payload.message || 'Failed to remove ingredient.');
+                    
                 }
 
                 formMessageEl.textContent = 'Ingredient removed.';
@@ -662,7 +673,7 @@
             if (!(target instanceof HTMLElement)) {
                 return;
             }
-            if (target.matches('.remove-btn')) {
+            if (target.matches('.removeButton')) {
                 const ingredientId = target.getAttribute('data-ingredient-id');
                 removeIngredient(ingredientId);
             }
@@ -698,12 +709,25 @@
                         `<option value="${escapeHtml(unit)}">${escapeHtml(unit)}</option>`
                     ).join('');
                 }
+
             } catch (error) {
                 console.error("Error loading enums:", error);
             }
         }
 
         // Ali's functions start here
+
+    // ingItem is a ingredient name, ingList is a list of lists
+        function ingredientFinder(ingItem, ingList){
+            for (i in ingList){
+                if (ingList[i][0] == ingItem){
+                    return i
+                }
+            }
+            // This part is used for troubleshooting if no ingredient is found
+            return null
+        }
+
 
         // This function editss the ingredient from the list
         function editsIngredient(buttonCur) {
