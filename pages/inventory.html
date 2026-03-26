@@ -742,7 +742,7 @@
 
             
             cell = row.cells
-            console.log(cell)
+            // console.log(cell)
 
             var ingName = cell[0].innerHTML; // The one we looking for
             var spot
@@ -754,7 +754,12 @@
             category.value = ingredientObject.category;
             amount.value = ingredientObject.quantity;
             units.value = ingredientObject.unit;
-            expiryDateValueRecieved.value = ingredientObject.expiryDate.substring(0,10);
+            if (ingredientObject.expiryDate != null){
+                expiryDateValueRecieved.value = ingredientObject.expiryDate.substring(0,10);
+            }
+            else{
+                expiryDateValueRecieved.value = "";
+            }
 
             editingSpot = spot;
 
@@ -768,7 +773,8 @@
         // Finish Edit
         // This removes the old object and add new one
 
-        function finishEdit(){
+        async function finishEdit(){
+
 
             var ingredientName = document.getElementById("ingredient").value;
             var category = document.getElementById("foodGroups").value;
@@ -776,22 +782,83 @@
             var units = document.getElementById("units").value;
             var expiryDateValueRecieved = document.getElementById("expiringDate").value;
 
-            var ingName = cell[0].innerHTML; // The one we looking for
-            var spot
-
             // This part finds it in the list so that we have the objectId
-            spot = ingredientFinder(ingName, ingredientsList)
+            spot = ingredientFinder(ingredientName, ingredientsList)
             var ingredientObject = ingredientsList[spot];
 
+            console.log(ingredientObject);
+
+            const token = readAuthToken();
+            if (!token || !ingredientObject._id) {
+                return;
+            }
+            
 
 
-            // var ingredientObjectTemp = { name: ingredientName, category: category, quantity: amount, unit: units, expiryDate: expiryDateValueRecieved, userName: '-' }
-            removeIngredient(ingredientObject._id)
-            addIngredient()
-            hideEdit();
+            var ingName = cell[0].innerHTML; // The one we looking for
+            var spot;
+
+            var ingredientObjectTemp = { name: ingredientName, category: category, quantity: amount, unit: units, expiryDate: expiryDateValueRecieved, userName: '-' };
+
+
+            try {
+                const response = await fetch(`/api/ingredients/${ingredientObject._id}`, {
+                    method: 'DELETE',
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                });
+                
+
+                const payload = await response.json();
+                if (!response.ok) {
+                    throw new Error(payload.message || 'Failed to remove ingredient.');
+                    
+                }
+
+                formMessageEl.textContent = 'Ingredient removed.';
+                await loadIngredients();
+            } catch (error) {
+                formMessageEl.textContent = error.message;
+            }
+
+
+
+            try {
+                const response = await fetch('/api/ingredients', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${token}`
+                    },
+                    // body: JSON.stringify({
+                    //     ingredientName,
+                    //     category,
+                    //     amount,
+                    //     units,
+                    //     ...(expiryDateValueRecieved ? { expiryDateValueRecieved } : {})
+                    // })
+                    body: JSON.stringify(ingredientObjectTemp)
+                });
+
+                const payload = await response.json();
+                if (!response.ok) {
+                    throw new Error(payload.message || 'Failed to add ingredient.');
+                }
+
+                formMessageEl.textContent = `Added ${name}.`;
+
+                await loadIngredients();
+            } catch (error) {
+                formMessageEl.textContent = error.message;
+            }
+
+            // hideEdit();
             
             // console.log(ingredientsList)
         }
+
+
 
 
         // This function is for finding if a item exists in the list already
