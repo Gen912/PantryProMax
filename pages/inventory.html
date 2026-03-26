@@ -427,6 +427,10 @@
         var ingredientsList = []
         var theButtons = '<button type="button" class="button editsButton" onclick="editsIngredient(this)">Edit</button></div>      <button type="button" class="button removeButton" onclick="removeIngredient(this)">Remove</button></div>'
 
+        var removingItem;
+
+
+
         function escapeHtml(value) {
             return String(value)
                 .replace(/&/g, '&amp;')
@@ -597,11 +601,7 @@
                     renderIngredients(ingredientsList);
 
                     // This portion clears the form data after user inputs
-                    document.getElementById("ingredient").value = "";
-                    document.getElementById("foodGroups").value = "-";
-                    document.getElementById("amount").value = "";
-                    document.getElementById("units").value = "-";
-                    document.getElementById("expiringDate").value = "";
+                    clearForm()
                     
                     hideAdd();
                 }
@@ -744,11 +744,16 @@
             cell = row.cells
             // console.log(cell)
 
+            // Finds object that we wish to edit
             var ingName = cell[0].innerHTML; // The one we looking for
             var spot
 
             spot = ingredientFinder(ingName, ingredientsList)
             var ingredientObject = ingredientsList[spot];
+
+            // Sets the object so that we can remove it later
+            removingItem = ingredientObject;
+
 
             ingredientName.value = ingredientObject.name;
             category.value = ingredientObject.category;
@@ -782,84 +787,104 @@
             var units = document.getElementById("units").value;
             var expiryDateValueRecieved = document.getElementById("expiringDate").value;
 
-            // This part finds it in the list so that we have the objectId
-            spot = ingredientFinder(ingredientName, ingredientsList)
-            var ingredientObject = ingredientsList[spot];
+            if (ingredientName != ""){
+                    
+                
+                
+                // This part finds it in the list so that we have the objectId
+                // var spot = ingredientFinder(ingredientName, ingredientsList)
+                // var ingredientObject = ingredientsList[spot];
 
-            console.log(ingredientObject);
+                // console.log(ingredientObject);
 
-            const token = readAuthToken();
-            if (!token || !ingredientObject._id) {
-                return;
-            }
-            
-
-
-            var ingName = cell[0].innerHTML; // The one we looking for
-            var spot;
-
-            var ingredientObjectTemp = { name: ingredientName, category: category, quantity: amount, unit: units, expiryDate: expiryDateValueRecieved, userName: '-' };
-
-
-            try {
-                const response = await fetch(`/api/ingredients/${ingredientObject._id}`, {
-                    method: 'DELETE',
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                });
+                const token = readAuthToken();
+                if (!token || !removingItem._id) {
+                    return;
+                }
                 
 
-                const payload = await response.json();
-                if (!response.ok) {
-                    throw new Error(payload.message || 'Failed to remove ingredient.');
-                    
+                    if (amount == ""){
+                        amount = 0;
+                    }
+                    if (!isNaN(Number(amount))){
+
+                        // This portion clears the form data after user inputs
+                        clearForm()
+                        
+
+                    var ingredientObjectTemp = { name: ingredientName, category: category, quantity: amount, unit: units, expiryDate: expiryDateValueRecieved, userName: '-' };
+
+
+                    try {
+                        const response = await fetch(`/api/ingredients/${removingItem._id}`, {
+                            method: 'DELETE',
+                            headers: {
+                                Authorization: `Bearer ${token}`
+                            }
+                        });
+                        
+
+                        const payload = await response.json();
+                        if (!response.ok) {
+                            throw new Error(payload.message || 'Failed to remove ingredient.');
+                            
+                        }
+
+                        formMessageEl.textContent = 'Ingredient removed.';
+                        await loadIngredients();
+                    } catch (error) {
+                        formMessageEl.textContent = error.message;
+                    }
+
+
+
+                    try {
+                        const response = await fetch('/api/ingredients', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                Authorization: `Bearer ${token}`
+                            },
+                            // body: JSON.stringify({
+                            //     ingredientName,
+                            //     category,
+                            //     amount,
+                            //     units,
+                            //     ...(expiryDateValueRecieved ? { expiryDateValueRecieved } : {})
+                            // })
+                            body: JSON.stringify(ingredientObjectTemp)
+                        });
+
+                        const payload = await response.json();
+                        if (!response.ok) {
+                            throw new Error(payload.message || 'Failed to add ingredient.');
+                        }
+
+                        formMessageEl.textContent = `Added ${name}.`;
+
+                        await loadIngredients();
+                    } catch (error) {
+                        formMessageEl.textContent = error.message;
+                    }
+
+                    hideEdit();
+
                 }
-
-                formMessageEl.textContent = 'Ingredient removed.';
-                await loadIngredients();
-            } catch (error) {
-                formMessageEl.textContent = error.message;
             }
-
-
-
-            try {
-                const response = await fetch('/api/ingredients', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        Authorization: `Bearer ${token}`
-                    },
-                    // body: JSON.stringify({
-                    //     ingredientName,
-                    //     category,
-                    //     amount,
-                    //     units,
-                    //     ...(expiryDateValueRecieved ? { expiryDateValueRecieved } : {})
-                    // })
-                    body: JSON.stringify(ingredientObjectTemp)
-                });
-
-                const payload = await response.json();
-                if (!response.ok) {
-                    throw new Error(payload.message || 'Failed to add ingredient.');
-                }
-
-                formMessageEl.textContent = `Added ${name}.`;
-
-                await loadIngredients();
-            } catch (error) {
-                formMessageEl.textContent = error.message;
+            else{
+                console.log("The ingredient name cannot be blank");
             }
-
-            // hideEdit();
-            
-            // console.log(ingredientsList)
         }
 
 
-
+        // This is a function that just clears the inventory ui form after it is used or closed
+        function clearForm(){
+            document.getElementById("ingredient").value = "";
+            document.getElementById("foodGroups").value = "-";
+            document.getElementById("amount").value = "";
+            document.getElementById("units").value = "-";
+            document.getElementById("expiringDate").value = "";
+        }
 
         // This function is for finding if a item exists in the list already
         function isIngredientIn(inList, target){
@@ -912,6 +937,7 @@
 
             addedButton.hidden = true;
             showButton.hidden = true;
+            clearForm()
             // console.log(showing);
         }
 
@@ -950,6 +976,7 @@
 
             showButton.hidden = true;
             editededButton.hidden = true;
+            clearForm()
             // console.log(showing);
         }
 
