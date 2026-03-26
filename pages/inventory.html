@@ -563,7 +563,6 @@
 
         async function addIngredient(event) {
             event.preventDefault();
-            console.log(event);
             const token = readAuthToken();
             if (!token) {
                 formMessageEl.textContent = 'Sign in first before adding ingredients.';
@@ -579,7 +578,7 @@
 
             // console.log(ingredientName, amount)
             // Checks if ingredient name is empty doesn't do anything if it is
-            // if (!isIngredientIn(ingredientsList, ingredientName)){
+            if (!isIngredientIn(ingredientsList, ingredientName)){
                 if (ingredientName != ""){
                     
 
@@ -637,7 +636,7 @@
             }
             }
             }
-        // }
+        }
 
         async function removeIngredient(ingredientId) {
             const token = readAuthToken();
@@ -721,7 +720,7 @@
     // ingItem is a ingredient name, ingList is a list of lists
         function ingredientFinder(ingItem, ingList){
             for (i in ingList){
-                if (ingList[i][0] == ingItem){
+                if (ingList[i].name == ingItem){
                     return i
                 }
             }
@@ -732,6 +731,7 @@
 
         // This function editss the ingredient from the list
         function editsIngredient(buttonCur) {
+
             var row = buttonCur.closest("tr");
             
             var ingredientName = document.getElementById("ingredient");
@@ -741,20 +741,14 @@
             var expiryDateValueRecieved = document.getElementById("expiringDate");
 
             
-            
             cell = row.cells
-            // console.log(cell)
+            console.log(cell)
 
             var ingName = cell[0].innerHTML; // The one we looking for
             var spot
 
-            for (ing in ingredientsList){
-                if (ingredientsList[ing].name == ingName){
-                    spot = ing;
-                    break
-                };
-            };
-            var ingredientObject = ingredientsList[ing];
+            spot = ingredientFinder(ingName, ingredientsList)
+            var ingredientObject = ingredientsList[spot];
 
             ingredientName.value = ingredientObject.name;
             category.value = ingredientObject.category;
@@ -772,6 +766,7 @@
         }
         
         // Finish Edit
+        // This removes the old object and add new one
 
         function finishEdit(){
 
@@ -781,35 +776,20 @@
             var units = document.getElementById("units").value;
             var expiryDateValueRecieved = document.getElementById("expiringDate").value;
 
-            if (ingredientName != ""){
-                
+            var ingName = cell[0].innerHTML; // The one we looking for
+            var spot
 
-                // These use the values from the input boxes
-                // Empty field checker for amount defaults to 0 if user doesn't input a number
-                
-                if (amount == ""){
-                    amount = 0;
-                }
-
-                if (!isNaN(Number(amount))){
-                ingredientItem = { name: ingredientName, category: category, quantity: amount, unit: units, expiryDate: expiryDateValueRecieved, userName: '-' }
-
-                // This line is used to add the + and - buttons at the sides of ingredients
-
-                ingredientsList[editingSpot] = ingredientItem;
-                renderIngredients(ingredientsList);
+            // This part finds it in the list so that we have the objectId
+            spot = ingredientFinder(ingName, ingredientsList)
+            var ingredientObject = ingredientsList[spot];
 
 
-                // This portion clears the form data after user inputs
-                document.getElementById("ingredient").value = "";
-                document.getElementById("foodGroups").value = "-";
-                document.getElementById("amount").value = "";
-                document.getElementById("units").value = "-";
-                document.getElementById("expiringDate").value = "";
-                
-                hideEdit();
-            }
-            }
+
+            // var ingredientObjectTemp = { name: ingredientName, category: category, quantity: amount, unit: units, expiryDate: expiryDateValueRecieved, userName: '-' }
+            removeIngredient(ingredientObject._id)
+            addIngredient()
+            hideEdit();
+            
             // console.log(ingredientsList)
         }
 
