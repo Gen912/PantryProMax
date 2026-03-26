@@ -6,6 +6,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register</title>
     <link rel="stylesheet" href="pantry-theme.css">
+    <style>
+        .error-alert {
+            background-color: #ffe9e7;
+            color: #9f1c1c;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            border-left: 4px solid #9f1c1c;
+            font-size: 0.95rem;
+        }
+
+        .success-alert {
+            background-color: #e8f8ec;
+            color: #176635;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            border-left: 4px solid #176635;
+            font-size: 0.95rem;
+        }
+    </style>
 </head>
 
 <body>
@@ -40,7 +61,9 @@
             <h2>Register</h2>
             <p class="form-subtitle">Complete the form below.</p>
 
-            <form action="" method="POST">
+            <div id="formMessage" style="display: none;"></div>
+
+            <form id="registerForm">
                 <div class="form-row">
                     <div class="form-field">
                         <label for="lastname">Last Name</label>
@@ -63,12 +86,17 @@
                 </div>
 
                 <div class="form-field">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" minlength="3" required>
+                </div>
+
+                <div class="form-field">
                     <label for="password">Password</label>
                     <input type="password" id="password" name="password" required>
                 </div>
 
                 <div class="form-actions">
-                    <button type="button" class="btn alt">Register</button>
+                    <button type="submit" class="btn alt">Register</button>
                     <button type="button" class="btn" onclick="window.location.href='signin.html'">Back to Sign In</button>
                 </div>
             </form>
@@ -76,6 +104,75 @@
     </main>
 
     <footer class="footer-bottom">&copy; 2026 Pantry ProMax</footer>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const firstName = document.getElementById('firstname').value.trim();
+            const lastName = document.getElementById('lastname').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            const messageDiv = document.getElementById('formMessage');
+            messageDiv.style.display = 'none';
+            messageDiv.className = '';
+            messageDiv.textContent = '';
+
+            if (!firstName || !lastName || !email || !username || !password) {
+                messageDiv.className = 'error-alert';
+                messageDiv.textContent = 'Please complete all required fields.';
+                messageDiv.style.display = 'block';
+                return;
+            }
+
+            if (password.length < 6) {
+                messageDiv.className = 'error-alert';
+                messageDiv.textContent = 'Password must be at least 6 characters long.';
+                messageDiv.style.display = 'block';
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/users/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username,
+                        email,
+                        password,
+                        firstName,
+                        lastName
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    messageDiv.className = 'error-alert';
+                    messageDiv.textContent = data.message || 'Registration failed. Please try again.';
+                    messageDiv.style.display = 'block';
+                    return;
+                }
+
+                messageDiv.className = 'success-alert';
+                messageDiv.textContent = 'Registration successful. Redirecting to sign in...';
+                messageDiv.style.display = 'block';
+
+                setTimeout(() => {
+                    window.location.href = 'signin.html';
+                }, 1000);
+            } catch (error) {
+                messageDiv.className = 'error-alert';
+                messageDiv.textContent = 'Unable to connect to server. Please try again.';
+                messageDiv.style.display = 'block';
+                console.error('Registration error:', error);
+            }
+        });
+    </script>
 </body>
 
 </html>
