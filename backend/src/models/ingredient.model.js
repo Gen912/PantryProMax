@@ -85,7 +85,7 @@ const ingredientSchema = new mongoose.Schema({
 })
 
 /** Ingredients are unique, and sorted by username and their names in ascending order */
-ingredientSchema.index({ user: 1, name: 1 }, { unique: true });
+ingredientSchema.index({ user: 1, name: 1, expiryDate: 1 }, { unique: true });
 
 /** Compile ingredient model from the ingredient schema */
 const Ingredient = mongoose.model('Ingredient', ingredientSchema);
