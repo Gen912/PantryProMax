@@ -326,7 +326,7 @@
                 </div>
 
                 <div class="myDiv" id="IngredientEntry">
-                    <button type="button" id="IngredientShow" class="button newIngredient" onclick="showAdd()">Add Ingredient</button>
+                    <button type="button" id="IngredientShow" class="button newIngredient" onclick="showAdd()" hidden>Add Ingredient</button>
                 </div>
 
 
@@ -471,10 +471,11 @@
             const now = new Date();
 
             // Compare by calendar day in local time to avoid timezone edge cases.
-            const expiryDay = new Date(expiryDate.getFullYear(), expiryDate.getMonth(), expiryDate.getDate(), 23, 59, 59, 999);
+            const expiryDay = new Date(expiryDate.getFullYear(), expiryDate.getMonth(), expiryDate.getDate());
             const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-
+            // console.log(expiryDateValue, expiryDate, expiryDay)
             if (now > expiryDay) {
+                // console.log(now, expiryDate);
                 return { type: 'expired', text: 'Expired' };
             }
 
@@ -534,7 +535,7 @@
                 return;
             }
 
- 
+            document.getElementById("IngredientShow").hidden = false;
 
             try {
                 const response = await fetch('/api/ingredients', {
@@ -580,10 +581,10 @@
             var amount = document.getElementById("amount").value;
             var units = document.getElementById("units").value;
             var expiryDateValueRecieved = document.getElementById("expiringDate").value;
-
+            console.log(expiryDateValueRecieved);
             // console.log(ingredientName, amount)
             // Checks if ingredient name is empty doesn't do anything if it is
-            if (!isIngredientIn(ingredientsList, ingredientName)){
+            // if (!isIngredientIn(ingredientsList, ingredientName)){
                 if (ingredientName != ""){
                     
 
@@ -636,7 +637,7 @@
                 formMessageEl.textContent = error.message;
             }
             }
-            }
+            // }
         }
 
         async function removeIngredient(ingredientId) {
