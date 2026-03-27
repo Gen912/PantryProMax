@@ -547,7 +547,7 @@
                 return { type: 'expired', text: 'Expired' };
             }
 
-            if (expiryDay >= startOfToday && expiryDay < new Date(startOfToday.getFullYear(), startOfToday.getMonth(), startOfToday.getDate() + 1)) {
+            if (expiryDay >= startOfToday && expiryDay <= new Date(startOfToday.getFullYear(), startOfToday.getMonth(), startOfToday.getDate() + 1)) {
                 return { type: 'today', text: 'Expires today' };
             }
 
