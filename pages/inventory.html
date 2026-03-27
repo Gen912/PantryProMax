@@ -246,13 +246,30 @@
             return localStorage.getItem('token') || localStorage.getItem('authToken') || localStorage.getItem('jwt');
         }
 
-        function formatDate(value) {
+        function parseCalendarDate(value) {
             if (!value) {
-                return '-';
+                return null;
             }
 
-            const date = new Date(value);
-            if (Number.isNaN(date.getTime())) {
+            const match = String(value).match(/^(\d{4})-(\d{2})-(\d{2})/);
+            if (match) {
+                const year = Number(match[1]);
+                const month = Number(match[2]) - 1;
+                const day = Number(match[3]);
+                return new Date(year, month, day);
+            }
+
+            const fallback = new Date(value);
+            if (Number.isNaN(fallback.getTime())) {
+                return null;
+            }
+
+            return new Date(fallback.getFullYear(), fallback.getMonth(), fallback.getDate());
+        }
+
+        function formatDate(value) {
+            const date = parseCalendarDate(value);
+            if (!date) {
                 return '-';
             }
 
@@ -264,8 +281,8 @@
                 return { type: 'none', text: 'No expiry' };
             }
 
-            const expiryDate = new Date(expiryDateValue);
-            if (Number.isNaN(expiryDate.getTime())) {
+            const expiryDate = parseCalendarDate(expiryDateValue);
+            if (!expiryDate) {
                 return { type: 'none', text: 'No expiry' };
             }
 
@@ -363,7 +380,7 @@
             if (!rawDate) {
                 return null;
             }
-            return `${rawDate}T00:00:00.000Z`;
+            return rawDate;
         }
 
         async function addIngredient(event) {

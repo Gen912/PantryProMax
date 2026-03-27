@@ -6,7 +6,7 @@ import mongoose from "mongoose";
  * Represents an ingredient stored in the user's inventory.
  * 
  * @typedef {Object} Ingredient Document
- * @property {string} name - Name of the ingredient (required, unique per user)
+ * @property {string} name - Name of the ingredient (required)
  * @property {string} category - Category of the ingredient (required, enum)
  * @property {number} quantity - Quantity of the ingredient (required, non-negative)
  * @property {string} unit - Unit of measurement (required, enum)
@@ -84,8 +84,8 @@ const ingredientSchema = new mongoose.Schema({
   timestamps: true
 })
 
-/** Ingredients are unique, and sorted by username and their names in ascending order */
-ingredientSchema.index({ user: 1, name: 1 }, { unique: true });
+/** Index ingredients by user and name for faster lookups and sorting */
+ingredientSchema.index({ user: 1, name: 1 });
 
 /** Compile ingredient model from the ingredient schema */
 const Ingredient = mongoose.model('Ingredient', ingredientSchema);

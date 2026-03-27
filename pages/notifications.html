@@ -165,10 +165,30 @@
             return localStorage.getItem('token') || localStorage.getItem('authToken') || localStorage.getItem('jwt');
         }
 
+        function parseCalendarDate(value) {
+            if (!value) {
+                return null;
+            }
+
+            const match = String(value).match(/^(\d{4})-(\d{2})-(\d{2})/);
+            if (match) {
+                const year = Number(match[1]);
+                const month = Number(match[2]) - 1;
+                const day = Number(match[3]);
+                return new Date(year, month, day);
+            }
+
+            const fallback = new Date(value);
+            if (Number.isNaN(fallback.getTime())) {
+                return null;
+            }
+
+            return new Date(fallback.getFullYear(), fallback.getMonth(), fallback.getDate());
+        }
+
         function formatDate(value) {
-            if (!value) return '-';
-            const date = new Date(value);
-            if (Number.isNaN(date.getTime())) return '-';
+            const date = parseCalendarDate(value);
+            if (!date) return '-';
             return date.toLocaleDateString();
         }
 
@@ -188,8 +208,8 @@
             ingredients.forEach((ingredient) => {
                 if (!ingredient.expiryDate) return;
 
-                const expiryDate = new Date(ingredient.expiryDate);
-                if (Number.isNaN(expiryDate.getTime())) return;
+                const expiryDate = parseCalendarDate(ingredient.expiryDate);
+                if (!expiryDate) return;
 
                 const expiryDay = new Date(expiryDate.getFullYear(), expiryDate.getMonth(), expiryDate.getDate(), 23, 59, 59, 999);
 

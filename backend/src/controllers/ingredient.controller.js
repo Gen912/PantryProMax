@@ -32,9 +32,6 @@ export const createIngredient = async (req, res) => {
       ingredient: createdIngredient
     });
   } catch (error) {
-    if (error.code === 11000) {
-      return res.status(400).json({ message: "You already have an ingredient with this name." });
-    }
     res.status(400).json({ message: error.message });
   }
 };
