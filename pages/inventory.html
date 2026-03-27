@@ -115,7 +115,7 @@
         }
 
         /* Ali's stuff */
-        /* Button Styles */
+            /* Button Styles */
     .button {
         border: none;
         border-radius: 4px;
@@ -194,79 +194,130 @@
 
     /* These 2 are the divs for the form */
     .myTestDiv {
-        position: absolute;
-        text-align: center;
-        background: rgb(206, 85, 85);
-        border-radius: 30px;
-        gap: 6px;
+        width: min(640px, calc(100% - 28px));
+        background: linear-gradient(170deg, #ffffff 0%, #f4f8ff 100%);
+        border: 1px solid #d2dcf2;
+        border-radius: 18px;
+        box-shadow: 0 18px 48px rgba(10, 24, 75, 0.28);
+        padding: 20px;
         display: none;
-        justify-content: center;
-        flex-wrap: wrap;
-        z-index: 1;
-        width: 25%;
-        height: 39%;
-        left: 35%;
-        bottom: 30%;
-        /* visibility: hidden; */
+        z-index: 101;
     }
+
     .myTestDiv2 {
-        position: absolute;
-        text-align: left;
-        /* bottom: auto; */
-        left: 10%;
-        gap: 6px;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px 16px;
+        align-items: end;
     }
 
-
-    .Category1 {
-        font-size: 20px;
+    .myTestDiv2 .field-full {
+        grid-column: 1 / -1;
     }
 
-    .Category {
-        size: 20;
-        font-size: 20px;
+    .myTestDiv2 .field-actions {
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 8px;
     }
 
+    .Category1,
+    .Category,
+    .dateExpiring {
+        width: 100%;
+        height: 42px;
+        border: 1px solid #c4d1ec;
+        border-radius: 10px;
+        padding: 9px 12px;
+        font-size: 1rem;
+        font-family: inherit;
+        box-sizing: border-box;
+        background: #ffffff;
+    }
+
+    .Category1:focus,
+    .Category:focus,
+    .dateExpiring:focus {
+        outline: none;
+        border-color: #1f4ba6;
+        box-shadow: 0 0 0 3px rgba(31, 75, 166, 0.18);
+    }
 
     .modal {
         display: none; /* Hidden by default */
         position: fixed; /* Stay in place */
         z-index: 100; /* Sit on top */
-        padding-top: 100px; /* Location of the box */
         left: 0;
         top: 0;
         width: 100%; /* Full width */
         height: 100%; /* Full height */
         overflow: auto; /* Enable scroll if needed */
         background-color: rgb(0,0,0); /* Fallback color */
-        background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+        background-color: rgba(0,0,0,0.45); /* Black w/ opacity */
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        padding: 16px;
     }
 
     .inputFormText {
-        font-size: 20px;
-        color: #011659;
-    }
-
-    .dateExpiring {
-        font-size: 150%;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #112a60;
+        margin-bottom: 6px;
+        display: inline-block;
     }
 
     .closeButton {
-        position: relative;
+        margin-left: auto;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: none;
         background-color: #a10000;
-        left: 40%;
-        width: 10%;
-        height: 10%;
-        top: 5%;
-        gap: 10px;
-        z-index: 2;
-        font-size: x-large;
         color: white;
+        font-size: 1.15rem;
         text-align: center;
+        cursor: pointer;
     }
 
     .closeButton:hover {
         background-color: #ff0000;
+    }
+
+    #addButton,
+    #editButton {
+        min-width: 160px;
+        width: auto;
+        border-radius: 10px;
+        font-size: 1rem;
+        padding: 10px 14px;
+    }
+
+    #formMessage.inventory-feedback {
+        width: min(640px, calc(100% - 28px));
+        margin: 0 auto 10px;
+        color: #e8f0ff;
+        text-align: left;
+    }
+
+    @media (max-width: 760px) {
+        .myTestDiv2 {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .myTestDiv2 .field-actions {
+            justify-content: stretch;
+        }
+
+        #addButton,
+        #editButton {
+            width: 100%;
+        }
     }
 
     /* Ali's Stuff ends */
@@ -358,58 +409,58 @@
     <div id="myModal" class="modal">
         <p id="formMessage" class="inventory-feedback">Add ingredients by name, category, quantity, unit, and expiry date.</p>
         <form id="addIngredientForm" class="myTestDiv" hidden>
-            <button id="addHideButton" type="button" class="closeButton" onclick=hideAdd() hidden>X</button>
-            <button id="editHideButton" type="button" class="closeButton" onclick=hideEdit() hidden>X</button>
+            <button id="addHideButton" type="button" class="closeButton" onclick=hideAdd() hidden aria-label="Close add ingredient form">&times;</button>
+            <button id="editHideButton" type="button" class="closeButton" onclick=hideEdit() hidden aria-label="Close edit ingredient form">&times;</button>
+
             <div class="myTestDiv2">
-                <!-- The ingredient -->
+                <div class="field-full">
+                    <label class="inputFormText" for="ingredient">Ingredient Name</label>
+                    <input class="Category1" type="text" id="ingredient" value="" placeholder="e.g., Chicken breast" required>
+                </div>
 
-            <label class="inputFormText" for="fname">Ingredient Name:</label><br>
-            <input class="Category1" type="text" id="ingredient" value=""> <br>
-            
-            <!-- The drop down of the category of food -->
-            <br>
-            <label class="inputFormText" for="fname">Food Group:</label>
-            <br>
-            <select name="Category" class="Category" id="foodGroups">
-                <option value="-">-</option>
-                <option value="Grains">Grains</option>
-                <option value="Dairy">Dairy</option>
-                <option value="Meat">Meat</option>
-                <option value="Produce">Produce</option>
-                <option value="Seafood">Seafood</option>
-            </select>
+                <div>
+                    <label class="inputFormText" for="foodGroups">Food Group</label>
+                    <select name="Category" class="Category" id="foodGroups">
+                        <option value="-">-</option>
+                        <option value="Grains">Grains</option>
+                        <option value="Dairy">Dairy</option>
+                        <option value="Meat">Meat</option>
+                        <option value="Produce">Produce</option>
+                        <option value="Seafood">Seafood</option>
+                    </select>
+                </div>
 
-            <br><br>
+                <div>
+                    <label class="inputFormText" for="units">Unit</label>
+                    <select name="Units" class="Category" id="units">
+                        <option value="-">-</option>
+                        <option value="g">g</option>
+                        <option value="kg">kg</option>
+                        <option value="mL">mL</option>
+                        <option value="oz">oz</option>
+                        <option value="lb">lb</option>
+                        <option value="tbsp">tbsp</option>
+                        <option value="tsp">tsp</option>
+                        <option value="count">count</option>
+                        <option value="bunch">bunch</option>
+                        <option value="pack">pack</option>
+                    </select>
+                </div>
 
-            <!-- Quanitity and units -->
-            <label class="inputFormText" for="lname">Quantity:</label><br>
-            <input class="Category1" type="text" id="amount" value="">
-            <select name="Units" class="Category" id="units">
-                <option value="-">-</option>
-                <option value="g">g</option>
-                <option value="kg">kg</option>
-                <option value="mL">mL</option>
-                <option value="oz">oz</option>
-                <option value="lb">lb</option>
-                <option value="tbsp">tbsp</option>
-                <option value="tsp">tsp</option>
-                <option value="count">count</option>
-                <option value="bunch">bunch</option>
-                <option value="pack">pack</option>
-                
-            </select>
-            <!-- <label for="lname">Units</label> -->
-            
-            <br><br>
+                <div>
+                    <label class="inputFormText" for="amount">Quantity</label>
+                    <input class="Category1" type="number" id="amount" value="" min="0" step="0.01" placeholder="0">
+                </div>
 
-            <label class="inputFormText" for="lname">Expiry Date:</label>
-            <input class="dateExpiring"type="date" id="expiringDate">
+                <div>
+                    <label class="inputFormText" for="expiringDate">Expiry Date</label>
+                    <input class="dateExpiring" type="date" id="expiringDate">
+                </div>
 
-
-            <br>
-            <br>
-            <button type="submit" id="addButton" class="button increaseButton" onclick="addIngredient()" hidden>+</button>
-            <button type="button" id="editButton" class="button increaseButton" onclick="finishEdit()" hidden>+</button>
+                <div class="field-actions">
+                    <button type="submit" id="addButton" class="button increaseButton" onclick="addIngredient()" hidden>Add Ingredient</button>
+                    <button type="button" id="editButton" class="button increaseButton" onclick="finishEdit()" hidden>Save Changes</button>
+                </div>
             </div>
         </form>
 
@@ -928,8 +979,8 @@
             var addedButton = document.getElementById("addButton"); // The Add button
             var showButton = document.getElementById("addHideButton"); // The Add Hide button
 
-            backgroundDarken.style.display = "inline-flex";
-            showing.style.display = "inline-flex";
+            backgroundDarken.style.display = "flex";
+            showing.style.display = "block";
 
             hiding.hidden = true;
 
@@ -972,8 +1023,8 @@
 
             var editededButton = document.getElementById("editButton"); // The edit button at bottom
 
-            backgroundDarken.style.display = "inline-flex";
-            showing.style.display = "inline-flex";
+            backgroundDarken.style.display = "flex";
+            showing.style.display = "block";
 
             showButton.hidden = false;
             editededButton.hidden = false;
