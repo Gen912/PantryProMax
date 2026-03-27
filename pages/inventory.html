@@ -579,7 +579,7 @@
                 const ingredientId = escapeHtml(ingredient._id || '');
 
                 return `
-                    <tr>
+                    <tr id="${ingredientId}">
                         <td>${escapedName}</td>
                         <td>${escapedCategory}</td>
                         <td>${quantityText}</td>
@@ -790,7 +790,7 @@
     // ingItem is a ingredient name, ingList is a list of lists
         function ingredientFinder(ingItem, ingList){
             for (i in ingList){
-                if (ingList[i].name == ingItem){
+                if (ingList[i]._id == ingItem){
                     return i
                 }
             }
@@ -803,7 +803,7 @@
         function editsIngredient(buttonCur) {
 
             var row = buttonCur.closest("tr");
-            
+            var itemId = buttonCur.closest("tr").id
             var ingredientName = document.getElementById("ingredient");
             var category = document.getElementById("foodGroups");
             var amount = document.getElementById("amount");
@@ -815,10 +815,9 @@
             // console.log(cell)
 
             // Finds object that we wish to edit
-            var ingName = cell[0].innerHTML; // The one we looking for
-            var spot
+            // var ingName = cell[0].innerHTML; // The one we looking for
 
-            spot = ingredientFinder(ingName, ingredientsList)
+            var spot = ingredientFinder(itemId, ingredientsList)
             var ingredientObject = ingredientsList[spot];
 
             // Sets the object so that we can remove it later
