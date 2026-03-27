@@ -113,6 +113,164 @@
                 grid-template-columns: 1fr 1fr;
             }
         }
+
+        /* Ali's stuff */
+        /* Button Styles */
+    .button {
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-family: inherit;
+        padding: 6px 12px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .increaseButton {
+        background-color: #27ae60;
+        width: 90%;
+        font-size: x-large;
+        color: white;
+    }
+
+    .increaseButton:hover {
+        background-color: #2ecc71;
+    }
+
+    .decreaseButton {
+        background-color: #cc5a5a;
+        color: white;
+    }
+
+    .decreaseButton:hover {
+        background-color: #e67b7b;
+    }
+
+    .removeButton {
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-family: inherit;
+        padding: 6px 12px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: background-color 0.2s ease, color 0.2s ease;
+        background-color: #d14444;
+        color: white;
+        border-radius: 4px;
+    }
+
+    .removeButton:hover {
+        background-color: #f15c5c;
+    }
+
+    .editsButton {
+        background-color: #0003c5;
+        color: white;
+        border-radius: 4px;
+    }
+
+    .editsButton:hover {
+        background-color: #0004ff;
+    }
+
+    .newIngredient {
+        background-color: #129e00;
+        color: white;
+    }
+
+    .newIngredient:hover {
+        background-color: #00ff00;
+    }
+
+    .myDiv {
+        text-align: center;
+        gap: 6px;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    /* These 2 are the divs for the form */
+    .myTestDiv {
+        position: absolute;
+        text-align: center;
+        background: rgb(206, 85, 85);
+        border-radius: 30px;
+        gap: 6px;
+        display: none;
+        justify-content: center;
+        flex-wrap: wrap;
+        z-index: 1;
+        width: 25%;
+        height: 39%;
+        left: 35%;
+        bottom: 30%;
+        /* visibility: hidden; */
+    }
+    .myTestDiv2 {
+        position: absolute;
+        text-align: left;
+        /* bottom: auto; */
+        left: 10%;
+        gap: 6px;
+    }
+
+
+    .Category1 {
+        font-size: 20px;
+    }
+
+    .Category {
+        size: 20;
+        font-size: 20px;
+    }
+
+
+    .modal {
+        display: none; /* Hidden by default */
+        position: fixed; /* Stay in place */
+        z-index: 100; /* Sit on top */
+        padding-top: 100px; /* Location of the box */
+        left: 0;
+        top: 0;
+        width: 100%; /* Full width */
+        height: 100%; /* Full height */
+        overflow: auto; /* Enable scroll if needed */
+        background-color: rgb(0,0,0); /* Fallback color */
+        background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+    }
+
+    .inputFormText {
+        font-size: 20px;
+        color: #011659;
+    }
+
+    .dateExpiring {
+        font-size: 150%;
+    }
+
+    .closeButton {
+        position: relative;
+        background-color: #a10000;
+        left: 40%;
+        width: 10%;
+        height: 10%;
+        top: 5%;
+        gap: 10px;
+        z-index: 2;
+        font-size: x-large;
+        color: white;
+        text-align: center;
+    }
+
+    .closeButton:hover {
+        background-color: #ff0000;
+    }
+
+    /* Ali's Stuff ends */
+
     </style>
 </head>
 
@@ -167,38 +325,10 @@
                     <p id="statusMessage" class="inventory-status">Loading ingredients...</p>
                 </div>
 
-                <div class="inventory-controls">
-                    <p id="formMessage" class="inventory-feedback">Add ingredients by name, category, quantity, unit, and expiry date.</p>
-                    <form id="addIngredientForm" class="inventory-form">
-                        <div class="field">
-                            <label for="ingredientName">Name</label>
-                            <input type="text" id="ingredientName" required>
-                        </div>
-                        <div class="field">
-                            <label for="ingredientCategory">Category</label>
-                            <select id="ingredientCategory">
-                                <option value="" disabled selected>Loading options...</option>
-                            </select>
-                        </div>
-                        <div class="field">
-                            <label for="ingredientQuantity">Quantity</label>
-                            <input type="number" id="ingredientQuantity" min="0" step="1" required>
-                        </div>
-                        <div class="field">
-                            <label for="ingredientUnit">Unit</label>
-                            <select id="ingredientUnit" required>
-                                <option value="" disabled selected>Loading options...</option>
-                            </select>
-                        </div>
-                        <div class="field">
-                            <label for="ingredientExpiry">Expiry Date</label>
-                            <input type="date" id="ingredientExpiry">
-                        </div>
-                        <div class="actions">
-                            <button type="submit" class="btn">Add Ingredient</button>
-                        </div>
-                    </form>
+                <div class="myDiv" id="IngredientEntry">
+                    <button type="button" id="IngredientShow" class="button newIngredient" onclick="showAdd()">Add Ingredient</button>
                 </div>
+
 
                 <div class="table-wrap">
                     <table>
@@ -223,6 +353,69 @@
         </section>
     </main>
 
+        <!-- This is the dark background -->
+     <!-- This is for the add and edit ingredient  forms that pop up -->
+    <div id="myModal" class="modal">
+        <p id="formMessage" class="inventory-feedback">Add ingredients by name, category, quantity, unit, and expiry date.</p>
+        <form id="addIngredientForm" class="myTestDiv" hidden>
+            <button id="addHideButton" type="button" class="closeButton" onclick=hideAdd() hidden>X</button>
+            <button id="editHideButton" type="button" class="closeButton" onclick=hideEdit() hidden>X</button>
+            <div class="myTestDiv2">
+                <!-- The ingredient -->
+
+            <label class="inputFormText" for="fname">Ingredient Name:</label><br>
+            <input class="Category1" type="text" id="ingredient" value=""> <br>
+            
+            <!-- The drop down of the category of food -->
+            <br>
+            <label class="inputFormText" for="fname">Food Group:</label>
+            <br>
+            <select name="Category" class="Category" id="foodGroups">
+                <option value="-">-</option>
+                <option value="Grains">Grains</option>
+                <option value="Dairy">Dairy</option>
+                <option value="Meat">Meat</option>
+                <option value="Produce">Produce</option>
+                <option value="Seafood">Seafood</option>
+            </select>
+
+            <br><br>
+
+            <!-- Quanitity and units -->
+            <label class="inputFormText" for="lname">Quantity:</label><br>
+            <input class="Category1" type="text" id="amount" value="">
+            <select name="Units" class="Category" id="units">
+                <option value="-">-</option>
+                <option value="g">g</option>
+                <option value="kg">kg</option>
+                <option value="mL">mL</option>
+                <option value="oz">oz</option>
+                <option value="lb">lb</option>
+                <option value="tbsp">tbsp</option>
+                <option value="tsp">tsp</option>
+                <option value="count">count</option>
+                <option value="bunch">bunch</option>
+                <option value="pack">pack</option>
+                
+            </select>
+            <!-- <label for="lname">Units</label> -->
+            
+            <br><br>
+
+            <label class="inputFormText" for="lname">Expiry Date:</label>
+            <input class="dateExpiring"type="date" id="expiringDate">
+
+
+            <br>
+            <br>
+            <button type="submit" id="addButton" class="button increaseButton" onclick="addIngredient()" hidden>+</button>
+            <button type="button" id="editButton" class="button increaseButton" onclick="finishEdit()" hidden>+</button>
+            </div>
+        </form>
+
+    </div>
+
+
     <footer class="footer-bottom">&copy; 2026 Pantry ProMax</footer>
 
     <script src="auth-nav.js"></script>
@@ -230,8 +423,14 @@
         const rowsEl = document.getElementById('inventoryRows');
         const statusMessageEl = document.getElementById('statusMessage');
         const formMessageEl = document.getElementById('formMessage');
-        const addIngredientFormEl = document.getElementById('addIngredientForm');
         const REFRESH_LABEL_MS = 1000;
+        var addIngredientFormEl = document.getElementById('addIngredientForm');
+        var ingredientsList = []
+        var theButtons = '<button type="button" class="button editsButton" onclick="editsIngredient(this)">Edit</button></div>      <button type="button" class="button removeButton" onclick="removeIngredient(this)">Remove</button></div>'
+
+        var removingItem;
+
+
 
         function escapeHtml(value) {
             return String(value)
@@ -317,7 +516,7 @@
                         <td>${quantityText}</td>
                         <td>${formatDate(expiryValue)}</td>
                         <td><span class="badge" data-expiry-value="${escapedExpiry}"></span></td>
-                        <td><button type="button" class="remove-btn" data-ingredient-id="${ingredientId}">Remove</button></td>
+                        <td><button type="button" class="button editsButton" onclick="editsIngredient(this)">Edit</button></div>      <button type="button" class="removeButton" data-ingredient-id="${ingredientId}">Remove</button></div></td>
                     </tr>
                 `;
             }).join('');
@@ -331,12 +530,11 @@
             if (!token) {
                 statusMessageEl.textContent = 'No auth token found. Sign in first so ingredients can be loaded.';
                 rowsEl.innerHTML = '<tr><td colspan="6" class="empty-state">Sign in to view your inventory.</td></tr>';
-                addIngredientFormEl.querySelector('button[type="submit"]').disabled = true;
                 formMessageEl.textContent = 'Sign in first before adding ingredients.';
                 return;
             }
 
-            addIngredientFormEl.querySelector('button[type="submit"]').disabled = false;
+ 
 
             try {
                 const response = await fetch('/api/ingredients', {
@@ -351,8 +549,10 @@
 
                 const payload = await response.json();
                 const ingredients = Array.isArray(payload.ingredients) ? payload.ingredients : [];
-                renderIngredients(ingredients);
-                statusMessageEl.textContent = `Loaded ${ingredients.length} ingredient${ingredients.length === 1 ? '' : 's'}.`; 
+                ingredientsList = structuredClone(ingredients)
+            
+                renderIngredients(ingredientsList);
+                statusMessageEl.textContent = `Loaded ${ingredientsList.length} ingredient${ingredientsList.length === 1 ? '' : 's'}.`; 
             } catch (error) {
                 statusMessageEl.textContent = error.message;
                 rowsEl.innerHTML = '<tr><td colspan="6" class="empty-state">Could not load inventory right now.</td></tr>';
@@ -374,16 +574,38 @@
                 return;
             }
 
-            const name = document.getElementById('ingredientName').value.trim();
-            const category = document.getElementById('ingredientCategory').value.trim();
-            const quantity = Number(document.getElementById('ingredientQuantity').value);
-            const unit = document.getElementById('ingredientUnit').value;
-            const expiryDate = normalizeExpiryDate(document.getElementById('ingredientExpiry').value);
 
-            if (!name || Number.isNaN(quantity) || quantity < 0 || !unit) {
-                formMessageEl.textContent = 'Please enter valid name, quantity, and unit.';
-                return;
-            }
+            var ingredientName = document.getElementById("ingredient").value;
+            var category = document.getElementById("foodGroups").value;
+            var amount = document.getElementById("amount").value;
+            var units = document.getElementById("units").value;
+            var expiryDateValueRecieved = document.getElementById("expiringDate").value;
+
+            // console.log(ingredientName, amount)
+            // Checks if ingredient name is empty doesn't do anything if it is
+            if (!isIngredientIn(ingredientsList, ingredientName)){
+                if (ingredientName != ""){
+                    
+
+                    // These use the values from the input boxes
+                    // Empty field checker for amount defaults to 0 if user doesn't input a number
+                    
+                    if (amount == ""){
+                        amount = 0;
+                    }
+                    if (!isNaN(Number(amount))){
+                    ingredientItem = { name: ingredientName, category: category, quantity: amount, unit: units, expiryDate: expiryDateValueRecieved, userName: '-' }
+
+                    // This line is used to add the + and - buttons at the sides of ingredients
+                    
+                    ingredientsList.push(ingredientItem)
+                    renderIngredients(ingredientsList);
+
+                    // This portion clears the form data after user inputs
+                    clearForm()
+                    
+                    hideAdd();
+                }
 
             try {
                 const response = await fetch('/api/ingredients', {
@@ -392,13 +614,14 @@
                         'Content-Type': 'application/json',
                         Authorization: `Bearer ${token}`
                     },
-                    body: JSON.stringify({
-                        name,
-                        category,
-                        quantity,
-                        unit,
-                        ...(expiryDate ? { expiryDate } : {})
-                    })
+                    // body: JSON.stringify({
+                    //     ingredientName,
+                    //     category,
+                    //     amount,
+                    //     units,
+                    //     ...(expiryDateValueRecieved ? { expiryDateValueRecieved } : {})
+                    // })
+                    body: JSON.stringify(ingredientItem)
                 });
 
                 const payload = await response.json();
@@ -407,10 +630,12 @@
                 }
 
                 formMessageEl.textContent = `Added ${name}.`;
-                addIngredientFormEl.reset();
+
                 await loadIngredients();
             } catch (error) {
                 formMessageEl.textContent = error.message;
+            }
+            }
             }
         }
 
@@ -427,10 +652,12 @@
                         Authorization: `Bearer ${token}`
                     }
                 });
+                
 
                 const payload = await response.json();
                 if (!response.ok) {
                     throw new Error(payload.message || 'Failed to remove ingredient.');
+                    
                 }
 
                 formMessageEl.textContent = 'Ingredient removed.';
@@ -447,7 +674,7 @@
             if (!(target instanceof HTMLElement)) {
                 return;
             }
-            if (target.matches('.remove-btn')) {
+            if (target.matches('.removeButton')) {
                 const ingredientId = target.getAttribute('data-ingredient-id');
                 removeIngredient(ingredientId);
             }
@@ -470,23 +697,291 @@
 
                 const payload = await response.json();
                 
-                const categorySelect = document.getElementById('ingredientCategory');
+                const categorySelect = document.getElementById('foodGroups');
                 if (payload.categories && Array.isArray(payload.categories)) {
                     categorySelect.innerHTML = payload.categories.map(cat => 
                         `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`
                     ).join('');
                 }
 
-                const unitSelect = document.getElementById('ingredientUnit');
+                const unitSelect = document.getElementById('units');
                 if (payload.units && Array.isArray(payload.units)) {
                     unitSelect.innerHTML = payload.units.map(unit => 
                         `<option value="${escapeHtml(unit)}">${escapeHtml(unit)}</option>`
                     ).join('');
                 }
+
             } catch (error) {
                 console.error("Error loading enums:", error);
             }
         }
+
+        // Ali's functions start here
+
+    // ingItem is a ingredient name, ingList is a list of lists
+        function ingredientFinder(ingItem, ingList){
+            for (i in ingList){
+                if (ingList[i].name == ingItem){
+                    return i
+                }
+            }
+            // This part is used for troubleshooting if no ingredient is found
+            return null
+        }
+
+
+        // This function editss the ingredient from the list
+        function editsIngredient(buttonCur) {
+
+            var row = buttonCur.closest("tr");
+            
+            var ingredientName = document.getElementById("ingredient");
+            var category = document.getElementById("foodGroups");
+            var amount = document.getElementById("amount");
+            var units = document.getElementById("units");
+            var expiryDateValueRecieved = document.getElementById("expiringDate");
+
+            
+            cell = row.cells
+            // console.log(cell)
+
+            // Finds object that we wish to edit
+            var ingName = cell[0].innerHTML; // The one we looking for
+            var spot
+
+            spot = ingredientFinder(ingName, ingredientsList)
+            var ingredientObject = ingredientsList[spot];
+
+            // Sets the object so that we can remove it later
+            removingItem = ingredientObject;
+
+
+            ingredientName.value = ingredientObject.name;
+            category.value = ingredientObject.category;
+            amount.value = ingredientObject.quantity;
+            units.value = ingredientObject.unit;
+            if (ingredientObject.expiryDate != null){
+                expiryDateValueRecieved.value = ingredientObject.expiryDate.substring(0,10);
+            }
+            else{
+                expiryDateValueRecieved.value = "";
+            }
+
+            editingSpot = spot;
+
+            showEdit();
+
+            // console.log(ingredientsList);
+
+
+        }
+        
+        // Finish Edit
+        // This removes the old object and add new one
+
+        async function finishEdit(){
+
+
+            var ingredientName = document.getElementById("ingredient").value;
+            var category = document.getElementById("foodGroups").value;
+            var amount = document.getElementById("amount").value;
+            var units = document.getElementById("units").value;
+            var expiryDateValueRecieved = document.getElementById("expiringDate").value;
+
+            if (ingredientName != ""){
+                    
+                
+                
+                // This part finds it in the list so that we have the objectId
+                // var spot = ingredientFinder(ingredientName, ingredientsList)
+                // var ingredientObject = ingredientsList[spot];
+
+                // console.log(ingredientObject);
+
+                const token = readAuthToken();
+                if (!token || !removingItem._id) {
+                    return;
+                }
+                
+
+                    if (amount == ""){
+                        amount = 0;
+                    }
+                    if (!isNaN(Number(amount))){
+
+                        // This portion clears the form data after user inputs
+                        clearForm()
+                        
+
+                    var ingredientObjectTemp = { name: ingredientName, category: category, quantity: amount, unit: units, expiryDate: expiryDateValueRecieved, userName: '-' };
+
+
+                    try {
+                        const response = await fetch(`/api/ingredients/${removingItem._id}`, {
+                            method: 'DELETE',
+                            headers: {
+                                Authorization: `Bearer ${token}`
+                            }
+                        });
+                        
+
+                        const payload = await response.json();
+                        if (!response.ok) {
+                            throw new Error(payload.message || 'Failed to remove ingredient.');
+                            
+                        }
+
+                        formMessageEl.textContent = 'Ingredient removed.';
+                        await loadIngredients();
+                    } catch (error) {
+                        formMessageEl.textContent = error.message;
+                    }
+
+
+
+                    try {
+                        const response = await fetch('/api/ingredients', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                Authorization: `Bearer ${token}`
+                            },
+                            // body: JSON.stringify({
+                            //     ingredientName,
+                            //     category,
+                            //     amount,
+                            //     units,
+                            //     ...(expiryDateValueRecieved ? { expiryDateValueRecieved } : {})
+                            // })
+                            body: JSON.stringify(ingredientObjectTemp)
+                        });
+
+                        const payload = await response.json();
+                        if (!response.ok) {
+                            throw new Error(payload.message || 'Failed to add ingredient.');
+                        }
+
+                        formMessageEl.textContent = `Added ${name}.`;
+
+                        await loadIngredients();
+                    } catch (error) {
+                        formMessageEl.textContent = error.message;
+                    }
+
+                    hideEdit();
+
+                }
+            }
+            else{
+                console.log("The ingredient name cannot be blank");
+            }
+        }
+
+
+        // This is a function that just clears the inventory ui form after it is used or closed
+        function clearForm(){
+            document.getElementById("ingredient").value = "";
+            document.getElementById("foodGroups").value = "-";
+            document.getElementById("amount").value = "";
+            document.getElementById("units").value = "-";
+            document.getElementById("expiringDate").value = "";
+        }
+
+        // This function is for finding if a item exists in the list already
+        function isIngredientIn(inList, target){
+            for (i in inList){
+                if (inList[i].name == target){
+                    return true
+                }
+                
+            }
+            return false
+        }
+
+
+
+        // This function shows the ingredient entry form
+        function showAdd(){
+
+            var showing = document.getElementById("addIngredientForm"); // The input field in the middle of the screen
+            var hiding = document.getElementById("IngredientShow"); // The Add ingredient button
+            var backgroundDarken = document.getElementById("myModal"); // The dark background
+
+            var addedButton = document.getElementById("addButton"); // The Add button
+            var showButton = document.getElementById("addHideButton"); // The Add Hide button
+
+            backgroundDarken.style.display = "inline-flex";
+            showing.style.display = "inline-flex";
+
+            hiding.hidden = true;
+
+            addedButton.hidden = false;
+            showButton.hidden = false;
+            // console.log(showing);
+        }
+
+        // This function hides the ingredient entry form
+        function hideAdd(){
+            var showing = document.getElementById("addIngredientForm"); // The input field in the middle of the screen
+            var hiding = document.getElementById("IngredientShow"); // The Add ingredient button
+            var backgroundDarken = document.getElementById("myModal"); // The dark background
+
+            var addedButton = document.getElementById("addButton"); // The Add button
+            var showButton = document.getElementById("addHideButton"); // The Add Hide button
+
+            backgroundDarken.style.display = "none";
+            showing.style.display = "none";
+
+
+
+            hiding.hidden = false;
+
+            addedButton.hidden = true;
+            showButton.hidden = true;
+            clearForm()
+            // console.log(showing);
+        }
+
+
+        // This shows the ingredient edit form
+
+                // This function shows the ingredient edit form
+        function showEdit(){
+
+            var showing = document.getElementById("addIngredientForm"); // The input field in the middle of the screen
+            var showButton = document.getElementById("editHideButton"); // The Edit ingredient button
+            var backgroundDarken = document.getElementById("myModal"); // The dark background
+
+            var editededButton = document.getElementById("editButton"); // The edit button at bottom
+
+            backgroundDarken.style.display = "inline-flex";
+            showing.style.display = "inline-flex";
+
+            showButton.hidden = false;
+            editededButton.hidden = false;
+            // console.log(showing);
+        }
+
+        // This function hides the ingredient edit form
+        function hideEdit(){
+            var showing = document.getElementById("addIngredientForm"); // The input field in the middle of the screen
+            var showButton = document.getElementById("editHideButton"); // The Edit ingredient button
+            var backgroundDarken = document.getElementById("myModal"); // The dark background
+
+            var editededButton = document.getElementById("editButton"); // The edit button at bottom
+
+            backgroundDarken.style.display = "none";
+            showing.style.display = "none";
+
+
+
+            showButton.hidden = true;
+            editededButton.hidden = true;
+            clearForm()
+            // console.log(showing);
+        }
+
+        // Ali's functions end here
 
         loadIngredientEnums();
         loadIngredients();
