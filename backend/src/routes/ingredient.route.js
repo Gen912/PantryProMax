@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createIngredient, getUserIngredients, updateIngredient, deleteIngredient, getIngredientEnums } from "../controllers/ingredient.controller.js";
+import { createIngredient, getUserIngredients, updateIngredient, deleteIngredient, getIngredientEnums, autocompleteIngredients } from "../controllers/ingredient.controller.js";
 import { protectRoute } from "../middlewares/auth.middleware.js";
 
 const router = Router();
@@ -38,5 +38,12 @@ router.delete("/:ingredientId", protectRoute, deleteIngredient);
  * @access  Private
  */
 router.get("/enums", protectRoute, getIngredientEnums);
+
+/**
+ * @route   GET /api/ingredients/autocomplete
+ * @desc    Get ingredient name autocomplete suggestions
+ * @access  Private
+ */
+router.get("/autocomplete", protectRoute, autocompleteIngredients);
 
 export default router;
