@@ -1,4 +1,5 @@
 import Ingredient from "../models/ingredient.model.js";
+import { autocompleteIngredientSearch } from "../services/spoonacular.service.js";
 
 /**
  * Create a new ingredient for the authenticated user
@@ -150,3 +151,27 @@ export const getIngredientEnums = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 }
+
+/**
+ * Autocomplete ingredient names using external API
+ * 
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns {Promise<void>}
+ */
+export const autocompleteIngredients = async (req, res) => {
+  try {
+    const { query } = req.query;
+    if (!query) {
+      return res.status(400).json({ message: "Query parameter is required." });
+    }
+
+    const suggestions = await autocompleteIngredientSearch(query, 5);
+    res.status(200).json({
+      message: "Autocomplete suggestions retrieved successfully.",
+      suggestions
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};

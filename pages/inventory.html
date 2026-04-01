@@ -415,7 +415,8 @@
             <div class="myTestDiv2">
                 <div class="field-full">
                     <label class="inputFormText" for="ingredient">Ingredient Name</label>
-                    <input class="Category1" type="text" id="ingredient" value="" placeholder="e.g., Chicken breast" required>
+                    <input class="Category1" type="text" id="ingredient" list="ingredientOptions" value="" placeholder="e.g., Chicken breast" required autocomplete="off">
+                    <datalist id="ingredientOptions"></datalist>
                 </div>
 
                 <div>
@@ -1050,6 +1051,54 @@
         }
 
         // Ali's functions end here
+
+        // Autocomplete logic
+        const ingredientInput = document.getElementById('ingredient');
+        const datalist = document.getElementById('ingredientOptions');
+        let autocompleteTimeout = null;
+
+        ingredientInput.addEventListener('input', (e) => {
+            const query = e.target.value.trim();
+            
+            // Clear previous timeout
+            if (autocompleteTimeout) {
+                clearTimeout(autocompleteTimeout);
+            }
+
+            if (query.length < 2) {
+                // Not enough characters, clear datalist
+                datalist.innerHTML = '';
+                return;
+            }
+
+            // Debounce the call to avoid hitting the API too frequently
+            autocompleteTimeout = setTimeout(async () => {
+                const token = readAuthToken();
+                if (!token) return;
+
+                try {
+                    const response = await fetch(`/api/ingredients/autocomplete?query=${encodeURIComponent(query)}`, {
+                        headers: {
+                            Authorization: `Bearer ${token}`
+                        }
+                    });
+
+                    if (response.ok) {
+                        const payload = await response.json();
+                        // Populate datalist with suggestions
+                        if (payload.suggestions && payload.suggestions.length > 0) {
+                            datalist.innerHTML = payload.suggestions.map(item => 
+                                `<option value="${escapeHtml(item.name)}">`
+                            ).join('');
+                        } else {
+                            datalist.innerHTML = '';
+                        }
+                    }
+                } catch (error) {
+                    console.error("Error fetching autocompletes:", error);
+                }
+            }, 300); // 300ms delay
+        });
 
         loadIngredientEnums();
         loadIngredients();
