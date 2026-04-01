@@ -208,3 +208,39 @@ export const getRandomRecipes = async (number = 5) => {
     throw error;
   }
 };
+
+/**
+ * Autocomplete ingredient search using Spoonacular API
+ * 
+ * @param {string} query - The partial ingredient name to search for
+ * @param {number} number - The number of results to return (default = 5)
+ * @returns {Promise<Object[]>} A list of ingredient suggestions
+ */
+export const autocompleteIngredientSearch = async (query, number = 5) => {
+  if (!SPOONACULAR_API_KEY) {
+    throw new Error("Spoonacular API key is not configured. Add SPOONACULAR_API_KEY to your .env file");
+  }
+
+  try {
+    const params = {
+      query,
+      number: number.toString(),
+      metaInformation: "true",
+      apiKey: SPOONACULAR_API_KEY
+    };
+
+    const queryParams = new URLSearchParams(params).toString();
+    const url = `${BASE_URL}/food/ingredients/autocomplete?${queryParams}`;
+
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`Spoonacular API error: ${response.status} ${response.statusText}`);
+    }
+
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Error fetching ingredient autocomplete from Spoonacular API:", error);
+    throw error;
+  }
+};
