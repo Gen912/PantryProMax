@@ -103,8 +103,8 @@
             });
 
             if (totalNotifications > 0) {
-                const badgeHtml = `<span style="font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #d14444; color: white; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; font-size: 0.75rem; font-weight: bold; margin-left: 6px; transform: translateY(-2px);">${totalNotifications}</span>`;
-                notificationsLink.innerHTML = `Notifications ${badgeHtml}`;
+                const badgeHtml = `<span style="font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #d14444; color: white; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; font-size: 0.65rem; font-weight: bold; margin-left: 1px; transform: translateY(-8px);">${totalNotifications}</span>`;
+                notificationsLink.innerHTML = `Notifications${badgeHtml}`;
             }
         } catch (error) {
             console.error('Failed to load notification badges:', error);
