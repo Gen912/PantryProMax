@@ -41,6 +41,76 @@
         window.location.href = 'signin.html';
     }
 
+    async function updateNotificationBadges(token, navLinks) {
+        const notificationsLink = navLinks.querySelector('a[href="notifications.html"]');
+        if (!notificationsLink) return;
+
+        try {
+            const response = await fetch('/api/ingredients', {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            });
+
+            if (!response.ok) return;
+
+            const payload = await response.json();
+            const ingredients = Array.isArray(payload.ingredients) ? payload.ingredients : [];
+
+            let totalNotifications = 0;
+
+            const now = new Date();
+            const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const limitDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7, 23, 59, 59, 999);
+
+            const isLowStock = (quantity, unit) => {
+                if (quantity === undefined || quantity === null) return false;
+                const q = Number(quantity);
+                if (isNaN(q)) return false;
+                switch (unit) {
+                    case 'g': case 'mL': return q <= 100;
+                    case 'kg': case 'lb': return q <= 0.5;
+                    case 'oz': return q <= 5;
+                    case 'tbsp': case 'tsp': return q <= 5;
+                    default: return q <= 2;
+                }
+            };
+
+            const parseDate = (val) => {
+                if (!val) return null;
+                const match = String(val).match(/^(\d{4})-(\d{2})-(\d{2})/);
+                if (match) return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+                const fb = new Date(val);
+                return isNaN(fb.getTime()) ? null : new Date(fb.getFullYear(), fb.getMonth(), fb.getDate());
+            };
+
+            ingredients.forEach((ing) => {
+                // Check Expiry
+                if (ing.expiryDate) {
+                    const expiryDate = parseDate(ing.expiryDate);
+                    if (expiryDate) {
+                        const expiryDay = new Date(expiryDate.getFullYear(), expiryDate.getMonth(), expiryDate.getDate(), 23, 59, 59, 999);
+                        if (now > expiryDay || (expiryDay >= startOfToday && expiryDay <= limitDate)) {
+                            totalNotifications++;
+                        }
+                    }
+                }
+
+                // Check Low Stock
+                if (isLowStock(ing.quantity, ing.unit)) {
+                    totalNotifications++;
+                }
+            });
+
+            if (totalNotifications > 0) {
+                const badgeHtml = `<span style="background-color: #d14444; color: white; border-radius: 12px; padding: 2px 7px; font-size: 0.75rem; font-weight: bold; margin-left: 4px; vertical-align: text-top;">${totalNotifications}</span>`;
+                notificationsLink.innerHTML = `Notifications ${badgeHtml}`;
+            }
+        } catch (error) {
+            console.error('Failed to load notification badges:', error);
+        }
+    }
+
     function updateNavForAuthenticatedUser() {
         const token = readAuthToken();
         if (!token) {
@@ -75,6 +145,8 @@
             event.preventDefault();
             logoutUser();
         });
+
+        updateNotificationBadges(token, navLinks);
     }
 
     window.logoutUser = logoutUser;
