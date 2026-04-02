@@ -257,17 +257,20 @@
                     const expStr = formatDate(item.expiryDate);
                     
                     let statusHtml = '';
+                    let metaStr = '';
                     if (type === 'expiry') {
                         statusHtml = `<strong>Expires:</strong> ${expStr}`;
+                        metaStr = `${qty} &bull; ${category}`;
                     } else if (type === 'stock') {
                         statusHtml = `<strong>Remaining:</strong> <span style="color: #d14444">${qty}</span>`;
+                        metaStr = `${category}`; // remove quantity since it's displayed on the right
                     }
                     
                     return `
                         <li class="notification-item">
                             <div class="item-details">
                                 <span class="item-name">${name}</span>
-                                <span class="item-meta">${qty} &bull; ${category}</span>
+                                <span class="item-meta">${metaStr}</span>
                             </div>
                             <div class="item-status">
                                 ${statusHtml}
