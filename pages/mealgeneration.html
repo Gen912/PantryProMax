@@ -130,6 +130,9 @@
 
     <script src="auth-nav.js"></script>
     <script>
+
+        var usersIngredients = [];
+
         const availableNutrients = ['Carbs', 'Protein', 'Calories', 'Fat', 'Sugar', 'Sodium'];
 
         function addNutrientRow() {
@@ -168,7 +171,7 @@
                 url = '/api/recipes/random?number=3';
             } else if (type === 'ingredients') {
                 btn = document.getElementById('generate-ingredients-btn');
-                const ingredients = document.getElementById('ingredients-input').value.trim();
+                const ingredients = usersIngredients;
                 if (!ingredients) {
                     alert('Please enter at least one ingredient.');
                     return;
@@ -308,6 +311,60 @@
                 resultsContainer.appendChild(card);
             });
         }
+
+
+        // Ali's Added Stuff
+
+        function readAuthToken() {
+            return localStorage.getItem('token') || localStorage.getItem('authToken') || localStorage.getItem('jwt');
+        }
+
+        async function loadIngredients() {
+            const token = readAuthToken();
+
+            if (!token) {
+                console.log("User token not found")
+                return;
+            }
+
+
+            try {
+                const response = await fetch('/api/ingredients', {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Failed to load ingredients (${response.status}).`);
+                }
+
+                const payload = await response.json();
+                const ingredients = Array.isArray(payload.ingredients) ? payload.ingredients : [];
+                var tempList = structuredClone(ingredients)
+
+                translate(tempList)
+                // translate(usersIngredients)
+                // console.log(usersIngredients)
+            } catch (error) {
+
+            }
+        }
+
+
+        function translate(unrefinedList){
+            var newList = []
+            unrefinedList.forEach(element => {
+                newList.push(element.name);
+                // console.log(element.name)
+                
+            });
+            // console.log(newList);
+            usersIngredients = newList;
+            // console.log(usersIngredients)
+        }
+
+        loadIngredients();
     </script>
 </body>
 
