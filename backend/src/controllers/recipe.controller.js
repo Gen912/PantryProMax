@@ -51,7 +51,7 @@ export const fetchRecipesByIngredients = async (req, res) => {
     if (!ingredientsQuery) {
       return res.status(400).json({
         success: false,
-        message: "Ingredients are required. Please provide a comma-separated list of ingredients."
+        message: "Ingredients are required. Please provide add ingredients to your inventory."
       });
     }
 
