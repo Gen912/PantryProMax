@@ -1,4 +1,5 @@
 import dotenv from "dotenv";
+
 import mongoose from "mongoose";
 dotenv.config();
 
@@ -241,6 +242,39 @@ export const autocompleteIngredientSearch = async (query, number = 5) => {
     return data;
   } catch (error) {
     console.error("Error fetching ingredient autocomplete from Spoonacular API:", error);
+    throw error;
+  }
+};
+
+/**
+ * Get full details for a single recipe by its Spoonacular ID.
+ *
+ * @param {number|string} recipeId - The Spoonacular recipe ID
+ * @returns {Promise<Object>} The full recipe object including instructions
+ *
+ * @example const recipe = await getRecipeById(716429);
+ */
+export const getRecipeById = async (recipeId) => {
+  if (!SPOONACULAR_API_KEY) {
+    throw new Error("Spoonacular API key is not configured. Add SPOONACULAR_API_KEY to your .env file");
+  }
+
+  try {
+    const params = new URLSearchParams({
+      includeNutrition: "false",
+      apiKey: SPOONACULAR_API_KEY
+    });
+    const url = `${BASE_URL}recipes/${recipeId}/information?${params.toString()}`;
+
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`Spoonacular API error: ${response.status} ${response.statusText}`);
+    }
+
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Error fetching recipe by ID from Spoonacular API:", error);
     throw error;
   }
 };
