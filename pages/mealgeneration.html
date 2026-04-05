@@ -261,13 +261,28 @@
 
             // Format each found recipe
             recipes.forEach(recipe => {
-                // Create a new recipt container
+                // Create a new recipe container (clickable)
                 const card = document.createElement('div');
                 card.style.border = '1px solid #ccc';
                 card.style.borderRadius = '8px';
                 card.style.padding = '15px';
                 card.style.display = 'flex';
                 card.style.gap = '20px';
+                card.style.cursor = 'pointer';
+                card.style.transition = 'box-shadow 0.2s, border-color 0.2s';
+                card.title = 'Click to view full recipe';
+
+                // Open the recipe source URL on click
+                const recipeUrl = recipe.sourceUrl || recipe.spoonacularSourceUrl || `https://spoonacular.com/recipes/${recipe.id}`;
+                card.addEventListener('click', () => window.open(recipeUrl, '_blank'));
+                card.addEventListener('mouseenter', () => {
+                    card.style.boxShadow = '0 4px 16px rgba(31,55,111,0.15)';
+                    card.style.borderColor = '#3a6fd8';
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.boxShadow = '';
+                    card.style.borderColor = '#ccc';
+                });
 
                 // Style the image
                 const img = document.createElement('img');
@@ -285,6 +300,7 @@
                 const title = document.createElement('h3');
                 title.textContent = recipe.title;
                 title.style.marginTop = '0';
+                title.style.color = '#1f376f';
                 
                 // Recipe's details - serving portions and cooking time
                 const details = document.createElement('p');
