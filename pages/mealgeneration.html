@@ -270,11 +270,12 @@
                 card.style.gap = '20px';
                 card.style.cursor = 'pointer';
                 card.style.transition = 'box-shadow 0.2s, border-color 0.2s';
-                card.title = 'Click to view full recipe';
+                card.title = 'Click to view this recipe';
 
-                // Open the recipe source URL on click
-                const recipeUrl = recipe.sourceUrl || recipe.spoonacularSourceUrl || `https://spoonacular.com/recipes/${recipe.id}`;
-                card.addEventListener('click', () => window.open(recipeUrl, '_blank'));
+                // Navigate to the in-app recipe detail page
+                card.addEventListener('click', () => {
+                    window.location.href = `recipe-detail.html?id=${recipe.id}`;
+                });
                 card.addEventListener('mouseenter', () => {
                     card.style.boxShadow = '0 4px 16px rgba(31,55,111,0.15)';
                     card.style.borderColor = '#3a6fd8';
