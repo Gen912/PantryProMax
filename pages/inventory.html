@@ -193,7 +193,7 @@
     }
 
     /* These 2 are the divs for the form */
-    .myTestDiv {
+    .ingredientsForm {
         width: min(640px, calc(100% - 28px));
         background: linear-gradient(170deg, #ffffff 0%, #f4f8ff 100%);
         border: 1px solid #d2dcf2;
@@ -204,7 +204,7 @@
         z-index: 101;
     }
 
-    .myTestDiv2 {
+    .ingredientFields {
         width: 100%;
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -212,11 +212,11 @@
         align-items: end;
     }
 
-    .myTestDiv2 .field-full {
+    .ingredientFields .field-full {
         grid-column: 1 / -1;
     }
 
-    .myTestDiv2 .field-actions {
+    .ingredientFields .field-actions {
         grid-column: 1 / -1;
         display: flex;
         justify-content: flex-end;
@@ -224,7 +224,7 @@
         margin-top: 8px;
     }
 
-    .Category1,
+    .ingredientFieldBoxes,
     .Category,
     .dateExpiring {
         width: 100%;
@@ -238,7 +238,7 @@
         background: #ffffff;
     }
 
-    .Category1:focus,
+    .ingredientFieldBoxes:focus,
     .Category:focus,
     .dateExpiring:focus {
         outline: none;
@@ -246,7 +246,7 @@
         box-shadow: 0 0 0 3px rgba(31, 75, 166, 0.18);
     }
 
-    .modal {
+    .backgroundDarkening {
         display: none; /* Hidden by default */
         position: fixed; /* Stay in place */
         z-index: 100; /* Sit on top */
@@ -305,12 +305,12 @@
     }
 
     @media (max-width: 760px) {
-        .myTestDiv2 {
+        .ingredientFields {
             grid-template-columns: 1fr;
             gap: 12px;
         }
 
-        .myTestDiv2 .field-actions {
+        .ingredientFields .field-actions {
             justify-content: stretch;
         }
 
@@ -406,16 +406,16 @@
 
         <!-- This is the dark background -->
      <!-- This is for the add and edit ingredient  forms that pop up -->
-    <div id="myModal" class="modal">
+    <div id="myModal" class="backgroundDarkening">
         <p id="formMessage" class="inventory-feedback">Add ingredients by name, category, quantity, unit, and expiry date.</p>
-        <form id="addIngredientForm" class="myTestDiv" hidden>
+        <form id="addIngredientForm" class="ingredientsForm" hidden>
             <button id="addHideButton" type="button" class="closeButton" onclick=hideAdd() hidden aria-label="Close add ingredient form">&times;</button>
             <button id="editHideButton" type="button" class="closeButton" onclick=hideEdit() hidden aria-label="Close edit ingredient form">&times;</button>
 
-            <div class="myTestDiv2">
+            <div class="ingredientFields">
                 <div class="field-full">
                     <label class="inputFormText" for="ingredient">Ingredient Name</label>
-                    <input class="Category1" type="text" id="ingredient" list="ingredientOptions" value="" placeholder="e.g., Chicken breast" required autocomplete="off">
+                    <input class="ingredientFieldBoxes" type="text" id="ingredient" list="ingredientOptions" value="" placeholder="e.g., Chicken breast" required autocomplete="off">
                     <datalist id="ingredientOptions"></datalist>
                 </div>
 
@@ -450,7 +450,7 @@
 
                 <div>
                     <label class="inputFormText" for="amount">Quantity</label>
-                    <input class="Category1" type="number" id="amount" value="" min="0" step="0.01" placeholder="0">
+                    <input class="ingredientFieldBoxes" type="number" id="amount" value="" min="0" step="0.01" placeholder="0">
                 </div>
 
                 <div>
