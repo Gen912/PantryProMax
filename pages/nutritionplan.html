@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <style>
+        .button {
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-family: inherit;
+        padding: 6px 12px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .increaseButton {
+        background-color: #27ae60;
+        width: 90%;
+        font-size: x-large;
+        color: white;
+    }
+
+    .increaseButton:hover {
+        background-color: #2ecc71;
+    }
+
+    .decreaseButton {
+        background-color: #cc5a5a;
+        color: white;
+    }
+
+    .decreaseButton:hover {
+        background-color: #e67b7b;
+    }
+
+    .removeButton {
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-family: inherit;
+        padding: 6px 12px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: background-color 0.2s ease, color 0.2s ease;
+        background-color: #d14444;
+        color: white;
+        border-radius: 4px;
+    }
+
+    .removeButton:hover {
+        background-color: #f15c5c;
+    }
+
+    .editsButton {
+        background-color: #0003c5;
+        color: white;
+        border-radius: 4px;
+    }
+
+    .editsButton:hover {
+        background-color: #0004ff;
+    }
+
+    .newIngredient {
+        background-color: #129e00;
+        color: white;
+    }
+
+    .newIngredient:hover {
+        background-color: #00ff00;
+    }
+
+    .myDiv {
+        text-align: center;
+        gap: 6px;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    /* These 2 are the divs for the form */
+    .myTestDiv {
+        width: min(640px, calc(100% - 28px));
+        background: linear-gradient(170deg, #ffffff 0%, #f4f8ff 100%);
+        border: 1px solid #d2dcf2;
+        border-radius: 18px;
+        box-shadow: 0 18px 48px rgba(10, 24, 75, 0.28);
+        padding: 20px;
+        display: inline-flex;
+        z-index: 101;
+    }
+
+    .myTestDiv2 {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px 16px;
+        align-items: end;
+    }
+
+    .myTestDiv2 .field-full {
+        grid-column: 1 / -1;
+    }
+
+    .myTestDiv2 .field-actions {
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 8px;
+    }
+
+    .Category1,
+    .Category,
+    .dateExpiring {
+        width: 100%;
+        height: 42px;
+        border: 1px solid #c4d1ec;
+        border-radius: 10px;
+        padding: 9px 12px;
+        font-size: 1rem;
+        font-family: inherit;
+        box-sizing: border-box;
+        background: #ffffff;
+    }
+
+    .Category1:focus,
+    .Category:focus,
+    .dateExpiring:focus {
+        outline: none;
+        border-color: #1f4ba6;
+        box-shadow: 0 0 0 3px rgba(31, 75, 166, 0.18);
+    }
+
+    .modal {
+        display: inline-flex; /* Hidden by default */
+        position: fixed; /* Stay in place */
+        z-index: 100; /* Sit on top */
+        left: 0;
+        top: 0;
+        width: 100%; /* Full width */
+        height: 100%; /* Full height */
+        overflow: auto; /* Enable scroll if needed */
+        background-color: rgb(0,0,0); /* Fallback color */
+        background-color: rgba(0,0,0,0.45); /* Black w/ opacity */
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    .inputFormText {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #112a60;
+        margin-bottom: 6px;
+        display: inline-block;
+    }
+
+    .closeButton {
+        margin-left: auto;
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        border: none;
+        background-color: #a10000;
+        color: white;
+        font-size: 1.15rem;
+        text-align: center;
+        cursor: pointer;
+    }
+
+    .closeButton:hover {
+        background-color: #ff0000;
+    }
+    </style>
+    <!-- 
+        Document Metadata
+        Defines page encoding, responsive viewport configuration,
+        page title, and links the shared Pantry ProMax stylesheet.
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meal Generation</title>
+
+    <!-- Main stylesheet used across the Pantry ProMax interface -->
+    <link rel="stylesheet" href="pantry-theme.css">
+</head>
+
+<body>
+    <header class="top-contact">
+        <div class="contact-info">
+
+            <!-- Phone support contact -->  
+            <div class="contact-item"><span>&#9742;</span><a href="tel:123-456-7890">123-456-7890</a></div>
+
+            <!-- Email support contact -->
+            <div class="contact-item"><span>&#9993;</span><a href="mailto:support@pantrypromax.com">support@pantrypromax.com</a></div>
+        </div>
+
+        <!-- Quick navigation button to access pantry inventory -->
+        <a class="top-action" href="inventory.html">Use Inventory Data</a>
+    </header>
+
+    <div class="main-nav">
+
+        <!-- Application brand name --> 
+        <p class="brand">Pantry ProMax</p>
+
+        <!-- Navigation links to main pages -->
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="inventory.html">Inventory</a>
+            <a class="active" href="mealgeneration.html">Meal Generation</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="signin.html">Sign In</a>
+            <a href="register.html">Register</a>
+        </nav>
+    </div>
+
+    <!-- 
+        Main Page Content
+        Contains the hero banner and the meal generation interface.
+    -->
+    <main class="page-shell">
+
+        <!-- 
+            Hero Section
+            Introduces the meal generation feature and explains
+            that meal ideas are created using pantry ingredients.
+        -->
+        <section class="hero" style="background-image: url('Assets/bckgrnd-signin.jpg'); min-height: 260px;">
+            <div class="hero-inner">
+
+                <!-- Page heading -->
+                <h1>Meal Generation</h1>
+
+                <!-- Description of feature -->
+                <p>Create meal suggestions using the ingredients you already have in pantry stock.</p>
+            </div>
+        </section>
+
+        <!-- 
+            Meal Generation Section
+            Provides a simple interface allowing users to trigger
+            meal suggestion generation based on their pantry inventory.
+        -->
+        <section class="section">
+            <div class="panel" style="text-align: center;">
+
+                <!-- Section heading -->    
+                <h2>Generate Meals</h2>
+                            <!-- This is the dark background -->
+            <!-- This is for the add and edit ingredient  forms that pop up -->
+            <!-- <div id="myModal" class="modal"> -->
+                <p id="formMessage" class="inventory-feedback">Add ingredients by name, category, quantity, unit, and expiry date.</p>
+                <form id="addIngredientForm" class="myTestDiv">
+                    <button id="addHideButton" type="button" class="closeButton" onclick=hideAdd() aria-label="Close add ingredient form">&times;</button>
+                    <button id="editHideButton" type="button" class="closeButton" onclick=hideEdit() aria-label="Close edit ingredient form">&times;</button>
+
+                    <div class="myTestDiv2">
+                        <div class="field-full">
+                            <label class="inputFormText" for="ingredient">Ingredient Name</label>
+                            <input class="Category1" type="text" id="ingredient" list="ingredientOptions" value="" placeholder="e.g., Chicken breast" required autocomplete="off">
+                            <datalist id="ingredientOptions"></datalist>
+                        </div>
+
+                        <div>
+                            <label class="inputFormText" for="foodGroups">Food Group</label>
+                            <select name="Category" class="Category" id="foodGroups">
+                                <option value="-">-</option>
+                                <option value="Grains">Grains</option>
+                                <option value="Dairy">Dairy</option>
+                                <option value="Meat">Meat</option>
+                                <option value="Produce">Produce</option>
+                                <option value="Seafood">Seafood</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="inputFormText" for="units">Unit</label>
+                            <select name="Units" class="Category" id="units">
+                                <option value="-">-</option>
+                                <option value="g">g</option>
+                                <option value="kg">kg</option>
+                                <option value="mL">mL</option>
+                                <option value="oz">oz</option>
+                                <option value="lb">lb</option>
+                                <option value="tbsp">tbsp</option>
+                                <option value="tsp">tsp</option>
+                                <option value="count">count</option>
+                                <option value="bunch">bunch</option>
+                                <option value="pack">pack</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="inputFormText" for="amount">Quantity</label>
+                            <input class="Category1" type="number" id="amount" value="" min="0" step="0.01" placeholder="0">
+                        </div>
+
+                        <div>
+                            <label class="inputFormText" for="expiringDate">Expiry Date</label>
+                            <input class="dateExpiring" type="date" id="expiringDate">
+                        </div>
+
+                        <div class="field-actions">
+                            <button type="submit" id="addButton" class="button increaseButton" onclick="addIngredient()" >Add Ingredient</button>
+                            <button type="button" id="editButton" class="button increaseButton" onclick="finishEdit()" >Save Changes</button>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+            <!-- </div> -->
+        </section>
+    </main>
+
+    <!-- 
+        Footer Section
+        Displays copyright information for the Pantry ProMax application.
+    -->
+    <footer class="footer-bottom">&copy; 2026 Pantry ProMax</footer>
+
+    <script src="auth-nav.js"></script>
+    <script>
+
+        var usersIngredients = [];
+
+        const availableNutrients = ['Carbs', 'Protein', 'Calories', 'Fat', 'Sugar', 'Sodium'];
+
+        function addNutrientRow() {
+            const container = document.getElementById('nutrients-container');
+            const row = document.createElement('div');
+            row.className = 'nutrient-row';
+            row.style.display = 'flex';
+            row.style.gap = '10px';
+            row.style.justifyContent = 'center';
+            row.style.alignItems = 'center';
+            row.style.width = '100%';
+            
+            row.innerHTML = `
+                <select class="nutrient-name" style="padding: 10px; border: 1px solid #c5d2ed; border-radius: 6px; width: 30%; font-family: inherit; font-size: 0.95rem; height: 42px; box-sizing: border-box; background-color: white;">
+                    ${availableNutrients.map(n => `<option value="${n}">${n}</option>`).join('')}
+                </select>
+                <input type="number" min="0" class="nutrient-min" placeholder="Min" style="padding: 10px; border: 1px solid #c5d2ed; border-radius: 6px; width: 25%; font-family: inherit; font-size: 0.95rem; height: 42px; box-sizing: border-box;">
+                <input type="number" min="0" class="nutrient-max" placeholder="Max" style="padding: 10px; border: 1px solid #c5d2ed; border-radius: 6px; width: 25%; font-family: inherit; font-size: 0.95rem; height: 42px; box-sizing: border-box;">
+                <button type="button" onclick="this.parentElement.remove()" style="padding: 10px 12px; background: #9f1c1c; color: white; border: none; border-radius: 6px; cursor: pointer; width: 42px;height: 42px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: inherit; font-weight: bold;">X</button>
+            `;
+            container.appendChild(row);
+        }
+
+        // Initialize with one empty row
+        document.addEventListener('DOMContentLoaded', () => {
+            addNutrientRow();
+        });
+
+        async function fetchRecipes(type = 'random') {
+            // Determine which button was clicked and build the appropriate API URL
+            let btn;
+            let url = '';
+            
+            if (type === 'random') {
+                btn = document.getElementById('generate-random-btn');
+                url = '/api/recipes/random?number=3';
+            } else if (type === 'ingredients') {
+                btn = document.getElementById('generate-ingredients-btn');
+                const ingredients = usersIngredients;
+                if (!ingredients) {
+                    alert('Please enter at least one ingredient.');
+                    return;
+                }
+                url = `/api/recipes/ingredients?ingredients=${encodeURIComponent(ingredients)}&number=3`;
+            } else if (type === 'nutrients') {
+                btn = document.getElementById('generate-nutrients-btn');
+                const nutrients = {};
+                
+                // Read all active dynamic nutrient rows
+                const rows = document.querySelectorAll('.nutrient-row');
+                rows.forEach(row => {
+                    const name = row.querySelector('.nutrient-name').value;
+                    const min = row.querySelector('.nutrient-min').value;
+                    const max = row.querySelector('.nutrient-max').value;
+                    
+                    if (min !== '') {
+                        nutrients[`min${name}`] = min;
+                    }
+                    if (max !== '') {
+                        nutrients[`max${name}`] = max;
+                    }
+                });
+                
+                if (Object.keys(nutrients).length === 0) {
+                    alert('Please enter at least one min or max nutrient value.');
+                    return;
+                }
+                
+                // Construct the JSON string for the nutrients query format we built in the backend
+                url = `/api/recipes/nutrients?nutrients=${encodeURIComponent(JSON.stringify(nutrients))}&number=3`;
+            } else if (type === 'rescue') {
+                btn = document.getElementById('generate-rescue-btn');
+                url = `/api/recipes/rescue?number=3`;
+            }
+
+            const loading = document.getElementById('loading');
+            const resultsContainer = document.getElementById('recipe-results');
+            
+            // UI state when the recipes are being fetched
+            btn.disabled = true;
+            loading.style.display = 'block';
+            resultsContainer.innerHTML = '';
+            
+            try {
+                // Get the auth token if the user is signed in
+                const token = localStorage.getItem('token') || localStorage.getItem('authToken') || localStorage.getItem('jwt');
+                
+                // Set up the fetch options, adding the auth token if present
+                const fetchOptions = {
+                    headers: {}
+                };
+                
+                if (token) {
+                    fetchOptions.headers.Authorization = `Bearer ${token}`;
+                } else if (type === 'rescue') {
+                    // Rescue recipes require a user account because they search the DB
+                    throw new Error("You must be signed in to search your pantry!");
+                }
+                
+                // Call the backend API
+                const response = await fetch(url, fetchOptions);
+                const result = await response.json();
+                
+                // Display the recipes once fetch is succeeded
+                if (result.success && result.data) {
+                    displayRecipes(result.data);
+                } else {
+                    // Reddened text to indicate an error
+                    resultsContainer.innerHTML = `<p style="color: red;">${result.message || 'Failed to load recipes. Please try again.'}</p>`;
+                }
+            } catch (error) {
+                console.error("Error fetching recipes:", error);
+                resultsContainer.innerHTML = `<p style="color: red;">${error.message || 'An error occurred while communicating with the server.'}</p>`;
+            } finally {
+                // Reset UI state
+                btn.disabled = false;
+                loading.style.display = 'none';
+            }
+        }
+
+        function displayRecipes(recipes) {
+            // Retrieve the display container
+            const resultsContainer = document.getElementById('recipe-results');
+            
+            if (recipes.length === 0) {
+                resultsContainer.innerHTML = '<p>No recipes found.</p>';
+                return;
+            }
+
+            // Format each found recipe
+            recipes.forEach(recipe => {
+                // Create a new recipt container
+                const card = document.createElement('div');
+                card.style.border = '1px solid #ccc';
+                card.style.borderRadius = '8px';
+                card.style.padding = '15px';
+                card.style.display = 'flex';
+                card.style.gap = '20px';
+
+                // Style the image
+                const img = document.createElement('img');
+                img.src = recipe.image || 'https://via.placeholder.com/150';
+                img.alt = recipe.title;
+                img.style.width = '150px';
+                img.style.height = '150px';
+                img.style.objectFit = 'cover';
+                img.style.borderRadius = '4px';
+
+                // Create a new recipe's content container
+                const content = document.createElement('div');
+                
+                // Recipe's title
+                const title = document.createElement('h3');
+                title.textContent = recipe.title;
+                title.style.marginTop = '0';
+                
+                // Recipe's details - serving portions and cooking time
+                const details = document.createElement('p');
+                details.innerHTML = `<strong>Ready in:</strong> ${recipe.readyInMinutes || '?'} mins | <strong>Servings:</strong> ${recipe.servings || '?'}`;
+                
+                // Recipe's instruction
+                const summary = document.createElement('div');
+                // The API gives an HTML string for the summary, so we set it using innerHTML safely or cut the text.
+                summary.innerHTML = recipe.summary ? recipe.summary.substring(0, 150) + "..." : "No description available.";
+                summary.style.fontSize = '0.9em';
+                summary.style.color = '#555';
+                
+                // Append the recipe's title, details and summary to the content container
+                content.appendChild(title);
+                content.appendChild(details);
+                content.appendChild(summary);
+                
+                card.appendChild(img);
+                card.appendChild(content);
+
+                resultsContainer.appendChild(card);
+            });
+        }
+
+
+        // Ali's Added Stuff
+
+        function readAuthToken() {
+            return localStorage.getItem('token') || localStorage.getItem('authToken') || localStorage.getItem('jwt');
+        }
+
+        async function loadIngredients() {
+            const token = readAuthToken();
+
+            if (!token) {
+                console.log("User token not found")
+                return;
+            }
+
+
+            try {
+                const response = await fetch('/api/ingredients', {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Failed to load ingredients (${response.status}).`);
+                }
+
+                const payload = await response.json();
+                const ingredients = Array.isArray(payload.ingredients) ? payload.ingredients : [];
+                var tempList = structuredClone(ingredients)
+
+                translate(tempList)
+                // translate(usersIngredients)
+                // console.log(usersIngredients)
+            } catch (error) {
+
+            }
+        }
+
+
+        function translate(unrefinedList){
+            var newList = []
+            unrefinedList.forEach(element => {
+                newList.push(element.name);
+                // console.log(element.name)
+                
+            });
+            // console.log(newList);
+            usersIngredients = newList;
+            // console.log(usersIngredients)
+        }
+
+        loadIngredients();
+    </script>
+</body>
+
+</html>
