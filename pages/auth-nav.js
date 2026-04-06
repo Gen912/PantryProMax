@@ -112,13 +112,30 @@
     }
 
     function updateNavForAuthenticatedUser() {
-        const token = readAuthToken();
-        if (!token) {
+        const navLinks = document.querySelector('.main-nav .nav-links');
+        if (!navLinks) {
             return;
         }
 
-        const navLinks = document.querySelector('.main-nav .nav-links');
-        if (!navLinks) {
+        const token = readAuthToken();
+        const authOnlyLinks = [
+            'a[href="inventory.html"]',
+            'a[href="mealgeneration.html"]',
+            'a[href="notifications.html"]'
+        ];
+
+        if (!token) {
+            const topInventoryAction = document.querySelector('.top-contact .top-action[href="inventory.html"]');
+            if (topInventoryAction) {
+                topInventoryAction.remove();
+            }
+
+            authOnlyLinks.forEach((selector) => {
+                const link = navLinks.querySelector(selector);
+                if (link) {
+                    link.remove();
+                }
+            });
             return;
         }
 
