@@ -164,10 +164,10 @@
         if (fullName) {
             document.getElementById('usernameDisplay').textContent = fullName;
         } else {
-            // If no fullName in URL, try to get from localStorage
-            const firstName = localStorage.getItem('firstName') || '';
-            const lastName = localStorage.getItem('lastName') || '';
-            const storedUsername = localStorage.getItem('username');
+            // If no fullName in URL, try to get from session or local storage
+            const firstName = sessionStorage.getItem('firstName') || localStorage.getItem('firstName') || '';
+            const lastName = sessionStorage.getItem('lastName') || localStorage.getItem('lastName') || '';
+            const storedUsername = sessionStorage.getItem('username') || localStorage.getItem('username');
             
             // Display first + last name if available
             if (firstName || lastName) {

@@ -157,13 +157,21 @@
                 // Handle successful login
                 if (data.token) {
 
-                    // Store authentication token in browser storage
-                    localStorage.setItem('token', data.token);
+                    // Store authentication token for the active browser tab/session
+                    sessionStorage.setItem('token', data.token);
 
                     // Store user information
-                    localStorage.setItem('username', data.user.username);
-                    localStorage.setItem('firstName', data.user.firstName);
-                    localStorage.setItem('lastName', data.user.lastName);
+                    sessionStorage.setItem('username', data.user.username);
+                    sessionStorage.setItem('firstName', data.user.firstName);
+                    sessionStorage.setItem('lastName', data.user.lastName);
+
+                    // Clear legacy persistent auth keys so close-tab logs out reliably.
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('authToken');
+                    localStorage.removeItem('jwt');
+                    localStorage.removeItem('username');
+                    localStorage.removeItem('firstName');
+                    localStorage.removeItem('lastName');
                     
                     // Create full name for welcome page
                     const fullName = `${data.user.firstName} ${data.user.lastName}`;

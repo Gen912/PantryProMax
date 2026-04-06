@@ -1,12 +1,12 @@
 (function () {
     function readAuthToken() {
-        return localStorage.getItem('token') || localStorage.getItem('authToken') || localStorage.getItem('jwt');
+        return sessionStorage.getItem('token') || sessionStorage.getItem('authToken') || sessionStorage.getItem('jwt') || localStorage.getItem('token') || localStorage.getItem('authToken') || localStorage.getItem('jwt');
     }
 
     function getDisplayName() {
-        const firstName = (localStorage.getItem('firstName') || '').trim();
-        const lastName = (localStorage.getItem('lastName') || '').trim();
-        const username = (localStorage.getItem('username') || '').trim();
+        const firstName = (sessionStorage.getItem('firstName') || localStorage.getItem('firstName') || '').trim();
+        const lastName = (sessionStorage.getItem('lastName') || localStorage.getItem('lastName') || '').trim();
+        const username = (sessionStorage.getItem('username') || localStorage.getItem('username') || '').trim();
 
         if (firstName || lastName) {
             return `${firstName} ${lastName}`.trim();
@@ -30,6 +30,13 @@
                 console.error('Logout request failed:', error);
             }
         }
+
+        sessionStorage.removeItem('token');
+        sessionStorage.removeItem('authToken');
+        sessionStorage.removeItem('jwt');
+        sessionStorage.removeItem('username');
+        sessionStorage.removeItem('firstName');
+        sessionStorage.removeItem('lastName');
 
         localStorage.removeItem('token');
         localStorage.removeItem('authToken');

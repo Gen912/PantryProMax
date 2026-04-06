@@ -167,7 +167,7 @@
         }
 
         function readAuthToken() {
-            return localStorage.getItem('token') || localStorage.getItem('authToken') || localStorage.getItem('jwt');
+            return sessionStorage.getItem('token') || sessionStorage.getItem('authToken') || sessionStorage.getItem('jwt') || localStorage.getItem('token') || localStorage.getItem('authToken') || localStorage.getItem('jwt');
         }
 
         function parseCalendarDate(value) {
