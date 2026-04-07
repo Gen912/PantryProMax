@@ -297,7 +297,7 @@
                             <select name="physique" class="Category" id="physiqueSelected" disabled>
                                 <option value="-">-</option>
                                 <option value="Fit">Fit</option>
-                                <option value="SWOLE">SWOLE</option>
+                                <option value="Swole">SWOLE</option>
 
                             </select>
 
@@ -362,21 +362,60 @@
             container.appendChild(row);
         }
 
-        // // Initialize with one empty row
+        // // Initialize with disabled physique profile
         
-            document.getElementById("weight").addEventListener('change', () => {
+        document.getElementById("weight").addEventListener('change', () => {
 
-                if (!activated){
-                    var addButton = document.getElementById("addNutrientButton");
-                    var physiqueMeter = document.getElementById("physiqueSelected");
-                    addButton.disabled = !addButton.disabled;
-                    physiqueMeter.disabled = !physiqueMeter.disabled;
-                    document.getElementById("weight").removeEventListener('click', this, true)
-                    activated = true;
+            if (!activated){
+                var addButton = document.getElementById("addNutrientButton");
+                var physiqueMeter = document.getElementById("physiqueSelected");
+                addButton.disabled = !addButton.disabled;
+                physiqueMeter.disabled = !physiqueMeter.disabled;
+                document.getElementById("weight").removeEventListener('click', this, true)
+                activated = true;
+            }
+        });
+    
+        document.getElementById("physiqueSelected").addEventListener('change', () => {
+            var phys = document.getElementById("physiqueSelected");
+            var table = document.getElementById("nutrients-container");
+            var nutrientsNeeded = [];
+            var nutrientValuesNeeded = [];
+            if (phys.value != "-"){
+                var childs = table.childElementCount;
+
+                while (table.firstChild) {
+                    table.removeChild(table.firstChild);
                 }
-            });
-        
 
+            if (phys.value == "Swole"){
+                nutrientsNeeded = ['Calories', 'Protein', 'Fat', 'Carbs'];
+                nutrientValuesNeeded = [3000, 1.8, 1, 4]
+            // for (i in nutrientsNeeded){
+            //     addNutrientRow()
+            // }
+
+            }
+            else {
+                nutrientsNeeded = ['Calories', 'Protein', 'Carbs'];
+                nutrientValuesNeeded = [2000, 0.66, 100];
+                
+            // for (i in nutrientsNeeded){
+            //     addNutrientRow()
+            // }
+            }
+            
+            for (i in nutrientsNeeded){
+                addNutrientRow()
+            }
+            }
+            else{
+                while (table.firstChild) {
+                    table.removeChild(table.firstChild);
+                }
+            }
+
+        });
         
 
         // Ali's Added Stuff
@@ -400,6 +439,7 @@
         }
 
         document.getElementById("weight").value = "";
+        document.getElementById("physiqueSelected").value = "-";
         document.getElementById("physiqueSelected").disabled = true;
         document.getElementById("addNutrientButton").disabled = true;
     </script>
