@@ -118,9 +118,8 @@
         margin-top: 8px;
     }
 
-    .Category1,
-    .Category,
-    .dateExpiring {
+    .profileName,
+    .Category {
         width: 100%;
         height: 42px;
         border: 1px solid #c4d1ec;
@@ -130,11 +129,12 @@
         font-family: inherit;
         box-sizing: border-box;
         background: #ffffff;
+        text-align: center;
+        
     }
 
-    .Category1:focus,
-    .Category:focus,
-    .dateExpiring:focus {
+    .profileName:focus,
+    .Category:focus {
         outline: none;
         border-color: #1f4ba6;
         box-shadow: 0 0 0 3px rgba(31, 75, 166, 0.18);
@@ -180,6 +180,13 @@
 
     .closeButton:hover {
         background-color: #ff0000;
+    }
+
+    .lowerButtons {
+        left: 50%;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
     }
     </style>
     <!-- 
@@ -268,57 +275,32 @@
                 <div class="formDiv">
                 <form id="addIngredientForm" class="customNutrients">
                     <button id="addHideButton" type="button" class="closeButton" onclick=hideAdd() aria-label="Close add ingredient form">&times;</button>
-                    <button id="editHideButton" type="button" class="closeButton" onclick=hideEdit() aria-label="Close edit ingredient form">&times;</button>
+                    
 
                     <div class="predefinedPhysique">
                         <div class="field-full">
-                            <label class="inputFormText" for="ingredient">Ingredient Name</label>
-                            <input class="Category1" type="text" id="ingredient" list="ingredientOptions" value="" placeholder="e.g., Chicken breast" required autocomplete="off">
+                            <label class="inputFormText" for="ingredient">Diet Profile Name</label>
+                            <input class="profileName" type="text" id="profile" value="">
                             <datalist id="ingredientOptions"></datalist>
-                        </div>
+                        <!-- </div> -->
 
-                        <div>
-                            <label class="inputFormText" for="foodGroups">Food Group</label>
-                            <select name="Category" class="Category" id="foodGroups">
+
+
+                        <!-- <div> -->
+                            <label class="inputFormText" for="physique">Physique Profile</label>
+                            <select name="physique" class="Category" id="physiqueSelected">
                                 <option value="-">-</option>
-                                <option value="Grains">Grains</option>
-                                <option value="Dairy">Dairy</option>
-                                <option value="Meat">Meat</option>
-                                <option value="Produce">Produce</option>
-                                <option value="Seafood">Seafood</option>
+                                <option value="Fit">Fit</option>
+                                <option value="SWOLE">SWOLE</option>
+
                             </select>
-                        </div>
 
-                        <div>
-                            <label class="inputFormText" for="units">Unit</label>
-                            <select name="Units" class="Category" id="units">
-                                <option value="-">-</option>
-                                <option value="g">g</option>
-                                <option value="kg">kg</option>
-                                <option value="mL">mL</option>
-                                <option value="oz">oz</option>
-                                <option value="lb">lb</option>
-                                <option value="tbsp">tbsp</option>
-                                <option value="tsp">tsp</option>
-                                <option value="count">count</option>
-                                <option value="bunch">bunch</option>
-                                <option value="pack">pack</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label class="inputFormText" for="amount">Quantity</label>
-                            <input class="Category1" type="number" id="amount" value="" min="0" step="0.01" placeholder="0">
-                        </div>
-
-                        <div>
-                            <label class="inputFormText" for="expiringDate">Expiry Date</label>
-                            <input class="dateExpiring" type="date" id="expiringDate">
-                        </div>
-
-                        <div class="field-actions">
-                            <button type="submit" id="addButton" class="button increaseButton" onclick="addIngredient()" >Add Ingredient</button>
+                            <div id="nutrients-container" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; align-items: center;">
+                                <!-- Nutrient rows will be generated and displayed here -->
+                            </div>
+                            <button type="button" class="btn secondary" onclick="addNutrientRow()" style="margin-bottom: 15px; background: #e0e6ed; color: #1f376f;">+ Add Nutrient</button>
                             <button type="button" id="editButton" class="button increaseButton" onclick="finishEdit()" >Save Changes</button>
+
                         </div>
                     </div>
                 </form>
