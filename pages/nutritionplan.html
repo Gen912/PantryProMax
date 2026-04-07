@@ -285,11 +285,11 @@
 
                     <div class="predefinedPhysique">
                         <div class="field-full">
-                            <label class="inputFormText" for="ingredient">Diet Profile Name</label>
+                            <label class="inputFormText" for="dietProfile">Diet Profile Name</label>
                             <input class="profileName" type="text" id="profile" value="">
                         <!-- </div> -->
 
-                            <label class="inputFormText" for="ingredient">Weight</label>
+                            <label class="inputFormText" for="weight">Weight</label>
                             <input class="profileName" type="number" id="weight" value="" min="0" step="0.5" placeholder="0">
 
                         <!-- <div> -->
@@ -304,7 +304,7 @@
 
 
 
-                            <label class="inputFormText" id="nutrientText" for="nutrients">Nutrients</label>
+                            <label class="inputFormText" id="nutrientText" for="nutrients">Nutrients (in grams except calories)</label>
                             <div id="nutrients-container" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; align-items: center;">
                                 <!-- Nutrient rows will be generated and displayed here -->
                             </div>
@@ -355,7 +355,6 @@
                 <select class="nutrient-name" style="padding: 10px; border: 1px solid #c5d2ed; border-radius: 6px; width: 30%; font-family: inherit; font-size: 0.95rem; height: 42px; box-sizing: border-box; background-color: white;">
                     ${availableNutrients.map(n => `<option value="${n}">${n}</option>`).join('')}
                 </select>
-                <input type="number" min="0" class="nutrient-min" placeholder="Min" style="padding: 10px; border: 1px solid #c5d2ed; border-radius: 6px; width: 25%; font-family: inherit; font-size: 0.95rem; height: 42px; box-sizing: border-box;">
                 <input type="number" min="0" class="nutrient-max" placeholder="Max" style="padding: 10px; border: 1px solid #c5d2ed; border-radius: 6px; width: 25%; font-family: inherit; font-size: 0.95rem; height: 42px; box-sizing: border-box;">
                 <button type="button" onclick="this.parentElement.remove()" style="padding: 10px 12px; background: #9f1c1c; color: white; border: none; border-radius: 6px; cursor: pointer; width: 42px;height: 42px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: inherit; font-weight: bold;">X</button>
             `;
@@ -365,20 +364,32 @@
         // // Initialize with disabled physique profile
         
         document.getElementById("weight").addEventListener('change', () => {
-
+            var addButton = document.getElementById("addNutrientButton");
+            var physiqueMeter = document.getElementById("physiqueSelected");
+            var userWeight = document.getElementById("weight").value;
             if (!activated){
-                var addButton = document.getElementById("addNutrientButton");
-                var physiqueMeter = document.getElementById("physiqueSelected");
-                addButton.disabled = !addButton.disabled;
-                physiqueMeter.disabled = !physiqueMeter.disabled;
-                document.getElementById("weight").removeEventListener('click', this, true)
-                activated = true;
+                if (userWeight > 0){
+                    addButton.disabled = !addButton.disabled;
+                    physiqueMeter.disabled = !physiqueMeter.disabled;
+                    // document.getElementById("weight").removeEventListener('click', this, true)
+                    activated = true;
+                }
+            } else{
+            
+                if (physiqueMeter.value != "-"){
+                    updateVals()
+                }
             }
         });
     
         document.getElementById("physiqueSelected").addEventListener('change', () => {
+            updateVals()
+        });
+        
+        function updateVals(){
             var phys = document.getElementById("physiqueSelected");
             var table = document.getElementById("nutrients-container");
+            var userWeight = document.getElementById("weight").value;
             var nutrientsNeeded = [];
             var nutrientValuesNeeded = [];
             if (phys.value != "-"){
@@ -390,33 +401,26 @@
 
             if (phys.value == "Swole"){
                 nutrientsNeeded = ['Calories', 'Protein', 'Fat', 'Carbs'];
-                nutrientValuesNeeded = [3000, 1.8, 1, 4]
-            // for (i in nutrientsNeeded){
-            //     addNutrientRow()
-            // }
-
+                nutrientValuesNeeded = [3000, 1.8 * userWeight, 1 * userWeight, 4 * userWeight]
             }
             else {
                 nutrientsNeeded = ['Calories', 'Protein', 'Carbs'];
-                nutrientValuesNeeded = [2000, 0.66, 100];
-                
-            // for (i in nutrientsNeeded){
-            //     addNutrientRow()
-            // }
+                nutrientValuesNeeded = [2000, 0.66 * userWeight, 100];
             }
             
             for (i in nutrientsNeeded){
                 addNutrientRow()
+                table.children[i].children[0].value = nutrientsNeeded[i];
+                table.children[i].children[1].value = nutrientValuesNeeded[i];
             }
+            
             }
             else{
                 while (table.firstChild) {
                     table.removeChild(table.firstChild);
                 }
             }
-
-        });
-        
+        }
 
         // Ali's Added Stuff
 
