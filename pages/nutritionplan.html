@@ -14,6 +14,13 @@
         transition: background-color 0.2s ease, color 0.2s ease;
     }
 
+    .optionButton {
+        background-color: #27ae60;
+        width: 100px;
+        font-size: xx-large;
+    }
+
+
     .increaseButton {
         background-color: #27ae60;
         width: 90%;
@@ -71,7 +78,7 @@
         background-color: #00ff00;
     }
 
-    .myDiv {
+    .formDiv {
         text-align: center;
         gap: 6px;
         display: flex;
@@ -255,6 +262,10 @@
             <!-- This is for the add and edit ingredient  forms that pop up -->
             <!-- <div id="myModal" class="modal"> -->
                 <p id="formMessage" class="inventory-feedback">Add ingredients by name, category, quantity, unit, and expiry date.</p>
+
+                <button id="predefinedPhysique" type="button" class="button optionButton" onclick=showPredefined() aria-label="Close add ingredient form">&times;</button>
+
+                <div class="formDiv">
                 <form id="addIngredientForm" class="customNutrients">
                     <button id="addHideButton" type="button" class="closeButton" onclick=hideAdd() aria-label="Close add ingredient form">&times;</button>
                     <button id="editHideButton" type="button" class="closeButton" onclick=hideEdit() aria-label="Close edit ingredient form">&times;</button>
@@ -311,6 +322,7 @@
                         </div>
                     </div>
                 </form>
+                </div>
 
             </div>
             <!-- </div> -->
@@ -329,6 +341,11 @@
         var usersIngredients = [];
 
         const availableNutrients = ['Carbs', 'Protein', 'Calories', 'Fat', 'Sugar', 'Sodium'];
+
+        function showPredefined(){
+            document.getElementById("addIngredientForm").style.display = "flex";
+            document.getElementById("predefinedPhysique").hidden = true;
+        }
 
         function addNutrientRow() {
             const container = document.getElementById('nutrients-container');
