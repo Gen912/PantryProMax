@@ -3,6 +3,84 @@
 
 <head>
 
+    <style>
+        .formDiv {
+        text-align: center;
+        gap: 6px;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    /* These 2 are the divs for the form */
+    .customNutrients {
+        width: min(640px, calc(100% - 28px));
+        background: linear-gradient(170deg, #ffffff 0%, #f4f8ff 100%);
+        border: 1px solid #d2dcf2;
+        border-radius: 18px;
+        box-shadow: 0 18px 48px rgba(10, 24, 75, 0.28);
+        padding: 20px;
+        display: none;
+        z-index: 101;
+    }
+
+    .predefinedPhysique {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px 16px;
+        align-items: end;
+    }
+
+    .predefinedPhysique .field-full {
+        grid-column: 1 / -1;
+    }
+
+    .predefinedPhysique .field-actions {
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 8px;
+    }
+    .inputFormText {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #112a60;
+        margin-bottom: 6px;
+        display: inline-block;
+    }
+    .profileName,
+    .Category {
+        width: 100%;
+        height: 42px;
+        border: 1px solid #c4d1ec;
+        border-radius: 10px;
+        padding: 9px 12px;
+        font-size: 1rem;
+        font-family: inherit;
+        box-sizing: border-box;
+        background: #ffffff;
+        text-align: center;
+        
+    }
+
+    .profileName:focus,
+    .Category:focus {
+        outline: none;
+        border-color: #1f4ba6;
+        box-shadow: 0 0 0 3px rgba(31, 75, 166, 0.18);
+    }
+    *:disabled {
+    background-color: dimgrey;
+    color: linen;
+    opacity: 1;
+    }
+    </style>
+
+
+
+    
     <!-- 
         Document Metadata
         Defines page encoding, responsive viewport configuration,
@@ -105,13 +183,47 @@
                 <div class="generation-option" style="margin-bottom: 30px; padding: 20px; border: 1px solid #d7dfef; border-radius: 8px; background: #f9fbff;">
                     <h3>Recipes by Nutrients</h3>
                     <p>Set your nutritional targets to find healthy options.</p>
-                    <div id="nutrients-container" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; align-items: center;">
-                        <!-- Nutrient rows will be generated and displayed here -->
+
+
+                <!-- This is for the predefined form -->
+                <div class="formDiv">
+                <form id="addIngredientForm" class="customNutrients">
+                    
+                    
+
+                    <div class="predefinedPhysique">
+                        <div class="field-full">
+                        <!-- </div> -->
+
+                            <label class="inputFormText" for="weight">Weight</label>
+                            <input class="profileName" type="number" id="weight" value="" min="0" step="0.5" placeholder="0">
+
+                        <!-- <div> -->
+                            <label class="inputFormText" for="physique">Physique Profile</label>
+                            <select name="physique" class="Category" id="physiqueSelected" disabled>
+                                <option value="-">-</option>
+                                <option value="Fit">Fit</option>
+                                <option value="Swole">SWOLE</option>
+
+                            </select>
+
+
+                            <label class="inputFormText" id="nutrientText" for="nutrients">Nutrients (in grams except calories)</label>
+                            <div id="nutrients-container" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; align-items: center;">
+                                <!-- Nutrient rows will be generated and displayed here -->
+                            </div>
+                            <button type="button" id="addNutrientButton" class="btn secondary" onclick="addNutrientRow()" style="margin-bottom: 15px; background: #e0e6ed; color: #1f376f;">+ Add Nutrient</button>
+                            
+
+                        </div>
                     </div>
-                    <button type="button" class="btn secondary" onclick="addNutrientRow()" style="margin-bottom: 15px; background: #e0e6ed; color: #1f376f;">+ Add Nutrient</button>
+                </form>
+                </div>
+
                     <br>
                     <button type="button" class="btn primary" id="generate-nutrients-btn" onclick="fetchRecipes('nutrients')">Find by Nutrients</button>
-                    <a href="nutritionplan.html" class="btn primary" style = "background: #27ae60">Open Diet Plan</a>
+                    <button type="button" class="btn primary" id="generate-nutrients-btn" onclick="showPredefined()" style = "background: #27ae60">Open Diet Plan</button>
+                    
                 </div>
                 
                 <!-- Loading indicator -->
@@ -136,6 +248,13 @@
 
         const availableNutrients = ['Carbs', 'Protein', 'Calories', 'Fat', 'Sugar', 'Sodium'];
 
+
+        var activated = false;
+        function showPredefined(){
+            document.getElementById("addIngredientForm").style.display = "flex";
+           
+        }
+
         function addNutrientRow() {
             const container = document.getElementById('nutrients-container');
             const row = document.createElement('div');
@@ -150,7 +269,6 @@
                 <select class="nutrient-name" style="padding: 10px; border: 1px solid #c5d2ed; border-radius: 6px; width: 30%; font-family: inherit; font-size: 0.95rem; height: 42px; box-sizing: border-box; background-color: white;">
                     ${availableNutrients.map(n => `<option value="${n}">${n}</option>`).join('')}
                 </select>
-                <input type="number" min="0" class="nutrient-min" placeholder="Min" style="padding: 10px; border: 1px solid #c5d2ed; border-radius: 6px; width: 25%; font-family: inherit; font-size: 0.95rem; height: 42px; box-sizing: border-box;">
                 <input type="number" min="0" class="nutrient-max" placeholder="Max" style="padding: 10px; border: 1px solid #c5d2ed; border-radius: 6px; width: 25%; font-family: inherit; font-size: 0.95rem; height: 42px; box-sizing: border-box;">
                 <button type="button" onclick="this.parentElement.remove()" style="padding: 10px 12px; background: #9f1c1c; color: white; border: none; border-radius: 6px; cursor: pointer; width: 42px;height: 42px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: inherit; font-weight: bold;">X</button>
             `;
@@ -158,9 +276,64 @@
         }
 
         // Initialize with one empty row
-        document.addEventListener('DOMContentLoaded', () => {
-            addNutrientRow();
+        document.getElementById("weight").addEventListener('change', () => {
+            var addButton = document.getElementById("addNutrientButton");
+            var physiqueMeter = document.getElementById("physiqueSelected");
+            var userWeight = document.getElementById("weight").value;
+            if (!activated){
+                if (userWeight > 0){
+                    
+                    physiqueMeter.disabled = !physiqueMeter.disabled;
+                    // document.getElementById("weight").removeEventListener('click', this, true)
+                    activated = true;
+                }
+            } else{
+            
+                if (physiqueMeter.value != "-"){
+                    updateVals()
+                }
+            }
         });
+    
+        document.getElementById("physiqueSelected").addEventListener('change', () => {
+            updateVals()
+        });
+        
+        function updateVals(){
+            var phys = document.getElementById("physiqueSelected");
+            var table = document.getElementById("nutrients-container");
+            var userWeight = document.getElementById("weight").value;
+            var nutrientsNeeded = [];
+            var nutrientValuesNeeded = [];
+            if (phys.value != "-"){
+                var childs = table.childElementCount;
+
+                while (table.firstChild) {
+                    table.removeChild(table.firstChild);
+                }
+
+            if (phys.value == "Swole"){
+                nutrientsNeeded = ['Calories', 'Protein', 'Fat', 'Carbs'];
+                nutrientValuesNeeded = [3000, 1.8 * userWeight, 1 * userWeight, 4 * userWeight]
+            }
+            else {
+                nutrientsNeeded = ['Calories', 'Protein', 'Carbs'];
+                nutrientValuesNeeded = [2000, 0.66 * userWeight, 100];
+            }
+            
+            for (i in nutrientsNeeded){
+                addNutrientRow()
+                table.children[i].children[0].value = nutrientsNeeded[i];
+                table.children[i].children[1].value = nutrientValuesNeeded[i];
+            }
+            
+            }
+            else{
+                while (table.firstChild) {
+                    table.removeChild(table.firstChild);
+                }
+            }
+        }
 
         async function fetchRecipes(type = 'random') {
             // Determine which button was clicked and build the appropriate API URL
@@ -186,7 +359,8 @@
                 const rows = document.querySelectorAll('.nutrient-row');
                 rows.forEach(row => {
                     const name = row.querySelector('.nutrient-name').value;
-                    const min = row.querySelector('.nutrient-min').value;
+                    // const min = row.querySelector('.nutrient-min').value;
+                    const min = 0;
                     const max = row.querySelector('.nutrient-max').value;
                     
                     if (min !== '') {
@@ -366,6 +540,11 @@
         }
 
         loadIngredients();
+        document.getElementById("weight").value = "";
+        document.getElementById("physiqueSelected").value = "-";
+        document.getElementById("physiqueSelected").disabled = true;
+        document.getElementById("addNutrientButton").disabled = true;
+        document.getElementById("addNutrientButton").disabled = !document.getElementById("addNutrientButton").disabled;
     </script>
 </body>
 

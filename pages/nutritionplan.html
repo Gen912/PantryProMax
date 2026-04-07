@@ -442,7 +442,9 @@
             for (let i = 0; i != table.childElementCount; i++){
                 nutrientsUpdating.push(table.children[i].children[0].value);
                 nutrientAmount.push(table.children[i].children[1].value);
-            }
+            };
+
+            console.log(nutrientsUpdating, nutrientAmount);
 
             try {
                 const response = await fetch('/api/ingredients', {
