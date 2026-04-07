@@ -429,18 +429,48 @@
         }
 
 
+        async function updateProfile(event) {
+            event.preventDefault();
+            const token = readAuthToken();
+            if (!token) {
+                return;
+            }
 
-        function translate(unrefinedList){
-            var newList = []
-            unrefinedList.forEach(element => {
-                newList.push(element.name);
-                // console.log(element.name)
-                
-            });
-            // console.log(newList);
-            usersIngredients = newList;
-            // console.log(usersIngredients)
+            var table = document.getElementById("nutrients-container");
+            var nutrientsUpdating = [];
+            var nutrientAmount = [];
+            for (let i = 0; i != table.childElementCount; i++){
+                nutrientsUpdating.push(table.children[i].children[0].value);
+                nutrientAmount.push(table.children[i].children[1].value);
+            }
+
+            try {
+                const response = await fetch('/api/ingredients', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${token}`
+                    },
+                    // body: JSON.stringify({
+                    //     ingredientName,
+                    //     category,
+                    //     amount,
+                    //     units,
+                    //     ...(expiryDateValueRecieved ? { expiryDateValueRecieved } : {})
+                    // })
+                    body: JSON.stringify(ingredientItem)
+                });
+
+                const payload = await response.json();
+                if (!response.ok) {
+                    throw new Error(payload.message || 'Failed to add ingredient.');
+                }
+            } catch (error) {
+            }
+            
+            // }
         }
+
 
         document.getElementById("weight").value = "";
         document.getElementById("physiqueSelected").value = "-";
