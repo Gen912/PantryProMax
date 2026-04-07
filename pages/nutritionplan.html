@@ -188,6 +188,12 @@
         justify-content: center;
         flex-direction: column;
     }
+
+    *:disabled {
+    background-color: dimgrey;
+    color: linen;
+    opacity: 1;
+    }
     </style>
     <!-- 
         Document Metadata
@@ -281,24 +287,28 @@
                         <div class="field-full">
                             <label class="inputFormText" for="ingredient">Diet Profile Name</label>
                             <input class="profileName" type="text" id="profile" value="">
-                            <datalist id="ingredientOptions"></datalist>
                         <!-- </div> -->
 
-
+                            <label class="inputFormText" for="ingredient">Weight</label>
+                            <input class="profileName" type="number" id="weight" value="" min="0" step="0.5" placeholder="0">
 
                         <!-- <div> -->
                             <label class="inputFormText" for="physique">Physique Profile</label>
-                            <select name="physique" class="Category" id="physiqueSelected">
+                            <select name="physique" class="Category" id="physiqueSelected" disabled>
                                 <option value="-">-</option>
                                 <option value="Fit">Fit</option>
                                 <option value="SWOLE">SWOLE</option>
 
                             </select>
 
+
+
+
+                            <label class="inputFormText" id="nutrientText" for="nutrients">Nutrients</label>
                             <div id="nutrients-container" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; align-items: center;">
                                 <!-- Nutrient rows will be generated and displayed here -->
                             </div>
-                            <button type="button" class="btn secondary" onclick="addNutrientRow()" style="margin-bottom: 15px; background: #e0e6ed; color: #1f376f;">+ Add Nutrient</button>
+                            <button type="button" id="addNutrientButton" class="btn secondary" onclick="addNutrientRow()" style="margin-bottom: 15px; background: #e0e6ed; color: #1f376f;" disabled>+ Add Nutrient</button>
                             <button type="button" id="editButton" class="button increaseButton" onclick="finishEdit()" >Save Changes</button>
 
                         </div>
@@ -323,6 +333,8 @@
         var usersIngredients = [];
 
         const availableNutrients = ['Carbs', 'Protein', 'Calories', 'Fat', 'Sugar', 'Sodium'];
+        
+        var activated = false;
 
         function showPredefined(){
             document.getElementById("addIngredientForm").style.display = "flex";
@@ -350,11 +362,22 @@
             container.appendChild(row);
         }
 
-        // Initialize with one empty row
-        document.addEventListener('DOMContentLoaded', () => {
-            addNutrientRow();
-        });
+        // // Initialize with one empty row
+        
+            document.getElementById("weight").addEventListener('change', () => {
 
+                if (!activated){
+                    var addButton = document.getElementById("addNutrientButton");
+                    var physiqueMeter = document.getElementById("physiqueSelected");
+                    addButton.disabled = !addButton.disabled;
+                    physiqueMeter.disabled = !physiqueMeter.disabled;
+                    document.getElementById("weight").removeEventListener('click', this, true)
+                    activated = true;
+                }
+            });
+        
+
+        
 
         // Ali's Added Stuff
 
@@ -362,37 +385,6 @@
             return localStorage.getItem('token') || localStorage.getItem('authToken') || localStorage.getItem('jwt');
         }
 
-        async function loadIngredients() {
-            const token = readAuthToken();
-
-            if (!token) {
-                console.log("User token not found")
-                return;
-            }
-
-
-            try {
-                const response = await fetch('/api/ingredients', {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                });
-
-                if (!response.ok) {
-                    throw new Error(`Failed to load ingredients (${response.status}).`);
-                }
-
-                const payload = await response.json();
-                const ingredients = Array.isArray(payload.ingredients) ? payload.ingredients : [];
-                var tempList = structuredClone(ingredients)
-
-                translate(tempList)
-                // translate(usersIngredients)
-                // console.log(usersIngredients)
-            } catch (error) {
-
-            }
-        }
 
 
         function translate(unrefinedList){
@@ -407,7 +399,9 @@
             // console.log(usersIngredients)
         }
 
-        loadIngredients();
+        document.getElementById("weight").value = "";
+        document.getElementById("physiqueSelected").disabled = true;
+        document.getElementById("addNutrientButton").disabled = true;
     </script>
 </body>
 
