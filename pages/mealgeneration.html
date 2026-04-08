@@ -489,7 +489,7 @@
                 console.log(title);
                 // Recipe's details - serving portions and cooking time
                 const details = document.createElement('p');
-                details.innerHTML = `<strong>Ready in:</strong> ${recipe.readyInMinutes || '?'} mins | <strong>Servings:</strong> ${recipe.servings || '?'}`;
+                details.innerHTML = `<strong>Ready in:</strong> ${recipe.readyInMinutes || '?'} mins | <strong>Servings:</strong> ${recipe.servings || '?'} | <strong>Calories:</strong> ${recipe.nutrition.nutrients[0].amount || '?'} per serving`;
 
                 // Recipe's instruction
                 const summary = document.createElement('div');
