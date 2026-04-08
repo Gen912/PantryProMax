@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { fetchRandomRecipes, fetchRecipesByIngredients, fetchRecipesByNutrients, getRecipesInformation, fetchRecipesByRescue } from "../controllers/recipe.controller.js";
+import { fetchRandomRecipes, fetchRecipesByIngredients, fetchRecipesByNutrients, getRecipesInformation, fetchRecipesByRescue, fetchRecipeById } from "../controllers/recipe.controller.js";
 import { protectRoute } from "../middlewares/auth.middleware.js";
 
 const router = Router();
@@ -35,5 +35,13 @@ router.get('/info', getRecipesInformation);
  * @access Private
  */
 router.get('/rescue', protectRoute, fetchRecipesByRescue);
+
+/**
+ * @route GET /api/recipes/:id
+ * @desc Fetch full details of a single recipe by its Spoonacular ID
+ * @access Public
+ */
+router.get('/:id', fetchRecipeById);
+
 
 export default router;

@@ -300,7 +300,7 @@ export const getRecipeById = async (recipeId) => {
 
   try {
     const params = new URLSearchParams({
-      includeNutrition: "false",
+      includeNutrition: "true",
       apiKey: SPOONACULAR_API_KEY
     });
     const url = `${BASE_URL}recipes/${recipeId}/information?${params.toString()}`;

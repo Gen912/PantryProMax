@@ -411,7 +411,7 @@
                 const response = await fetch(url, fetchOptions);
                 const result = await response.json();
 
-                if (type === 'nutrients'){
+                // if (type === 'nutrients'){
                     var storedRecipes = result.data
                     var storeids = [];
                     storedRecipes.forEach(element => {
@@ -428,16 +428,16 @@
                         // Reddened text to indicate an error
                         resultsContainer.innerHTML = `<p style="color: red;">${result.message || 'Failed to load recipes. Please try again.'}</p>`;
                     }
-                }
-                else{
-                // Display the recipes once fetch is succeeded
-                    if (result.success && result.data) {
-                        displayRecipes(result.data);
-                    } else {
-                        // Reddened text to indicate an error
-                        resultsContainer.innerHTML = `<p style="color: red;">${result.message || 'Failed to load recipes. Please try again.'}</p>`;
-                    }
-                }
+                // }
+                // else{
+                // // Display the recipes once fetch is succeeded
+                //     if (result.success && result.data) {
+                //         displayRecipes(result.data);
+                //     } else {
+                //         // Reddened text to indicate an error
+                //         resultsContainer.innerHTML = `<p style="color: red;">${result.message || 'Failed to load recipes. Please try again.'}</p>`;
+                //     }
+                // }
             } catch (error) {
                 console.error("Error fetching recipes:", error);
                 resultsContainer.innerHTML = `<p style="color: red;">${error.message || 'An error occurred while communicating with the server.'}</p>`;
@@ -459,13 +459,29 @@
 
             // Format each found recipe
             recipes.forEach(recipe => {
-                // Create a new recipt container
+                // Create a new recipe container (clickable)
                 const card = document.createElement('div');
                 card.style.border = '1px solid #ccc';
                 card.style.borderRadius = '8px';
                 card.style.padding = '15px';
                 card.style.display = 'flex';
                 card.style.gap = '20px';
+                card.style.cursor = 'pointer';
+                card.style.transition = 'box-shadow 0.2s, border-color 0.2s';
+                card.title = 'Click to view this recipe';
+
+                // Navigate to the in-app recipe detail page
+                card.addEventListener('click', () => {
+                    window.location.href = `recipe-detail.html?id=${recipe.id}`;
+                });
+                card.addEventListener('mouseenter', () => {
+                    card.style.boxShadow = '0 4px 16px rgba(31,55,111,0.15)';
+                    card.style.borderColor = '#3a6fd8';
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.boxShadow = '';
+                    card.style.borderColor = '#ccc';
+                });
 
                 // Style the image
                 const img = document.createElement('img');
@@ -480,17 +496,15 @@
                 const content = document.createElement('div');
                 
                 // Recipe's title
-                const title = document.createElement('a');
-                title.href = recipe.sourceUrl;
-                title.target = "_blank";
-                title.rel = "noopener noreferrer";
+                const title = document.createElement('h3');
                 title.textContent = recipe.title;
                 title.style.marginTop = '0';
-                console.log(title);
+                title.style.color = '#1f376f';
+                
                 // Recipe's details - serving portions and cooking time
                 const details = document.createElement('p');
-                details.innerHTML = `<strong>Ready in:</strong> ${recipe.readyInMinutes || '?'} mins | <strong>Servings:</strong> ${recipe.servings || '?'} | <strong>Calories:</strong> ${recipe.nutrition.nutrients[0].amount || '?'} per serving | <strong>Protein:</strong> ${recipe.nutrition.nutrients[10].amount || '?'}g per serving | <strong>Fat:</strong> ${recipe.nutrition.nutrients[1].amount || '?'}g per serving | <strong>Carbs:</strong> ${recipe.nutrition.nutrients[3].amount || '?'}g per serving`;
-
+                                details.innerHTML = `<strong>Ready in:</strong> ${recipe.readyInMinutes || '?'} mins | <strong>Servings:</strong> ${recipe.servings || '?'} | <strong>Calories:</strong> ${recipe.nutrition.nutrients[0].amount || '?'} per serving | <strong>Protein:</strong> ${recipe.nutrition.nutrients[10].amount || '?'}g per serving | <strong>Fat:</strong> ${recipe.nutrition.nutrients[1].amount || '?'}g per serving | <strong>Carbs:</strong> ${recipe.nutrition.nutrients[3].amount || '?'}g per serving`;
+                
                 // Recipe's instruction
                 const summary = document.createElement('div');
                 // The API gives an HTML string for the summary, so we set it using innerHTML safely or cut the text.
@@ -508,6 +522,7 @@
 
                 resultsContainer.appendChild(card);
             });
+
         }
 
 
