@@ -421,7 +421,7 @@
                     url = `/api/recipes/info?ids=${storeids.join(",")}`;
                     const response1 = await fetch(url, fetchOptions);
                     const result2 = await response1.json();
-                    console.log(result2.data);
+                    // console.log(result2.data);
                     if (result2.success && result2.data) {
                         displayRecipes(result2.data);
                     } else {
@@ -451,7 +451,7 @@
         function displayRecipes(recipes) {
             // Retrieve the display container
             const resultsContainer = document.getElementById('recipe-results');
-            
+            console.log(recipes);
             if (recipes.length === 0) {
                 resultsContainer.innerHTML = '<p>No recipes found.</p>';
                 return;
@@ -480,10 +480,13 @@
                 const content = document.createElement('div');
                 
                 // Recipe's title
-                const title = document.createElement('h3');
+                const title = document.createElement('a');
+                title.href = recipe.sourceUrl;
+                title.target = "_blank";
+                title.rel = "noopener noreferrer";
                 title.textContent = recipe.title;
                 title.style.marginTop = '0';
-                
+                console.log(title);
                 // Recipe's details - serving portions and cooking time
                 const details = document.createElement('p');
                 details.innerHTML = `<strong>Ready in:</strong> ${recipe.readyInMinutes || '?'} mins | <strong>Servings:</strong> ${recipe.servings || '?'}`;
