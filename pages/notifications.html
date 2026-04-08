@@ -217,7 +217,7 @@
                 if (isNaN(q)) return false;
                 
                 switch (unit) {
-                    case 'g': 
+                    case 'g' : return q <= 100; 
                     case 'mL': return q <= 100;
                     case 'kg': case 'lb': return q <= 0.5;
                     case 'oz': return q <= 5;
