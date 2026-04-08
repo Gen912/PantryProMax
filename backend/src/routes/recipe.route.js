@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { fetchRandomRecipes, fetchRecipesByIngredients, fetchRecipesByNutrients, fetchRecipesByRescue, fetchRecipeById } from "../controllers/recipe.controller.js";
+import { fetchRandomRecipes, fetchRecipesByIngredients, fetchRecipesByNutrients, getRecipesInformation, fetchRecipesByRescue, fetchRecipeById } from "../controllers/recipe.controller.js";
 import { protectRoute } from "../middlewares/auth.middleware.js";
 
 const router = Router();
@@ -27,6 +27,8 @@ router.get('/ingredients', fetchRecipesByIngredients);
  */
 router.get('/nutrients', fetchRecipesByNutrients);
 
+router.get('/info', getRecipesInformation);
+
 /**
  * @route GET /api/recipes/rescue
  * @desc Fetch recipes using ingredients expiring within 7 days
@@ -40,5 +42,6 @@ router.get('/rescue', protectRoute, fetchRecipesByRescue);
  * @access Public
  */
 router.get('/:id', fetchRecipeById);
+
 
 export default router;
