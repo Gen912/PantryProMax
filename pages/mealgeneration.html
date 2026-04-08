@@ -410,10 +410,22 @@
                 // Call the backend API
                 const response = await fetch(url, fetchOptions);
                 const result = await response.json();
+
+                var storedRecipes = result.data
+                var storeids = [];
+                storedRecipes.forEach(element => {
+                    storeids.push(element.id)
+                });
+                console.log(storeids)
+                url = `/api/recipes/info?ids=${storeids.join(",")}`;
+                const response1 = await fetch(url, fetchOptions);
+                const result2 = await response1.json();
                 
+                console.log(response1);
+                console.log(result2);
                 // Display the recipes once fetch is succeeded
-                if (result.success && result.data) {
-                    displayRecipes(result.data);
+                if (result2.success && result2.data) {
+                    displayRecipes(result2.data);
                 } else {
                     // Reddened text to indicate an error
                     resultsContainer.innerHTML = `<p style="color: red;">${result.message || 'Failed to load recipes. Please try again.'}</p>`;
@@ -467,7 +479,7 @@
                 // Recipe's details - serving portions and cooking time
                 const details = document.createElement('p');
                 details.innerHTML = `<strong>Ready in:</strong> ${recipe.readyInMinutes || '?'} mins | <strong>Servings:</strong> ${recipe.servings || '?'}`;
-                
+
                 // Recipe's instruction
                 const summary = document.createElement('div');
                 // The API gives an HTML string for the summary, so we set it using innerHTML safely or cut the text.

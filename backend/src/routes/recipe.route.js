@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { fetchRandomRecipes, fetchRecipesByIngredients, fetchRecipesByNutrients, fetchRecipesByRescue } from "../controllers/recipe.controller.js";
+import { fetchRandomRecipes, fetchRecipesByIngredients, fetchRecipesByNutrients, getRecipesInformation, fetchRecipesByRescue } from "../controllers/recipe.controller.js";
 import { protectRoute } from "../middlewares/auth.middleware.js";
 
 const router = Router();
@@ -26,6 +26,8 @@ router.get('/ingredients', fetchRecipesByIngredients);
  * @access Private
  */
 router.get('/nutrients', fetchRecipesByNutrients);
+
+router.get('/info', getRecipesInformation);
 
 /**
  * @route GET /api/recipes/rescue

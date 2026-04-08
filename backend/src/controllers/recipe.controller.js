@@ -1,4 +1,4 @@
-import { getRandomRecipes, findRecipesByIngredients, findRecipesByNutrients } from "../services/spoonacular.service.js";
+import { getRandomRecipes, findRecipesByIngredients, getRecipeInfo, findRecipesByNutrients } from "../services/spoonacular.service.js";
 import Ingredient from "../models/ingredient.model.js";
 
 /**
@@ -144,6 +144,33 @@ export const fetchRecipesByNutrients = async (req, res) => {
   }
 };
 
+export const getRecipesInformation = async (req, res) => {
+  try {
+
+    const ids = req.query.ids; // e.g. ?ids=12345,67890
+    
+    if (!ids) {
+      return res.status(400).json({
+        success: false,
+        message: "Recipe IDs are required"
+      });
+    }
+
+    const data = await getRecipeInfo(ids); // ✅ correct
+
+    res.status(200).json({
+      success: true,
+      data: data
+    });
+  } catch (error) {
+    console.error("Error in getRecipesInformation controller:", error);
+    res.status(500).json({
+      success: false,
+      message: "Failed to fetch recipe information",
+      error: error.message
+    });
+  }
+};
 
 /**
  * Controller to handle fetching recipes based on ingredients expiring soon
