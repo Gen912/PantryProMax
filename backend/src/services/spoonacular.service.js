@@ -112,12 +112,51 @@ export const findRecipesByNutrients = async (nutrients, number = 5) => {
     }
 
     const data = await response.json();
+  
     return data;
   } catch (error) {
     console.error("Error fetching recipes by nutrients from Spoonacular API:", error);
     throw error;
   }
 };
+
+
+
+export const getRecipeInfo = async (identity) => {
+  // Validate Spoonacular API
+  if (!SPOONACULAR_API_KEY) {
+    throw new Error("Spoonacular API key is not configured. Add SPOONACULAR_API_KEY to your .env file");
+  }
+
+  try {
+    // Set up the parameters for the API request
+    const params = {
+      ids: identity,
+      includeNutrition: true,
+      apiKey: SPOONACULAR_API_KEY
+    };
+
+    // Convert the parameters to a query string for the URL
+    const queryParams = new URLSearchParams(params).toString();
+    const url = `${BASE_URL}/recipes/informationBulk?${queryParams}`;
+
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`Spoonacular API error: ${response.status} ${response.statusText}`);
+    }
+
+    const data = await response.json();
+  
+    return data;
+  } catch (error) {
+    console.error("Error fetching recipes by nutrients from Spoonacular API:", error);
+    throw error;
+  }
+};
+
+
+
+
 
 /**
  * Find similar recipes based on a give recipe ID using Spoonacular API
