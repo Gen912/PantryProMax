@@ -35,7 +35,7 @@ export const findRecipesByIngredients = async (ingredients, number = 5) => {
       .join(",+");
 
     // Convert the parameters to a query string for the URL
-    const url = `${BASE_URL}/recipes/findByIngredients?ingredients=${ingredientsParam}&number=${number}&apiKey=${SPOONACULAR_API_KEY}`;
+    const url = `${BASE_URL}/recipes/findByIngredients?ingredients=${ingredientsParam}&ranking=2&number=${number}&apiKey=${SPOONACULAR_API_KEY}`;
 
     const response = await fetch(url);
     if (!response.ok) {
