@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Details – Pantry ProMax</title>
+    <link rel="stylesheet" href="pantry-theme.css">
+    <style>
+        /* ── Recipe Detail Layout ── */
+        .recipe-hero {
+            position: relative;
+            min-height: 320px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            color: #ffffff;
+        }
+
+        .recipe-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(1,22,89,0.88) 0%, rgba(0,0,0,0.35) 60%, transparent 100%);
+        }
+
+        .recipe-hero-inner {
+            position: relative;
+            z-index: 2;
+            width: min(1100px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 32px 0 28px;
+        }
+
+        .recipe-hero-inner h1 {
+            margin: 0 0 10px;
+            font-size: clamp(1.6rem, 4vw, 2.6rem);
+            line-height: 1.25;
+        }
+
+        .recipe-meta-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .pill {
+            background: rgba(255,255,255,0.18);
+            border: 1px solid rgba(255,255,255,0.35);
+            backdrop-filter: blur(4px);
+            border-radius: 999px;
+            padding: 5px 14px;
+            font-size: 0.88rem;
+            color: #fff;
+        }
+
+        .pill strong {
+            font-weight: 700;
+        }
+
+        /* ── Badges row (vegetarian / vegan / gluten-free) ── */
+        .diet-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .diet-badge {
+            background: #e8f4e8;
+            color: #0f6b38;
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border: 1px solid #b6dcbe;
+        }
+
+        /* ── Two-column body ── */
+        .recipe-body {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        @media (max-width: 860px) {
+            .recipe-body {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ── Ingredients sidebar ── */
+        .ingredients-card {
+            background: #ffffff;
+            border: 1px solid #d7dfef;
+            border-radius: 10px;
+            padding: 22px 20px;
+            box-shadow: 0 4px 16px rgba(16, 33, 90, 0.08);
+            position: sticky;
+            top: 130px;
+        }
+
+        .ingredients-card h2 {
+            margin: 0 0 14px;
+            font-size: 1.1rem;
+            color: #0f235f;
+            border-bottom: 2px solid #d7dfef;
+            padding-bottom: 10px;
+        }
+
+        .ingredient-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .ingredient-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 0;
+            border-bottom: 1px solid #eef1f8;
+            font-size: 0.93rem;
+        }
+
+        .ingredient-list li:last-child {
+            border-bottom: none;
+        }
+
+        .ingredient-list li img {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+            border-radius: 4px;
+            background: #f0f4fb;
+            flex-shrink: 0;
+        }
+
+        .ingredient-amount {
+            color: #4b5f92;
+            font-size: 0.82rem;
+            margin-top: 1px;
+        }
+
+        /* ── Main content ── */
+        .recipe-main-card {
+            background: #ffffff;
+            border: 1px solid #d7dfef;
+            border-radius: 10px;
+            padding: 26px;
+            box-shadow: 0 4px 16px rgba(16, 33, 90, 0.08);
+        }
+
+        .recipe-main-card h2 {
+            margin: 0 0 14px;
+            font-size: 1.15rem;
+            color: #0f235f;
+            border-bottom: 2px solid #d7dfef;
+            padding-bottom: 10px;
+        }
+
+        /* ── Summary HTML cleaned up ── */
+        .recipe-summary {
+            line-height: 1.75;
+            color: #2a3a60;
+            font-size: 0.96rem;
+        }
+
+        .recipe-summary a { color: #3a6fd8; }
+
+        /* ── Step-by-step instructions ── */
+        .steps-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #011659;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .step-text {
+            padding-top: 5px;
+            line-height: 1.7;
+            color: #1f2d4a;
+            font-size: 0.95rem;
+        }
+
+        /* ── Nutrient strip ── */
+        .nutrient-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .nutrient-chip {
+            background: #f0f4fb;
+            border: 1px solid #d7dfef;
+            border-radius: 8px;
+            padding: 8px 16px;
+            text-align: center;
+            min-width: 90px;
+        }
+
+        .nutrient-chip .n-label {
+            font-size: 0.72rem;
+            color: #4b5f92;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .nutrient-chip .n-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0f235f;
+        }
+
+        /* ── Source link ── */
+        .source-link-bar {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #eef1f8;
+            font-size: 0.88rem;
+            color: #4b5f92;
+        }
+
+        .source-link-bar a {
+            color: #3a6fd8;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        /* ── Loading / Error states ── */
+        .state-block {
+            text-align: center;
+            padding: 60px 20px;
+            color: #4b5f92;
+        }
+
+        .state-block .spinner {
+            width: 44px;
+            height: 44px;
+            border: 4px solid #d7dfef;
+            border-top-color: #011659;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 18px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .state-block.error { color: #9f1c1c; }
+
+        /* ── Back button ── */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 24px;
+            background: #011659;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 9px 16px;
+            font-family: inherit;
+            font-size: 0.93rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.15s;
+        }
+
+        .back-btn:hover { background: #002086; }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top contact bar -->
+    <header class="top-contact">
+        <div class="contact-info">
+            <div class="contact-item"><span>&#9742;</span><a href="tel:123-456-7890">123-456-7890</a></div>
+            <div class="contact-item"><span>&#9993;</span><a href="mailto:support@pantrypromax.com">support@pantrypromax.com</a></div>
+        </div>
+        <a class="top-action" href="inventory.html">Use Inventory Data</a>
+    </header>
+
+    <!-- Main nav -->
+    <div class="main-nav">
+        <p class="brand">Pantry ProMax</p>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="inventory.html">Inventory</a>
+            <a class="active" href="mealgeneration.html">Meal Generation</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="signin.html">Sign In</a>
+            <a href="register.html">Register</a>
+        </nav>
+    </div>
+
+    <main class="page-shell">
+        <!-- Hero image filled dynamically -->
+        <div id="recipe-hero" class="recipe-hero" style="background-image: url('Assets/bckgrnd-signin.jpg');">
+            <div class="recipe-hero-inner">
+                <div id="hero-content">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <!-- Back to results -->
+            <a class="back-btn" href="mealgeneration.html">&#8592; Back to Meal Generation</a>
+
+            <!-- Loading / error state -->
+            <div id="page-state" class="state-block">
+                <div class="spinner"></div>
+                <p>Loading recipe details…</p>
+            </div>
+
+            <!-- Recipe body (hidden until loaded) -->
+            <div id="recipe-body" class="recipe-body" style="display:none;">
+
+                <!-- Left: Ingredients -->
+                <aside class="ingredients-card">
+                    <h2>🛒 Ingredients</h2>
+                    <ul id="ingredient-list" class="ingredient-list"></ul>
+                </aside>
+
+                <!-- Right: Summary + Instructions -->
+                <div>
+                    <div class="recipe-main-card" id="summary-card">
+                        <h2>About this Recipe</h2>
+                        <div id="nutrient-strip" class="nutrient-strip"></div>
+                        <div id="recipe-summary" class="recipe-summary"></div>
+                    </div>
+
+                    <div class="recipe-main-card" id="instructions-card" style="margin-top: 22px; display:none;">
+                        <h2>👨‍🍳 Step-by-step Instructions</h2>
+                        <ol id="steps-list" class="steps-list"></ol>
+                    </div>
+
+                    <div id="source-link-bar" class="source-link-bar" style="display:none;"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer-bottom">&copy; 2026 Pantry ProMax</footer>
+
+    <script src="auth-nav.js"></script>
+    <script>
+        /**
+         * Parse the ?id= query param from the current URL.
+         * Redirects back to mealgeneration.html if missing or non-numeric.
+         */
+        function getRecipeIdFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            if (!id || isNaN(Number(id))) {
+                window.location.href = 'mealgeneration.html';
+                return null;
+            }
+            return id;
+        }
+
+        /** Show an error message in the page-state block */
+        function showError(msg) {
+            const el = document.getElementById('page-state');
+            el.classList.add('error');
+            el.innerHTML = `<p style="font-size:1.1rem;">&#9888; ${msg}</p>
+                            <a class="back-btn" href="mealgeneration.html" style="margin-top:16px;">&#8592; Back to Meal Generation</a>`;
+        }
+
+        /** Strip HTML tags for plain-text fallback */
+        function stripHtml(html) {
+            const div = document.createElement('div');
+            div.innerHTML = html;
+            return div.textContent || '';
+        }
+
+        /** Render nutrient chips if available */
+        function renderNutrients(nutrition) {
+            if (!nutrition || !nutrition.nutrients) return;
+            const strip = document.getElementById('nutrient-strip');
+            const wanted = ['Calories', 'Protein', 'Carbohydrates', 'Fat', 'Fiber'];
+            nutrition.nutrients
+                .filter(n => wanted.includes(n.name))
+                .forEach(n => {
+                    const chip = document.createElement('div');
+                    chip.className = 'nutrient-chip';
+                    chip.innerHTML = `<div class="n-value">${Math.round(n.amount)}${n.unit}</div>
+                                      <div class="n-label">${n.name}</div>`;
+                    strip.appendChild(chip);
+                });
+        }
+
+        /** Render step-by-step instructions */
+        function renderInstructions(analyzedInstructions) {
+            if (!analyzedInstructions || analyzedInstructions.length === 0) return;
+
+            const steps = analyzedInstructions.flatMap(section => section.steps);
+            if (steps.length === 0) return;
+
+            const list = document.getElementById('steps-list');
+            steps.forEach(s => {
+                const li = document.createElement('li');
+                li.className = 'step-item';
+                li.innerHTML = `<div class="step-number">${s.number}</div>
+                                <div class="step-text">${s.step}</div>`;
+                list.appendChild(li);
+            });
+
+            document.getElementById('instructions-card').style.display = 'block';
+        }
+
+        /** Render the ingredients sidebar */
+        function renderIngredients(ingredients) {
+            const ul = document.getElementById('ingredient-list');
+            if (!ingredients || ingredients.length === 0) {
+                ul.innerHTML = '<li>No ingredient data available.</li>';
+                return;
+            }
+
+            ingredients.forEach(ing => {
+                const li = document.createElement('li');
+
+                // Spoonacular image base URL for ingredients
+                const imgSrc = ing.image
+                    ? `https://img.spoonacular.com/ingredients_100x100/${ing.image}`
+                    : 'https://via.placeholder.com/36';
+
+                li.innerHTML = `
+                    <img src="${imgSrc}" alt="${ing.name}" onerror="this.src='https://via.placeholder.com/36'">
+                    <div>
+                        <div>${ing.name}</div>
+                        <div class="ingredient-amount">${ing.amount ? ing.amount.toFixed(1) : ''} ${ing.unit || ''}</div>
+                    </div>`;
+                ul.appendChild(li);
+            });
+        }
+
+        /** Render diet labels (vegan, vegetarian, gluten-free, etc.) */
+        function renderDietBadges(recipe) {
+            const badges = [];
+            if (recipe.vegetarian) badges.push('Vegetarian');
+            if (recipe.vegan) badges.push('Vegan');
+            if (recipe.glutenFree) badges.push('Gluten-Free');
+            if (recipe.dairyFree) badges.push('Dairy-Free');
+            if (recipe.veryHealthy) badges.push('Very Healthy');
+            if (recipe.cheap) badges.push('Budget-Friendly');
+
+            if (badges.length === 0) return '';
+            return `<div class="diet-badges">${badges.map(b => `<span class="diet-badge">${b}</span>`).join('')}</div>`;
+        }
+
+        /** Main: fetch + render recipe */
+        async function loadRecipe() {
+            const id = getRecipeIdFromUrl();
+            if (!id) return;
+
+            try {
+                const token = sessionStorage.getItem('token') || sessionStorage.getItem('authToken') || sessionStorage.getItem('jwt') || localStorage.getItem('token') || localStorage.getItem('authToken') || localStorage.getItem('jwt');
+                const headers = token ? { Authorization: `Bearer ${token}` } : {};
+
+                const response = await fetch(`/api/recipes/${id}`, { headers });
+                const result = await response.json();
+
+                if (!result.success || !result.data) {
+                    showError(result.message || 'Could not load this recipe. Please try again.');
+                    return;
+                }
+
+                const recipe = result.data;
+
+                // ── Hero ──────────────────────────────────────────────
+                document.title = `${recipe.title} – Pantry ProMax`;
+
+                const heroEl = document.getElementById('recipe-hero');
+                if (recipe.image) {
+                    heroEl.style.backgroundImage = `url('${recipe.image}')`;
+                }
+
+                document.getElementById('hero-content').innerHTML = `
+                    <h1>${recipe.title}</h1>
+                    <div class="recipe-meta-pills">
+                        ${recipe.readyInMinutes ? `<span class="pill">⏱ <strong>${recipe.readyInMinutes}</strong> min</span>` : ''}
+                        ${recipe.servings ? `<span class="pill">🍽 <strong>${recipe.servings}</strong> servings</span>` : ''}
+                        ${recipe.dishTypes && recipe.dishTypes.length > 0 ? `<span class="pill">${recipe.dishTypes.slice(0,2).join(', ')}</span>` : ''}
+                        ${recipe.cuisines && recipe.cuisines.length > 0 ? `<span class="pill">🌍 ${recipe.cuisines.join(', ')}</span>` : ''}
+                    </div>
+                    ${renderDietBadges(recipe)}
+                `;
+
+                // ── Nutrients ─────────────────────────────────────────
+                if (recipe.nutrition) {
+                    renderNutrients(recipe.nutrition);
+                }
+
+                // ── Summary ───────────────────────────────────────────
+                const summaryEl = document.getElementById('recipe-summary');
+                if (recipe.summary) {
+                    summaryEl.innerHTML = recipe.summary;
+                } else {
+                    summaryEl.textContent = 'No description available for this recipe.';
+                }
+
+                // ── Ingredients ───────────────────────────────────────
+                renderIngredients(recipe.extendedIngredients);
+
+                // ── Instructions ──────────────────────────────────────
+                renderInstructions(recipe.analyzedInstructions);
+
+                // ── Source link ───────────────────────────────────────
+                const sourceUrl = recipe.sourceUrl || recipe.spoonacularSourceUrl;
+                if (sourceUrl) {
+                    const bar = document.getElementById('source-link-bar');
+                    bar.style.display = 'block';
+                    bar.innerHTML = `View original recipe on <a href="${sourceUrl}" target="_blank" rel="noopener noreferrer">${recipe.sourceName || 'source website'} ↗</a>`;
+                }
+
+                // ── Show body, hide spinner ────────────────────────────
+                document.getElementById('page-state').style.display = 'none';
+                document.getElementById('recipe-body').style.display = 'grid';
+
+            } catch (err) {
+                console.error('Error loading recipe:', err);
+                showError('An error occurred while loading the recipe. Please check your connection and try again.');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadRecipe);
+    </script>
+</body>
+</html>
